@@ -1,0 +1,59 @@
+{
+ "id": "dft-ph-fe",
+ "order": 38,
+ "name": "bcc Fe phonons: a magnetic metal by DFPT",
+ "material": "Iron, bcc (1 atom), ferromagnetic, experimental lattice, smearing",
+ "speciality": [
+  "Phonons",
+  "DFPT",
+  "Ferromagnet",
+  "Metal",
+  "Known PBE error"
+ ],
+ "summary": "Phonons of a magnetic metal: spin-polarised DFPT with smearing on a 4 × 4 × 4 q-mesh, against neutron scattering - H and the upper branches at N agree, the soft modes (N TA₁, P) come out stiffer than measured.",
+ "seed": "ph_fe",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_projwfc_down.gz",
+  "provenance.json",
+  "qe_run.zip",
+  "qe_phonons.json",
+  "qe_ph_dyn.zip",
+  "matdyn.freq",
+  "matdyn.freq.gp",
+  "matdyn.phdos"
+ ],
+ "reference": "Neutron scattering (Minkiewicz et al. 1967): H 8.55, P 6.35, N 4.5 / 6.4 / 9.2 THz; the soft modes N TA₁ and P by regression only (semilocal DFT at N).",
+ "check": "OK: H 286.9 cm⁻¹ against 285 (8.55 THz) and N 210.9 / 295.4 against 213 / 307 (within 8 %); the soft modes N TA₁ 174.6 and P 233.3 cm⁻¹ against 150 and 212 measured - stiffer (semilocal DFT at N): regression only; no imaginary modes",
+ "tries": [
+  {
+   "id": "coarse-q",
+   "title": "A coarse 2 × 2 × 2 q-mesh",
+   "about": "Three q-points instead of eight - minutes instead of more than an hour, but N and P are then interpolated rather than computed.",
+   "change": {
+    "set": {
+     "phonons.qmesh": [
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "id": "smearing",
+   "title": "Less smearing (0.01 Ry)",
+   "about": "The soft N TA₁ mode is sensitive to the smearing of the Fermi surface; a smaller width needs a denser k-mesh to stay converged.",
+   "change": {
+    "set": {
+     "occupations.degauss": 0.01
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,140 @@
+# PRAYOGA on your own computer, for testing (Windows, macOS, Linux - needs Docker Desktop or Docker Engine):
+#
+#   docker compose -f deploy/docker-compose.local.yml up -d --build      # first time: 10-20 min (builds the images)
+#   open http://localhost:8080  ->  development login: any e-mail; admin@example.org (or "Log in as administrator")
+#                                   gets the Admin page
+#   docker compose -f deploy/docker-compose.local.yml down               # stop (data is kept; "down -v" deletes it)
+#
+# The same images and services as the pilot server, except: no Keycloak - the development login instead (the server
+# refuses it in production) - no HTTPS, and nothing to configure. Another port: set PRAYOGA_LOCAL_PORT=8090 first.
+# Everything is separate from a production set-up on the same machine (project "prayog-local", own volumes; the
+# project name and the database name "prayog" are kept from before the PRAYOGA rename so existing local data stays;
+# volumes are named by the project, so "docker compose -p <name>" keeps a separate set).
+
+name: prayog-local
+
+x-server: &server
+  build: {context: .., dockerfile: server/Dockerfile}
+  image: prayoga-server:local
+  restart: unless-stopped
+  # deploy/.env, when there is one: every PRAYOGA_* setting in it (and old PRAYOG_* names, read as PRAYOGA_*) reaches
+  # the server; the values below win over it (a development set-up: dev login, no approval, local storage)
+  env_file: [{path: .env, required: false}]
+  environment: &server-env
+    PRAYOGA_ENV: dev
+    PRAYOGA_SITE: ${PRAYOGA_SITE:-both}               # research / edu / both (docs/guide/INSTALL.md, site types)
+    PRAYOGA_SMTP_HOST: ""                              # no e-mail from a test stack, even with a server's .env here
+    PRAYOGA_AUTH_MODE: dev
+    PRAYOGA_SECRET_KEY: local-testing-only-not-a-secret-0123456789
+    PRAYOGA_DATABASE_URL: postgresql+psycopg://${PRAYOGA_DB_NAME:-prayog}:${PRAYOGA_DB_NAME:-prayog}@postgres:5432/${PRAYOGA_DB_NAME:-prayog}
+    PRAYOGA_REDIS_URL: redis://redis:6379/0
+    PRAYOGA_PUBLIC_URL: http://localhost:${PRAYOGA_LOCAL_PORT:-${PRAYOG_LOCAL_PORT:-8080}}
+    PRAYOGA_CORS_ORIGINS: '["http://localhost:${PRAYOGA_LOCAL_PORT:-${PRAYOG_LOCAL_PORT:-8080}}"]'
+    PRAYOGA_STORAGE_BACKEND: local
+    PRAYOGA_STORAGE_DIR: /data/files
+    PRAYOGA_WORK_DIR: /data/work
+    PRAYOGA_PARAM_SETS_DIR: /data/files/param-sets     # SKFitter starting-value sets (admin changes; backed up)
+    PRAYOGA_REQUIRE_APPROVAL: "false"
+    PRAYOGA_BOOTSTRAP_ADMINS: '["admin@example.org"]'   # this login is always an administrator
+    PRAYOGA_QE_AVAILABLE: ${QE_AVAILABLE:-false}      # true with the qe profile (see worker-qe)
+    PRAYOGA_QE_PSEUDO_DIRS: '["/srv/pseudo"]'
+    PRAYOGA_IMPORT_DIR: /srv/import             # Wannier runs to import without uploading (administrators; read-only)
+    PRAYOGA_QE_NPROCS: ${QE_NPROCS:-2}
+    PRAYOGA_QE_SMALL_NPROCS: ${QE_SMALL_NPROCS:-4}     # the small QE worker (worker-qe-small) and which runs go there:
+    PRAYOGA_QE_SMALL_MINUTES: ${QE_SMALL_MINUTES:-90}  # rough time on its processes at most this (0: none, all on worker-qe)
+    PRAYOGA_QE_SMALL_MEMORY: ${QE_SMALL_MEMORY:-6g}    # and the memory it needs within the small worker's cap
+    PRAYOGA_QE_SPARE_CPUS: ${QE_SPARE_CPUS:-2}  # CPUs a QE job leaves free (fewer processes than QE_NPROCS if needed)
+    PRAYOGA_QE_CPUS: ${QE_CPUS:-2}             # the QE worker's CPU share (cpus: below): Check's processes as the run's
+    PRAYOGA_QE_NATX: ${QE_NATX:-256}            # the QE build's natx (atoms with a HUBBARD card; QE_LIBXC=0: 50)
+    PRAYOGA_QE_MEMORY: ${QE_MEMORY:-36g}       # worker-qe's memory cap (below); the checks warn when a run needs more
+    PRAYOGA_WB_THREADS: ${WB_THREADS:-2}       # BLAS threads per WannierBerri job (x WORKER_CONCURRENCY <= the cores); 2 = the
+    #                                            image's OMP/OPENBLAS/MKL_NUM_THREADS, which every reference result so far ran
+    #                                            with (refined values can move ~1% at ties with another count)
+    PRAYOGA_WB_EINSUM: ${WB_EINSUM:-numpy}     # numpy: WannierBerri 26.x's rotations on numpy's path (1.8's speed)
+  volumes: [files:/data/files, work:/data/work, "${QE_PSEUDO_DIR:-./pseudo}:/srv/pseudo:ro",
+            "${PRAYOGA_IMPORT_HOST_DIR:-${PRAYOG_IMPORT_HOST_DIR:-./import}}:/srv/import:ro"]
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+
+services:
+  web:                                   # the web front end and the entry point (http://localhost:8080)
+    build: {context: .., dockerfile: web/Dockerfile}
+    image: prayoga-web:local
+    restart: unless-stopped
+    ports: ["${PRAYOGA_LOCAL_PORT:-${PRAYOG_LOCAL_PORT:-8080}}:80"]
+    volumes: [./Caddyfile.local:/etc/caddy/Caddyfile:ro]
+    environment:
+      PRAYOGA_PUBLIC_RELEASE: ${PRAYOGA_PUBLIC_RELEASE:-false}   # the about page before / after the public release
+    depends_on: [api]
+
+  api:
+    <<: *server
+
+  worker:
+    <<: *server
+    command: celery -A prayoga_server.worker worker -Q high,normal --concurrency ${WORKER_CONCURRENCY:-2} --loglevel info
+    mem_limit: ${WORKER_MEMORY:-8g}      # as on a server: a job that runs out of memory stops alone, not the QE runs
+
+  worker-qe:                             # Quantum ESPRESSO, QE_CONCURRENCY jobs at a time (default 1). With it:
+    <<: *server                          #   QE_AVAILABLE=true docker compose -f deploy/docker-compose.local.yml --profile qe up -d --build
+    build:                               # QE compiled with libxc; QE_LIBXC=0: conda-forge's QE without libxc
+      {context: .., dockerfile: server/Dockerfile, target: qe-worker, args: {QE_LIBXC: "${QE_LIBXC:-1}", QE_BUILD_JOBS: "${QE_BUILD_JOBS:-8}", QE_GCC_VERSION: "${QE_GCC_VERSION-15.3.0}", QE_NATX: "${QE_NATX:-256}"}}
+    image: prayoga-qe-worker:local
+    command: celery -A prayoga_server.worker worker -Q qe --concurrency ${QE_CONCURRENCY:-1} --hostname qe@%h --loglevel info
+    cpus: ${QE_CPUS:-2}
+    # A memory cap: a QE run that needs more is killed (the job fails with "killed - probably out of memory") instead
+    # of filling the WSL / Docker VM, which can panic the VM's kernel and restart every container. Set QE_MEMORY in
+    # deploy/.env to a few GB below the VM's memory (.wslconfig "memory=", or Docker Desktop's limit) so the other
+    # services and small jobs keep some. No swap for QE (memswap = memory): a swapping run is far too slow anyway.
+    mem_limit: ${QE_MEMORY:-36g}
+    memswap_limit: ${QE_MEMORY:-36g}
+    shm_size: 1g
+    profiles: ["qe"]
+
+  worker-qe-small:                       # short QE runs (queue "qe-small", QE_SMALL_MINUTES above), next to a long one
+    <<: *server                          # on worker-qe: QE_SMALL_NPROCS processes, QE_SMALL_MEMORY. With QE_SMALL_MINUTES=0
+    build:                               # nothing goes there (it may be stopped). The same image as worker-qe.
+      {context: .., dockerfile: server/Dockerfile, target: qe-worker, args: {QE_LIBXC: "${QE_LIBXC:-1}", QE_BUILD_JOBS: "${QE_BUILD_JOBS:-8}", QE_GCC_VERSION: "${QE_GCC_VERSION-15.3.0}", QE_NATX: "${QE_NATX:-256}"}}
+    image: prayoga-qe-worker:local
+    command: celery -A prayoga_server.worker worker -Q qe-small --concurrency 1 --hostname qesmall@%h --loglevel info
+    environment:
+      <<: *server-env
+      PRAYOGA_QE_NPROCS: ${QE_SMALL_NPROCS:-4}
+    cpus: ${QE_SMALL_NPROCS:-4}
+    mem_limit: ${QE_SMALL_MEMORY:-6g}
+    memswap_limit: ${QE_SMALL_MEMORY:-6g}
+    shm_size: 512m
+    profiles: ["qe"]
+
+  beat:
+    <<: *server
+    command: celery -A prayoga_server.worker beat --loglevel info --schedule /data/work/celerybeat-schedule
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:                         # block style: a variable in a YAML flow mapping ({a: b}) does not parse
+      POSTGRES_USER: ${PRAYOGA_DB_NAME:-prayog}
+      POSTGRES_PASSWORD: ${PRAYOGA_DB_NAME:-prayog}
+      POSTGRES_DB: ${PRAYOGA_DB_NAME:-prayog}
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:                                 # Valkey 8 (BSD-3-Clause), the open-source Redis fork; the name stays
+    image: valkey/valkey:8
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  pgdata:
+  files:
+  work:

@@ -1,0 +1,124 @@
+{
+ "job_id": "e71d2aa819424a67a06a06fa07001afc",
+ "seed": "s_cu111_bulk",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 12.7261,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 4.792124,
+  "kpoints_path": 9,
+  "bands": 58,
+  "electrons": 11.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 33.8,
+  "steps": {
+   "scf": {
+    "seconds": 27.6,
+    "returncode": 0,
+    "iterations": 8
+   },
+   "bands": {
+    "seconds": 3.5,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 12,
+  "dos": null,
+  "gap_direct": true,
+  "band_overlap": false,
+  "vbm_point": 9,
+  "cbm_point": 9,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -2899.332819,
+  "surface": null,
+  "recipe": "Cu (Fm-3m) (111) 1x1: oriented bulk (1 atoms)",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "s_cu111_bulk"
+ },
+ "meta": {
+  "formula": "Cu",
+  "spacegroup": "Fm-3m",
+  "efermi": 12.7261,
+  "nelect": 11.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Cu",
+    "Z": 29,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "elements": [
+   "Cu"
+  ],
+  "lattice": [
+   [
+    2.5561202999999995,
+    -0.0,
+    0.0
+   ],
+   [
+    -1.2780601499999997,
+    2.2136651200000004,
+    0.0
+   ],
+   [
+    -1.2780601499999997,
+    -0.7378883699999997,
+    2.0870634899999994
+   ]
+  ],
+  "nk": 9,
+  "nbands": 58,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.5561202999999995,
+  "moments": null
+ },
+ "warnings": []
+}

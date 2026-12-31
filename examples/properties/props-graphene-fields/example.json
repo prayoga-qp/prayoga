@@ -1,0 +1,149 @@
+{
+  "id": "props-graphene-fields",
+  "order": 3,
+  "name": "Graphene with fields",
+  "material": "p_z graphene with a sublattice mass (textbook)",
+  "speciality": [
+    "Textbook model",
+    "Modify model",
+    "Valley Berry curvature",
+    "What each field does"
+  ],
+  "summary": "p_z graphene with the changes of Modify model: a mass gaps the Dirac cones with opposite curvature at K and K′; a Zeeman field alone does not.",
+  "seed": "graphene",
+  "model": {
+    "textbook": "graphene",
+    "params": {
+      "t1": -2.7
+    }
+  },
+  "modifiers": [
+    {
+      "kind": "onsite_shift",
+      "shift": 0.1,
+      "sites": [
+        0
+      ],
+      "label": "mass +"
+    },
+    {
+      "kind": "onsite_shift",
+      "shift": -0.1,
+      "sites": [
+        1
+      ],
+      "label": "mass -"
+    }
+  ],
+  "model_source": "Textbook p_z graphene (t1 = −2.7 eV) with a sublattice mass of 0.2 eV (±0.1 eV on A, B)",
+  "expect": "A 0.2 eV gap at K and K′; Ω of opposite sign at K and K′; C = 0, valley Chern ∓0.49 (close to ±½ for a small gap); σ_xy = 0.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {},
+      "note": "the Dirac cones gapped by the mass: 0.2 eV"
+    },
+    {
+      "calculator": "geometric.berry_curvature",
+      "inputs": {
+        "mode": "map",
+        "nk": 120
+      },
+      "note": "sharp peaks of opposite sign at K and K′"
+    },
+    {
+      "calculator": "geometric.chern",
+      "inputs": {
+        "nk": 120
+      },
+      "note": "C = 0, valley Chern ∓0.49"
+    },
+    {
+      "calculator": "geometric.ahc",
+      "inputs": {
+        "mesh": [
+          120,
+          120,
+          1
+        ],
+        "energies": {
+          "min": -3,
+          "max": 3,
+          "n": 121
+        },
+        "smearing": 0.005
+      },
+      "note": "zero: time reversal holds"
+    }
+  ],
+  "tries": [
+    {
+      "id": "mass-1",
+      "title": "Mass 1 eV",
+      "about": "A larger gap: the curvature spreads out and its peaks drop; the valley Chern numbers move away from ±½ (∓0.43).",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "onsite_shift",
+            "shift": 0.5,
+            "sites": [
+              0
+            ],
+            "label": "mass +"
+          },
+          {
+            "kind": "onsite_shift",
+            "shift": -0.5,
+            "sites": [
+              1
+            ],
+            "label": "mass -"
+          }
+        ],
+        "calculator": "geometric.berry_curvature"
+      }
+    },
+    {
+      "id": "one-site",
+      "title": "Shift on one site only",
+      "about": "+0.2 eV on A alone: the same gap and curvature as a ±0.1 eV mass - only the difference between the sublattices matters (the bands move up by 0.1 eV).",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "onsite_shift",
+            "shift": 0.2,
+            "sites": [
+              0
+            ]
+          }
+        ],
+        "calculator": "geometric.chern"
+      }
+    },
+    {
+      "id": "zeeman",
+      "title": "Zeeman field 10 T, no mass",
+      "about": "Spin-split Dirac cones (about 1.2 meV) but no gap and no Berry curvature: a field without spin-orbit coupling does not make a Hall effect.",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "zeeman",
+            "B": [
+              0,
+              0,
+              10
+            ]
+          }
+        ],
+        "calculator": "electronic.bands",
+        "inputs": {
+          "electronic.bands": {
+            "weights": "spin",
+            "emin": -1,
+            "emax": 1
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'mos2'
+  outdir = './tmp'
+  pseudo_dir = './'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 4
+  a = 3.19
+  c = 15.0
+  nat = 3
+  ntyp = 2
+  ecutwfc = 40
+  nbnd = 30
+  occupations = 'fixed'
+  noncolin = .true.
+  lspinorb = .true.
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.4
+/
+ATOMIC_SPECIES
+  Mo 95.95 Mo.dojo04-pbe-fr.upf
+  S  32.06 S.dojo04-pbe-fr.upf
+ATOMIC_POSITIONS crystal
+  Mo 0.333333333333 0.666666666667 0.000000000000
+  S  0.666666666667 0.333333333333 0.104000000000
+  S  0.666666666667 0.333333333333 -0.104000000000
+K_POINTS automatic
+  9 9 1 0 0 0

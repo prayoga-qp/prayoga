@@ -1,0 +1,23 @@
+{
+ "seconds": {
+  "dft": 334.2,
+  "wannier": 259.1
+ },
+ "dft_files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_density.zip"
+ ],
+ "wannier_files": [
+  "fe_soc.eig.gz",
+  "fe_soc.win",
+  "fe_soc.wout.gz",
+  "fe_soc_band.dat.gz",
+  "fe_soc_centres.xyz",
+  "fe_soc_hr.dat.gz",
+  "fe_soc_model.json.gz",
+  "fe_soc_wsvec.dat.gz"
+ ]
+}

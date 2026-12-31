@@ -1,0 +1,66 @@
+# Properties recipe of the illustrative project wannier-iron-soc (written by hand; tests/test_properties_example_
+# recipes.py keeps it normalized, server/tests/test_properties_examples.py runs it with the slow tests).
+format: prayoga-properties-recipe
+version: 1
+name: 'Fe bcc + SOC (wannier-iron-soc): anomalous Hall conductivity'
+source:
+  model: wannier/fe_soc_model.json.gz
+  model_sha256: 9e9029ab77ed44f23069f4c05fb828f78a850f5b46448a89b0b155050bdf0b32
+calculations:
+- calculator: geometric.ahc
+  engine: native
+  inputs:
+    mesh: [60, 60, 60]
+    component: z
+    energies:
+      min: -0.2
+      max: 0.2
+      n: 41
+    smearing: 0.01
+    bands: all
+    refine: true
+    refine_threshold: 1.0
+    refine_levels: 3
+    degen_thresh: 0.0001
+  note: 'Fig. 3 / validation table (issue 37): native engine, 60^3 with 3-level refinement (threshold 1), kT 0.01 eV: -749.8
+    S/cm at E_F. Issue 37: -750 +- 10 S/cm over 60^3-120^3 and thresholds 1 / 0.3; Wannier90 tutorial 18 |757|, Wang et al.
+    2006 ~750 (agreement in size; this model is magnetised along +z).'
+  check:
+  - quantity: sigma
+    at:
+      efermi: 0.0
+    value: -750.0
+    abs: 10.0
+    kind: validation
+    source: issue 37, 30 Nov
+- calculator: geometric.ahc
+  engine: wannierberri
+  inputs:
+    mesh: [40, 40, 40]
+    component: z
+    energies:
+      min: 0.0
+      max: 0.0
+      n: 1
+    smearing: 0.0
+    bands: all
+    refine: false
+    refine_threshold: 1.0
+    refine_levels: 3
+    degen_thresh: 0.0001
+    wb_route: tb
+    wb_compare: 'off'
+    wb_symmetrize: auto
+    wb_fft_batch: null
+    wb_symmetry_window: 0.5
+    wb_symmetry_energies: [0.0]
+  note: 'Engine check: WannierBerri tb route (the native engine''s terms), 40^3, kT = 0, no refinement: equals the native
+    engine on the same mesh (issue 37: -629.35 S/cm both).'
+  check:
+  - quantity: sigma
+    at:
+      efermi: 0.0
+    value: -629.35
+    abs: 1.0
+    kind: regression
+    source: issue 37, 30 Nov (WannierBerri 26.11 tb route; = native)

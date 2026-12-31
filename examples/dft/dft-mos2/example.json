@@ -1,0 +1,43 @@
+{
+ "id": "dft-mos2",
+ "order": 9,
+ "name": "MoS2 - a 2D layer",
+ "material": "Molybdenum disulfide, monolayer (3 atoms)",
+ "speciality": [
+  "2D",
+  "Vacuum",
+  "Direct gap at K"
+ ],
+ "summary": "A monolayer with vacuum: the gap becomes direct at K.",
+ "seed": "g6_mos2",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "provenance.json",
+  "qe_run.zip"
+ ],
+ "reference": "PBE (no spin-orbit) about 1.65-1.75 eV, direct at K. Experiment (optical) about 1.9 eV.",
+ "check": "OK: 1.794 eV against 1.67 ± 0.15",
+ "tries": [
+  {
+   "id": "soc",
+   "title": "With spin-orbit coupling",
+   "about": "The valence band at K splits by about 0.15 eV.",
+   "change": {
+    "spin": "soc"
+   }
+  },
+  {
+   "id": "dos",
+   "title": "With the density of states",
+   "about": "A 2D DOS with steps at the band edges.",
+   "change": {
+    "dos": true
+   }
+  }
+ ]
+}

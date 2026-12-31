@@ -1,0 +1,120 @@
+{
+ "id": "negf-sc-btk",
+ "order": 11,
+ "name": "NS-Contact-BTK",
+ "material": "Normal metal – superconductor contact (1D chain)",
+ "speciality": [
+  "Superconductivity",
+  "Andreev reflection",
+  "BTK"
+ ],
+ "summary": "A normal chain against a superconducting lead with a tunnel barrier: Andreev reflection doubles the conductance inside the gap at a clean contact and the barrier turns it into tunnelling - the Blonder–Tinkham–Klapwijk curves, exactly.",
+ "seed": "chain",
+ "model": "chain_model.json",
+ "model_source": "Textbook 1D chain: one s orbital per cell, t = −1 eV (written as a tight-binding model file)",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 10,
+   "cells": {
+    "1": 1,
+    "2": 1
+   },
+   "lead_cells": 1,
+   "supercell": null
+  },
+  "calc": "sc_conductance",
+  "form": {
+   "name": "N–S contact, 1 eV barrier"
+  },
+  "sc": {
+   "contacts": [
+    {
+     "name": "S",
+     "delta_meV": 0.2
+    }
+   ],
+   "left": "normal",
+   "right": 0,
+   "peierls": false,
+   "gate": {
+    "cells": [
+     5,
+     6
+    ],
+    "V_meV": 1000
+   },
+   "bias": {
+    "min_mV": -0.6,
+    "max_mV": 0.6,
+    "n": 241
+   }
+  }
+ },
+ "expect": "Barrier transmission τ = 0.8: G(0) = 2τ²/(2 − τ)² = 0.889 × 2e²/h inside the gap, coherence peaks at ±0.2 mV, G → τ far above the gap.",
+ "steps": {
+  "model": "A 1D chain, spin-degenerate: the BdG device makes it spinful and doubles it (electrons and holes).",
+  "device": "10 cells; the right lead is the superconductor (step 4).",
+  "contacts": "One superconductor (Δ = 0.2 meV) as the right lead; the gate puts a 1 eV barrier on cell 5.",
+  "calc": "G(V) · SC: the conductance of the normal (left) lead, −0.6 … 0.6 mV."
+ },
+ "tries": [
+  {
+   "id": "clean",
+   "title": "No barrier",
+   "about": "Perfect Andreev reflection: G = 2 × 2e²/h inside the gap, 1 outside.",
+   "change": {
+    "memory": {
+     "sc": {
+      "gate": {
+       "cells": [
+        5,
+        6
+       ],
+       "V_meV": 0
+      }
+     },
+     "form": {
+      "name": "N–S contact, no barrier"
+     }
+    }
+   }
+  },
+  {
+   "id": "tunnel",
+   "title": "A strong barrier (4 eV)",
+   "about": "τ = 0.2: the subgap conductance is nearly gone, the coherence peaks show the BCS density of states.",
+   "change": {
+    "memory": {
+     "sc": {
+      "gate": {
+       "cells": [
+        5,
+        6
+       ],
+       "V_meV": 4000
+      }
+     },
+     "form": {
+      "name": "N–S contact, 4 eV barrier"
+     }
+    }
+   }
+  },
+  {
+   "id": "warm",
+   "title": "At 1 K",
+   "about": "The same contact smeared by temperature (kT = 0.086 meV): the peaks broaden, the gap fills.",
+   "change": {
+    "memory": {
+     "sc": {
+      "temperature_K": 1.0
+     },
+     "form": {
+      "name": "N–S contact at 1 K"
+     }
+    }
+   }
+  }
+ ]
+}

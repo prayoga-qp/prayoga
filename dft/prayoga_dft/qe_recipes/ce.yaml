@@ -1,0 +1,37 @@
+# fcc (gamma) cerium (from tools/qe_f_material/run_qe_f.sh ce; illustrative project "cerium-f").
+format: prayog-qe-recipe
+version: 1
+name: Cerium (fcc, 4f metal)
+description: >-
+  gamma-Ce, fcc, a = 5.161 A, 1 atom, non-magnetic, no +U: a metal with the 4f band at the Fermi level.
+  PAW pseudopotential with a 4f wavefunction (needed for the f projections). About 5-15 min on 4-8 cores.
+structure:
+  lattice: {ibrav: 2, celldm: {1: 9.753}}         # fcc; celldm(1) = a in bohr
+  positions: alat
+  atoms:
+    - [Ce, 0.0, 0.0, 0.0]
+species:
+  Ce: {mass: 140.116, pseudo: Ce.paw.pbe.z_12.atompaw.wentzcovitch.v1.0.legacy.upf}
+spin: none
+cutoffs: {ecutwfc: 50, ecutrho: 400}
+occupations: {kind: smearing, smearing: mv, degauss: 0.02}
+electrons: {conv_thr: 1.0e-9, mixing_beta: 0.3}
+scf:
+  kmesh: [16, 16, 16]
+  nbnd: 20
+bands:
+  nbnd: 24
+  path:                                          # Cartesian, units 2 pi / a: G X W K G L U W L K
+    units: tpiba_b
+    points:
+      - [0.0, 0.0, 0.0, 30, G]
+      - [1.0, 0.0, 0.0, 15, X]
+      - [1.0, 0.5, 0.0, 10, W]
+      - [0.75, 0.75, 0.0, 30, K]
+      - [0.0, 0.0, 0.0, 25, G]
+      - [0.5, 0.5, 0.5, 20, L]
+      - [1.0, 0.25, 0.25, 10, U]
+      - [1.0, 0.5, 0.0, 20, W]
+      - [0.5, 0.5, 0.5, 20, L]
+      - [0.75, 0.75, 0.0, 1, K]
+projwfc: {deltae: 0.05, lsym: false}

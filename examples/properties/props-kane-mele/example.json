@@ -1,0 +1,99 @@
+{
+  "id": "props-kane-mele",
+  "order": 2,
+  "name": "Kane-Mele model",
+  "material": "Kane-Mele model - honeycomb, p_z with spin (textbook)",
+  "speciality": [
+    "Textbook model",
+    "Quantum spin Hall",
+    "Spin Berry curvature",
+    "SHC −e²/h per sheet"
+  ],
+  "summary": "Two time-reversed Haldane copies: no charge Hall effect, a quantised spin Hall effect.",
+  "seed": "kane_mele",
+  "model": {
+    "textbook": "kane_mele",
+    "params": {
+      "t1": -2.7,
+      "lam_so": 0.06,
+      "lam_v": 0.0
+    }
+  },
+  "model_source": "Textbook: Kane and Mele, PRL 95, 226801 (2005), without Rashba; t1 = −2.7 eV, λ_SO = 0.06 eV",
+  "expect": "C = 0; σ^z_xy = −1 e²/h per sheet with E_F in the gap 6√3 λ_SO ≈ 0.62 eV; 0 once λ_v > 3√3 λ_SO.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {
+        "weights": "spin"
+      },
+      "note": "every band doubly degenerate (time reversal and inversion)"
+    },
+    {
+      "calculator": "geometric.spin_berry",
+      "inputs": {
+        "dk": 0.005
+      },
+      "note": "opposite for the two spins, peaked at K and K′"
+    },
+    {
+      "calculator": "geometric.shc",
+      "inputs": {
+        "mesh": [
+          240,
+          240,
+          1
+        ],
+        "energies": {
+          "min": -1,
+          "max": 1,
+          "n": 81
+        },
+        "smearing": 0.002
+      },
+      "note": "−1 e²/h per sheet in the gap"
+    },
+    {
+      "calculator": "geometric.chern",
+      "inputs": {
+        "nk": 60
+      },
+      "note": "C = 0: the two spins cancel"
+    }
+  ],
+  "tries": [
+    {
+      "id": "lamv-02",
+      "title": "λ_v = 0.2 eV",
+      "about": "A staggered potential below 3√3 λ_SO = 0.31 eV: still a quantum spin Hall insulator, with a smaller gap.",
+      "change": {
+        "params": {
+          "lam_v": 0.2
+        },
+        "calculator": "geometric.shc"
+      }
+    },
+    {
+      "id": "lamv-04",
+      "title": "λ_v = 0.4 eV",
+      "about": "Past the transition: a trivial insulator, σ^z_xy = 0 in the gap.",
+      "change": {
+        "params": {
+          "lam_v": 0.4
+        },
+        "calculator": "geometric.shc"
+      }
+    },
+    {
+      "id": "noso",
+      "title": "λ_SO = 0",
+      "about": "Plain graphene with spin: no gap, no spin Berry curvature.",
+      "change": {
+        "params": {
+          "lam_so": 0.0
+        },
+        "calculator": "electronic.bands"
+      }
+    }
+  ]
+}

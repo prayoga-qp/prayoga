@@ -1,0 +1,243 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-19T17:20:31+00:00",
+ "job": {
+  "id": "1253d443f73f4125b378581046f533f6",
+  "kind": "dft.qe",
+  "project_id": "83dd6223fac54569a627b68d44ea2f20",
+  "created": "2026-10-19T17:20:21Z",
+  "started": "2026-10-19T17:20:21Z",
+  "seed": "d3_ref_mo",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 3,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 8,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "8"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "D-3 pilot: Mo reference (bcc)",
+  "description": "The chemical potential reference of Mo: bcc. From the bcc of Mo (element reference): Mo, space group Im-3m (229), 1 atoms in the standard primitive cell.",
+  "protocol": {
+   "name": "fast",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Mo",
+    "element": "Mo",
+    "mass": 95.95,
+    "pseudo": "Mo_ONCV_PBE-1.0.oncvpsp.upf",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      -1.5735,
+      1.5735,
+      1.5735
+     ],
+     [
+      1.5735,
+      -1.5735,
+      1.5735
+     ],
+     [
+      1.5735,
+      1.5735,
+      -1.5735
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Mo",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 35,
+   "ecutrho": 280
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.02
+  },
+  "electrons": {
+   "conv_thr": 1e-08,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    10,
+    10,
+    10
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": 1e-08,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": null,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 8,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.5,
+       -0.5,
+       0.5
+      ],
+      "n": 1,
+      "label": "H"
+     }
+    ]
+   },
+   "conv_thr": null,
+   "diago_full_acc": null
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": null,
+  "defect": null,
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Mo",
+   "element": "Mo",
+   "file": "Mo_ONCV_PBE-1.0.oncvpsp.upf",
+   "md5": "1b5d28e075c9ccadda658a603575cd1f",
+   "size": 278626,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "PBE",
+   "relativistic": "scalar",
+   "pseudo_type": "NC"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 8,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "8"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 3.0,
+    "returncode": 0,
+    "iterations": 8
+   },
+   "bands": {
+    "seconds": 2.0,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.0,
+    "returncode": 0
+   }
+  },
+  "seconds": 7.1,
+  "fermi_energy_eV": 21.4681,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 9,
+  "bands": 14,
+  "electrons": 14.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [],
+  "gap_direct": false
+ },
+ "files": {
+  "qe_bands.xml": "76951c91e40c4f59a7019626e2e1cfc4",
+  "qe_bands.in": "8fb161420c6b4723961147b3879da0b6",
+  "qe_scf.out": "1f83f392445142d09ce25fd917e324f4",
+  "qe_projwfc_up": "f0a2d08df79147b2b0831c3d66d214fc",
+  "qe_density.zip": "49dcf0d5b3944716bf762e692911a2e2"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

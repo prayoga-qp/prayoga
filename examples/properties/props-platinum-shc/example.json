@@ -1,0 +1,87 @@
+{
+  "id": "props-platinum-shc",
+  "order": 10,
+  "name": "Platinum: spin Hall conductivity",
+  "material": "Platinum (Pt) - FCC (fit)",
+  "speciality": [
+    "Slater-Koster fit (VASP)",
+    "Spin-orbit coupling (fitted)",
+    "SHC",
+    "SHC vs temperature"
+  ],
+  "summary": "The classic intrinsic spin Hall metal - the fit of the Platinum-SOC Tight Binding project.",
+  "seed": "pt",
+  "model": "pt_model.json",
+  "model_source": "Slater-Koster fit of Platinum-SOC (VASP, spin-orbit): Pt s p d, λ fitted, RMSE ≈ 101 meV",
+  "counterpart": "platinum-soc",
+  "expect": "σ^z_xy(E_F) ≈ 1300 (ħ/e) S/cm (first-principles about 2000); a maximum just above E_F.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {
+        "weights": "l"
+      },
+      "note": "the d bands crossing E_F, split by spin-orbit coupling"
+    },
+    {
+      "calculator": "geometric.spin_berry",
+      "inputs": {
+        "dk": 0.01
+      },
+      "note": "sharp peaks where SOC splits bands near E_F"
+    },
+    {
+      "calculator": "geometric.shc",
+      "inputs": {
+        "mesh": [
+          40,
+          40,
+          40
+        ],
+        "energies": {
+          "min": -8,
+          "max": 5,
+          "n": 261
+        }
+      },
+      "note": "≈ 1300 (ħ/e) S/cm at E_F"
+    }
+  ],
+  "tries": [
+    {
+      "id": "temperature",
+      "title": "SHC vs temperature",
+      "about": "Four shifted 24³ meshes give error bars: σ changes little from 5 to 300 K.",
+      "change": {
+        "calculator": "geometric.shc",
+        "inputs": {
+          "geometric.shc": {
+            "mode": "temperature",
+            "mesh": [
+              24,
+              24,
+              24
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "coarse",
+      "title": "24³ mesh",
+      "about": "A coarser mesh: about 1240 (ħ/e) S/cm - the value is converging.",
+      "change": {
+        "calculator": "geometric.shc",
+        "inputs": {
+          "geometric.shc": {
+            "mesh": [
+              24,
+              24,
+              24
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# Tests for the web platform
+-r requirements.txt
+pytest>=8
+pytest-xdist>=3.6        # -n auto in the CI (each worker its own PostgreSQL database: tests/conftest.py)
+moto[s3]>=5.0

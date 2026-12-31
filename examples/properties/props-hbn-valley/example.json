@@ -1,0 +1,103 @@
+{
+  "id": "props-hbn-valley",
+  "order": 4,
+  "name": "hBN: valley Berry curvature",
+  "material": "Hexagonal boron nitride (BN) - 2D monolayer (fit)",
+  "speciality": [
+    "Slater-Koster fit (Quantum ESPRESSO)",
+    "Valley Berry curvature (map)",
+    "Wilson loops",
+    "Valley Chern numbers"
+  ],
+  "summary": "Broken inversion symmetry: Berry curvature of opposite sign at K and K′ - the fit of the hBN-Valley Tight Binding project.",
+  "seed": "hbn",
+  "model": "hbn_model.json",
+  "model_source": "Slater-Koster fit of hBN-Valley (Quantum ESPRESSO): p_z on B and N, non-orthogonal, RMSE ≈ 58 meV",
+  "counterpart": "hbn-valley",
+  "expect": "Ω about −2 Å² at K and +2 Å² at K′ (occupied band); C = 0, valley Chern ∓0.14 - far from ±½ for a 4.7 eV gap.",
+  "calculations": [
+    {
+      "calculator": "geometric.berry_curvature",
+      "inputs": {
+        "mode": "map",
+        "nk": 120
+      },
+      "note": "opposite signs at K and K′"
+    },
+    {
+      "calculator": "geometric.wilson",
+      "inputs": {},
+      "note": "Berry phases of circles around K and K′, equal and opposite"
+    },
+    {
+      "calculator": "geometric.chern",
+      "inputs": {
+        "nk": 120
+      },
+      "note": "C = 0; valley Chern ∓0.14"
+    }
+  ],
+  "tries": [
+    {
+      "id": "path",
+      "title": "Along the k-path",
+      "about": "The same curvature along Γ-K-M-K′-Γ: two peaks of opposite sign.",
+      "change": {
+        "inputs": {
+          "geometric.berry_curvature": {
+            "mode": "path",
+            "dk": 0.005
+          }
+        }
+      }
+    },
+    {
+      "id": "wannierberri",
+      "title": "WannierBerri cross-check",
+      "about": "The map computed by WannierBerri from the model written as a Wannier90 _tb.dat: the same curvature to about 10⁻⁴ Å² (this fit is non-orthogonal, so its H(R) is sampled on a mesh).",
+      "change": {
+        "engines": {
+          "geometric.berry_curvature": "wannierberri"
+        },
+        "inputs": {
+          "geometric.berry_curvature": {
+            "nk": 60
+          }
+        }
+      }
+    },
+    {
+      "id": "zeeman",
+      "title": "Zeeman field 10 T",
+      "about": "Time reversal broken by a field, but without spin-orbit coupling the anomalous Hall conductivity stays zero.",
+      "change": {
+        "modifiers": [
+          {
+            "kind": "zeeman",
+            "B": [
+              0,
+              0,
+              10
+            ]
+          }
+        ],
+        "calculator": "geometric.ahc",
+        "inputs": {
+          "geometric.ahc": {
+            "mesh": [
+              60,
+              60,
+              1
+            ],
+            "energies": {
+              "min": -4,
+              "max": 4,
+              "n": 81
+            },
+            "smearing": 0.01
+          }
+        }
+      }
+    }
+  ]
+}

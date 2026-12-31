@@ -1,0 +1,41 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: 'hBN: valley Berry curvature'
+source:
+  model: hbn_model.json
+  model_sha256: 95a1e39987a635ef4c570c1098ff679bfe1e45c75c9061efab1fcf1cfd5449b3
+calculations:
+- calculator: geometric.berry_curvature
+  engine: native
+  inputs:
+    mode: map
+    component: z
+    bands: all
+    n_occupied: 0
+    path: auto
+    dk: 0.01
+    nk: 120
+    k3: 0.0
+    average_degenerate: true
+    degen_thresh: 0.0001
+  note: opposite signs at K and K′
+- calculator: geometric.wilson
+  engine: native
+  inputs:
+    k3: 0.0
+    radius: 0.0
+    n_loop: 120
+    n_radii: 30
+    bands: all
+    n_occupied: 0
+  note: Berry phases of circles around K and K′, equal and opposite
+- calculator: geometric.chern
+  engine: native
+  inputs:
+    nk: 120
+    k3: 0.0
+    bands: all
+    n_occupied: 0
+  note: C = 0; valley Chern ∓0.14

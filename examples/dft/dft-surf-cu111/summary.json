@@ -1,0 +1,283 @@
+{
+ "job_id": "64d11b677e1f40038797d0876f212f9a",
+ "seed": "s_cu111_slab",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 4.2149,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 41,
+  "bands": 58,
+  "electrons": 99.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 1871.6,
+  "steps": {
+   "relax": {
+    "seconds": 1552.4,
+    "returncode": 0,
+    "bfgs_steps": 13
+   },
+   "scf": {
+    "seconds": 155.6,
+    "returncode": 0,
+    "iterations": 18
+   },
+   "potential": {
+    "seconds": 6.5,
+    "returncode": 0
+   },
+   "bands": {
+    "seconds": 143.1,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 13.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 12,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": true,
+  "vbm_point": 25,
+  "cbm_point": 39,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": {
+   "converged": true,
+   "bfgs_steps": 13,
+   "scf_cycles": 14,
+   "energy_start_eV": -26093.077496,
+   "energy_final_eV": -26093.081504,
+   "energy_change_eV": -0.004008,
+   "total_force_Ry_bohr": 0.001882,
+   "forc_conv_thr": 0.001,
+   "atoms": 9,
+   "fixed_atoms": 1,
+   "max_displacement_A": 0.0487,
+   "displacements": [
+    {
+     "atom": 8,
+     "species": "Cu",
+     "d_A": 0.0487
+    },
+    {
+     "atom": 2,
+     "species": "Cu",
+     "d_A": 0.0487
+    },
+    {
+     "atom": 1,
+     "species": "Cu",
+     "d_A": 0.04257
+    },
+    {
+     "atom": 9,
+     "species": "Cu",
+     "d_A": 0.04257
+    },
+    {
+     "atom": 3,
+     "species": "Cu",
+     "d_A": 0.03964
+    },
+    {
+     "atom": 7,
+     "species": "Cu",
+     "d_A": 0.03964
+    },
+    {
+     "atom": 6,
+     "species": "Cu",
+     "d_A": 0.02295
+    },
+    {
+     "atom": 4,
+     "species": "Cu",
+     "d_A": 0.02295
+    },
+    {
+     "atom": 5,
+     "species": "Cu",
+     "d_A": 0.0
+    }
+   ],
+   "all_displacements_A": [
+    0.04257,
+    0.0487,
+    0.03964,
+    0.02295,
+    0.0,
+    0.02295,
+    0.03964,
+    0.0487,
+    0.04257
+   ]
+  },
+  "defect_states": null,
+  "total_energy_eV": -26093.081504,
+  "surface": {
+   "work_function_eV": 4.7988,
+   "work_function_top_eV": 4.7988,
+   "work_function_bottom_eV": 4.7988,
+   "vacuum_top_eV": 9.01369,
+   "vacuum_bottom_eV": 9.0137,
+   "fermi_eV": 4.2149,
+   "step_eV": -0.0
+  },
+  "recipe": "Cu(111) slab",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "s_cu111_slab"
+ },
+ "meta": {
+  "formula": "Cu",
+  "spacegroup": "P-3m1",
+  "efermi": 4.2149,
+  "nelect": 99.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Cu",
+    "Z": 29,
+    "frac": [
+     1.0,
+     0.5000000000000001,
+     0.2713453178
+    ]
+   },
+   {
+    "symbol": "Cu",
+    "Z": 29,
+    "frac": [
+     0.3333333332999999,
+     0.1666666667,
+     0.32805206100000006
+    ]
+   },
+   {
+    "symbol": "Cu",
+    "Z": 29,
+    "frac": [
+     0.6666666666999999,
+     0.8333333333000001,
+     0.3851724425
+    ]
+   },
+   {
+    "symbol": "Cu",
+    "Z": 29,
+    "frac": [
+     1.0,
+     0.5000000000000001,
+     0.44250100709999995
+    ]
+   },
+   {
+    "symbol": "Cu",
+    "Z": 29,
+    "frac": [
+     0.3333333332999999,
+     0.1666666667,
+     0.5000000000000001
+    ]
+   },
+   {
+    "symbol": "Cu",
+    "Z": 29,
+    "frac": [
+     0.6666666666999999,
+     0.8333333333000001,
+     0.5574989929
+    ]
+   },
+   {
+    "symbol": "Cu",
+    "Z": 29,
+    "frac": [
+     1.0,
+     0.5000000000000001,
+     0.6148275575
+    ]
+   },
+   {
+    "symbol": "Cu",
+    "Z": 29,
+    "frac": [
+     0.3333333332999999,
+     0.1666666667,
+     0.671947939
+    ]
+   },
+   {
+    "symbol": "Cu",
+    "Z": 29,
+    "frac": [
+     0.6666666666999999,
+     0.8333333333000001,
+     0.7286546822
+    ]
+   }
+  ],
+  "elements": [
+   "Cu"
+  ],
+  "lattice": [
+   [
+    2.5561203033,
+    -0.0,
+    0.0
+   ],
+   [
+    -1.2780601516999999,
+    2.2136651178,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    36.6965079047
+   ]
+  ],
+  "nk": 41,
+  "nbands": 58,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.5561203033,
+  "moments": null
+ },
+ "warnings": []
+}

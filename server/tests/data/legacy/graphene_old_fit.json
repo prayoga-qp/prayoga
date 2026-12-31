@@ -1,0 +1,30 @@
+{
+    "metrics": {
+        "rmse_eV": 0.9883717119059025,
+        "rmse_meV": 988.3717119059024
+    },
+    "settings": {
+        "n_neighbors": 3,
+        "soc": false,
+        "is_magnetic": false,
+        "non_orthogonal": true,
+        "hopping_mode": "decay",
+        "orbitals": [
+            [
+                "pz"
+            ],
+            [
+                "pz"
+            ]
+        ]
+    },
+    "parameters": {
+        "e_orbit0_C_pz": 3.8487244282259705,
+        "e_site0_C_pz": 3.8487244282259705,
+        "e_site1_C_pz": 3.8487244282259705,
+        "v_pz.pz.p_0": 2.57029978061903,
+        "s_pz.pz.p_0": 0.2854956948253951,
+        "eta_pz.pz.p": 1.0000000000000002,
+        "eta_s_pz.pz.p": 1.0000000000000002
+    }
+}

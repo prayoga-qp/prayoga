@@ -1,0 +1,92 @@
+{
+ "id": "dft-nio-uv",
+ "order": 35,
+ "name": "NiO with DFT+U+V: three Hubbard recipes against experiment",
+ "material": "Nickel oxide, AFM-II order (4 atoms, experimental lattice), DFT+U and DFT+U+V",
+ "speciality": [
+  "Antiferromagnet",
+  "DFT+U",
+  "DFT+U+V",
+  "Charge-transfer insulator",
+  "Magnetic cell"
+ ],
+ "summary": "The same NiO cell three ways: U on Ni 3d alone, U on Ni 3d and O 2p, and U+V with an inter-site V between each Ni 3d and its six O 2p neighbours (published values). How the gap, the Ni moment and the character of the band edges move, against experiment.",
+ "seed": "nio_uv",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out.gz",
+  "qe_projwfc_up.gz",
+  "qe_projwfc_down.gz",
+  "provenance.json",
+  "qe_run.zip"
+ ],
+ "reference": "Experiment: gap 3.7-4.3 eV (optical absorption; photoemission + inverse photoemission, about 4.3 eV), Ni moment 1.77-1.90 μB (neutron diffraction); a charge-transfer insulator - the top of the valence band mostly O 2p, the empty states above the gap Ni 3d. Published PBE+U+V (arXiv 2205.02972, PseudoDojo norm-conserving files and its own projectors - a reference, not a check): 3.79 eV, 1.77 μB.",
+ "check": "OK: U+V gap 3.71 eV (validation: the paper's 3.79 ± 0.5 eV), Ni 1.62 / 1.65 μB (sphere / Hubbard projectors; regression ± 0.02), the 24 V pairs the same as pw.x's table; U on Ni and O 3.79 eV, 1.74 / 1.78 μB; U on Ni 3.12 eV, 1.68 / 1.71 μB (regression). The paper's 1.77 μB is a reference, not a check (PseudoDojo norm-conserving files, its own projectors)",
+ "tries": [
+  {
+   "id": "no-v",
+   "title": "Without V (U on Ni 3d and O 2p only)",
+   "about": "The same U values without the inter-site term: what V itself does to the gap and the moment.",
+   "change": {
+    "unset": [
+     "hubbard.v",
+     "hubbard.source"
+    ]
+   }
+  },
+  {
+   "id": "no-u-o",
+   "title": "No U on O 2p (U on Ni 3d and V only)",
+   "about": "O 2p stays Hubbard-active through the V pairs (pw.x then gives it U = 0): is the U on oxygen or the V doing the work?",
+   "change": {
+    "unset": [
+     "hubbard.u.O-2p"
+    ]
+   }
+  },
+  {
+   "id": "ferro",
+   "title": "Ferromagnetic order",
+   "about": "Both Ni up: a different gap and about 2 × 1.8 μB per cell - and a higher energy than the antiferromagnet.",
+   "change": {
+    "set": {
+     "species.Ni1.starting_magnetization": 0.5,
+     "species.Ni2.starting_magnetization": 0.5
+    }
+   }
+  }
+ ],
+ "runs": [
+  {
+   "seed": "nio_uo",
+   "title": "DFT+U on Ni 3d and O 2p",
+   "recipe": "nio_uo/recipe.json",
+   "run": "nio_uo/summary.json",
+   "files": [
+    "nio_uo/qe_bands.xml.gz",
+    "nio_uo/qe_bands.in",
+    "nio_uo/qe_scf.out.gz",
+    "nio_uo/qe_projwfc_up.gz",
+    "nio_uo/qe_projwfc_down.gz",
+    "nio_uo/provenance.json"
+   ]
+  },
+  {
+   "seed": "nio_u",
+   "title": "DFT+U on Ni 3d (dft-nio)",
+   "recipe": "nio_u/recipe.json",
+   "run": "nio_u/summary.json",
+   "files": [
+    "nio_u/qe_bands.xml.gz",
+    "nio_u/qe_bands.in",
+    "nio_u/qe_scf.out.gz",
+    "nio_u/qe_projwfc_up.gz",
+    "nio_u/qe_projwfc_down.gz",
+    "nio_u/provenance.json"
+   ]
+  }
+ ]
+}

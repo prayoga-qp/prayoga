@@ -1,0 +1,125 @@
+{
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 16.1368,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 4.145016,
+  "kpoints_path": 151,
+  "bands": 12,
+  "electrons": 8.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 12.2,
+  "steps": {
+   "scf": {
+    "seconds": 5.1,
+    "returncode": 0,
+    "iterations": 9
+   },
+   "bands": {
+    "seconds": 5.1,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.0,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": false,
+  "vbm_point": 69,
+  "cbm_point": 18,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "recipe": "C (diamond)",
+  "template": null,
+  "pdos_files": 0
+ },
+ "meta": {
+  "formula": "C",
+  "spacegroup": "Fd-3m",
+  "efermi": 16.1368,
+  "nelect": 8.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "C",
+    "Z": 6,
+    "frac": [
+     0.5,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "symbol": "C",
+    "Z": 6,
+    "frac": [
+     0.7500000000000001,
+     0.7500000000000001,
+     0.7500000000000001
+    ]
+   }
+  ],
+  "elements": [
+   "C"
+  ],
+  "lattice": [
+   [
+    0.0,
+    1.7834999999999999,
+    1.7834999999999999
+   ],
+   [
+    1.7834999999999999,
+    0.0,
+    1.7834999999999999
+   ],
+   [
+    1.7834999999999999,
+    1.7834999999999999,
+    0.0
+   ]
+  ],
+  "nk": 151,
+  "nbands": 12,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.5222498884924147
+ },
+ "warnings": []
+}

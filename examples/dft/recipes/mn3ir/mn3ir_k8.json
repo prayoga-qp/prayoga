@@ -1,0 +1,166 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "Mn3Ir, non-collinear 120-degree order with spin-orbit (SKFitter test), 8x8x8 SCF",
+ "description": "Mn3Ir, ordered L1_2 (Cu3Au-type), simple-cubic cell with 4 atoms at the experimental a = 3.785 A (as in Chen, Niu & MacDonald, PRL 112, 017205 (2014)). Ir at the cube corner, Mn at the three face centres (kagome layers along [111]). Non-collinear with spin-orbit coupling: triangular T1 order, every Mn moment in the (111) plane along its <112> direction pointing away from the triangle centre (Mn1 [1,1,-2], Mn2 [1,-2,1], Mn3 [-2,1,1]), 120 degrees apart, zero net moment. PBE, no U. Lighter SCF (8x8x8 k-points, 90 / 360 Ry) after the 12x12x12 run stalled.",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     3.785,
+     0,
+     0
+    ],
+    [
+     0,
+     3.785,
+     0
+    ],
+    [
+     0,
+     0,
+     3.785
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Ir",
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    "Mn1",
+    0.5,
+    0.5,
+    0.0
+   ],
+   [
+    "Mn2",
+    0.5,
+    0.0,
+    0.5
+   ],
+   [
+    "Mn3",
+    0.0,
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "species": {
+  "Ir": {
+   "pseudo": "Ir.dojo04-pbe-fr.upf",
+   "starting_magnetization": 0.0,
+   "angle1": 0,
+   "angle2": 0
+  },
+  "Mn1": {
+   "pseudo": "Mn.dojo04-pbe-fr.upf",
+   "starting_magnetization": 0.5,
+   "angle1": 144.7356,
+   "angle2": 45.0
+  },
+  "Mn2": {
+   "pseudo": "Mn.dojo04-pbe-fr.upf",
+   "starting_magnetization": 0.5,
+   "angle1": 65.9052,
+   "angle2": 296.5651
+  },
+  "Mn3": {
+   "pseudo": "Mn.dojo04-pbe-fr.upf",
+   "starting_magnetization": 0.5,
+   "angle1": 65.9052,
+   "angle2": 153.4349
+  }
+ },
+ "spin": "soc",
+ "cutoffs": {
+  "ecutwfc": 90,
+  "ecutrho": 360
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "scf": {
+  "kmesh": [
+   8,
+   8,
+   8
+  ]
+ },
+ "bands": {
+  "nbnd": 100,
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0,
+     0,
+     0,
+     20,
+     "G"
+    ],
+    [
+     0.5,
+     0,
+     0,
+     20,
+     "X"
+    ],
+    [
+     0.5,
+     0.5,
+     0,
+     20,
+     "M"
+    ],
+    [
+     0,
+     0,
+     0,
+     20,
+     "G"
+    ],
+    [
+     0.5,
+     0.5,
+     0.5,
+     20,
+     "R"
+    ],
+    [
+     0.5,
+     0,
+     0,
+     1,
+     "X"
+    ],
+    [
+     0.5,
+     0.5,
+     0,
+     20,
+     "M"
+    ],
+    [
+     0.5,
+     0.5,
+     0.5,
+     1,
+     "R"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-09,
+  "mixing_beta": 0.2
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "id": "dft-def-si-v216",
+ "order": 26,
+ "name": "Vacancy in silicon (215 atoms)",
+ "material": "Si, diamond: 215 atoms (3 x 3 x 3 conventional cells), k-mesh 2 x 2 x 2",
+ "speciality": [
+  "Defect",
+  "Vacancy",
+  "Jahn-Teller",
+  "Charge states",
+  "Spin",
+  "Large cell"
+ ],
+ "summary": "Silicon's vacancy in a cell large enough for its levels to stay localised: the formation energy, the (+/0) level and the Jahn-Teller pairing of its neighbours match experiment - and the spin states show where a semi-local functional stops being reliable.",
+ "seed": "ex_si_v216_q0",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out.gz",
+  "qe_projwfc_up.gz",
+  "qe_projwfc_down.gz",
+  "qe_defect_states.json",
+  "provenance.json"
+ ],
+ "reference": "Experiment: E_f about 3.6 eV (positron annihilation, 3.6 +- 0.2 eV); (+/0) about E_VBM + 0.05 eV; V+: spin 1/2 and a tetragonal (D2d) distortion (EPR, Watkins)",
+ "check": "OK: E_f = 3.66 eV against 3.60 eV; (+/0) at E_VBM +0.13 eV (experiment +0.05); V+ neighbours 3.39 - 3.50 A apart (paired), 0.23 uB; moments fixed at the EPR values: q = +0 +13 meV, q = +1 +10 meV",
+ "tries": [],
+ "runs": [
+  {
+   "seed": "ex_si_v216_host",
+   "title": "Host reference",
+   "recipe": "host/recipe.json",
+   "run": "host/summary.json",
+   "files": [
+    "host/qe_bands.xml.gz",
+    "host/qe_bands.in",
+    "host/qe_scf.out",
+    "host/qe_defect_states.json",
+    "host/provenance.json"
+   ]
+  },
+  {
+   "seed": "ex_si_v216_q0_m0",
+   "title": "Neutral, moment fixed at 0 (singlet)",
+   "recipe": "q0_m0/recipe.json",
+   "run": "q0_m0/summary.json",
+   "files": [
+    "q0_m0/qe_bands.xml.gz",
+    "q0_m0/qe_bands.in",
+    "q0_m0/qe_scf.out.gz",
+    "q0_m0/qe_defect_states.json",
+    "q0_m0/provenance.json"
+   ]
+  },
+  {
+   "seed": "ex_si_v216_qp1",
+   "title": "Charge +1",
+   "recipe": "qp1/recipe.json",
+   "run": "qp1/summary.json",
+   "files": [
+    "qp1/qe_bands.xml.gz",
+    "qp1/qe_bands.in",
+    "qp1/qe_scf.out.gz",
+    "qp1/qe_defect_states.json",
+    "qp1/provenance.json"
+   ]
+  },
+  {
+   "seed": "ex_si_v216_qp1_m1",
+   "title": "Charge +1, moment fixed at 1 uB (spin 1/2)",
+   "recipe": "qp1_m1/recipe.json",
+   "run": "qp1_m1/summary.json",
+   "files": [
+    "qp1_m1/qe_bands.xml.gz",
+    "qp1_m1/qe_bands.in",
+    "qp1_m1/qe_scf.out.gz",
+    "qp1_m1/qe_defect_states.json",
+    "qp1_m1/provenance.json"
+   ]
+  }
+ ],
+ "plans": [
+  "advanced"
+ ]
+}

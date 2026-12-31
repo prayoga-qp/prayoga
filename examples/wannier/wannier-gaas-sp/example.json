@@ -1,0 +1,87 @@
+{
+ "id": "wannier-gaas-sp",
+ "order": 5,
+ "name": "GaAs-s-p-Wannier",
+ "seed": "gaas",
+ "dft_example": "dft-gaas",
+ "material": "Gallium arsenide, zinc blende (2 atoms), a semiconductor with semicore Ga 3d",
+ "speciality": [
+  "Wannier90",
+  "s and p orbitals",
+  "exclude_bands",
+  "Semiconductor"
+ ],
+ "summary": "Eight s and p functions on Ga and As from the valence and lowest conduction bands, with the Ga 3d semicore bands left out (exclude_bands).",
+ "expect": "Ω = 17.42 Å² (s and p functions on the atoms, 1.3–2.7 Å²; disentanglement and localisation converged); exact on the 8³ mesh; along the path the valence bands within 2 meV RMS (10 meV largest), the frozen window up to E_F + 1 eV 9 meV RMS (135 meV largest, conduction states at its top).",
+ "recipe": "recipe.json",
+ "dft": {
+  "recipe": "dft/recipe.json",
+  "run": "dft/summary.json",
+  "files": [
+   "dft/qe_bands.in",
+   "dft/qe_bands.xml.gz",
+   "dft/qe_density.zip",
+   "dft/qe_projwfc_up.gz",
+   "dft/qe_scf.out"
+  ]
+ },
+ "wannier": {
+  "summary": "wannier/wannier_summary.json",
+  "bands": "wannier/wannier_bands.json",
+  "files": [
+   "wannier/gaas.chk.gz",
+   "wannier/gaas.eig.gz",
+   "wannier/gaas.win",
+   "wannier/gaas.wout.gz",
+   "wannier/gaas_band.dat.gz",
+   "wannier/gaas_centres.xyz",
+   "wannier/gaas_hr.dat.gz",
+   "wannier/gaas_model.json.gz",
+   "wannier/gaas_tb.dat.gz",
+   "wannier/gaas_wsvec.dat.gz"
+  ]
+ },
+ "steps": {
+  "source": "The DFT run of this project: the recipe of the DFT illustrative project GaAs (zinc blende), with its charge density kept.",
+  "mesh": "8 × 8 × 8 (512 k-points, Advanced plan). The nscf needs diagonalization = 'cg' here: the page's run does that by itself and says so.",
+  "projections": "Ga: s, p and As: s, p - eight functions, num_wann counted from them.",
+  "windows": "exclude_bands 1-5 (the Ga 3d semicore bands near −15 eV), outer −14 … 14.5 eV, frozen up to E_F + 1 eV: the valence bands and the bottom of the conduction band.",
+  "results": "Bands: valence on top of DFT; Spreads and centres: every function on its atom; the warnings: a few conduction states at the top of the frozen window."
+ },
+ "tries": [
+  {
+   "id": "frozen2",
+   "title": "Frozen window up to E_F + 2 eV",
+   "about": "More of the conduction band kept exactly (the lowest conduction band at Γ, L and X): compare the band error above the gap. The check warns that the window's top cuts a band - in GaAs's conduction band there is no gap to put it in.",
+   "change": {
+    "recipe": {
+     "windows": {
+      "outer": [
+       -14.0,
+       14.5
+      ],
+      "frozen": [
+       -14.0,
+       2.0
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "mesh6",
+   "title": "A coarser mesh: 6 × 6 × 6",
+   "about": "216 k-points (the Base plan): faster, but larger errors between mesh points and longer hoppings at the supercell edge.",
+   "change": {
+    "recipe": {
+     "mesh": [
+      6,
+      6,
+      6
+     ]
+    }
+   }
+  }
+ ],
+ "reference": "Made on PRAYOGA's own docker stack (Quantum ESPRESSO 7.5 and Wannier90 3.1.0 in the QE worker, 12 processes; PSL and PseudoDojo pseudopotentials as in the DFT illustrative project) and brought in with tools/wannier_examples/make_examples.py import."
+}

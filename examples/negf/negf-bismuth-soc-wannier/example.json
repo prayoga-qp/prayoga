@@ -1,0 +1,62 @@
+{
+ "id": "negf-bismuth-soc-wannier",
+ "order": 10,
+ "name": "Bismuth-SOC-Wannier90",
+ "material": "Bismuth wire, 2 × 2 cells",
+ "speciality": [
+  "Wannier90",
+  "Spin–orbit (spinors)",
+  "Kramers pairs"
+ ],
+ "summary": "A Wannier90 model of bismuth with spin–orbit coupling: spinor functions, transmission in even numbers (Kramers pairs), and a warning about centres far from the atoms.",
+ "seed": "bismuth_w90",
+ "model": "bismuth_w90_model.json.gz",
+ "model_source": "Wannier90 (spin–orbit): 10 spinor functions, random projections; TBmodels test data (Apache 2.0)",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 6,
+   "cells": {
+    "1": 2,
+    "2": 2
+   },
+   "lead_cells": 4,
+   "supercell": null
+  },
+  "calc": "transmission",
+  "form": {
+   "name": "Bi wire 2 × 2",
+   "energies": {
+    "min": -8,
+    "max": 6,
+    "n": 71
+   }
+  }
+ },
+ "expect": "Every T is even (Kramers pairs), a gap from −2.8 to 1.4 eV; no spin-resolved T; the model summary warns that centres lie up to 2.55 Å from the atoms.",
+ "steps": {
+  "model": "A spinor model (spin–orbit): read the yellow warning about the centres.",
+  "device": "Lead unit 4 cells: the longest hopping.",
+  "calc": "Run T(E) (about 10 s): only even values."
+ },
+ "tries": [
+  {
+   "id": "thin",
+   "title": "A thinner wire (1 × 1)",
+   "about": "Fewer channels, still in pairs.",
+   "change": {
+    "memory": {
+     "device": {
+      "cells": {
+       "1": 1,
+       "2": 1
+      }
+     },
+     "form": {
+      "name": "Bi wire 1 × 1"
+     }
+    }
+   }
+  }
+ ]
+}

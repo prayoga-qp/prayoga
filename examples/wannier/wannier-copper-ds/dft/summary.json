@@ -1,0 +1,45 @@
+{
+ "qe": {
+  "steps": {
+   "scf": {
+    "seconds": 13.5,
+    "returncode": 0,
+    "iterations": 8
+   },
+   "bands": {
+    "seconds": 13.5,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 1.5,
+    "returncode": 0
+   }
+  },
+  "nprocs": 2,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "2"
+  ],
+  "warnings": [],
+  "recipe": "Cu (fcc)",
+  "qe_version": "6.7MaX",
+  "problems": [],
+  "kpoints_path": 151,
+  "bands": 13,
+  "electrons": 11.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "fermi_energy_eV": 12.6278,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "vbm_point": 36,
+  "cbm_point": 89,
+  "band_overlap": true,
+  "gap_direct": false,
+  "projected_states": 9,
+  "seconds": 28.7,
+  "density_prefix": "copper"
+ }
+}

@@ -1,0 +1,83 @@
+# examples/skfitter/graphene-soc: the illustrative project as an SKFitter recipe. Made by
+# tools/skfitter_examples/make_references.py recipes from example.json and reference_report.json - run
+# that again rather than editing this file.
+format: prayoga-skfitter-recipe
+version: 1
+name: Graphene-Spin-Orbit
+description: 'Fully relativistic graphene: the 9 meV spin-orbit splitting fixes λ, then spin Berry curvature and spin Hall
+  conductivity.'
+seed: graphene_soc
+source:
+  code: espresso
+  files:
+    xml: qe_bands.xml
+    bands_in: qe_bands.in
+    scf: qe_scf.out
+    projwfc: qe_projwfc_up
+  sha256:
+    xml: 7a28e287586b2ddc5c3186e3072ef4c4d73c3cbd6993ae40a7953eb32e3ed12c
+    bands_in: e7eae79c34348d6ecdad947b4c6950aabeec9b997b8d219f2e5742ef61032466
+    scf: dea3e0fc733a20ef382166c55d71c458e47c5fa222308106d2024292ac3252cc
+    projwfc: b86f592725d83486ec9e348c9a7a4c29f13a3251ecafff2473ae92962f2b827f
+model:
+  orbitals:
+    C: [s, p]
+  magnetic_orbitals: {}
+  bands_below: 4
+  bands_above: 1
+  neighbours: 3
+  hopping: decay
+  soc: true
+  overlap: true
+  electrons: null
+  fit_eta: true
+  eta: 2.5
+  symprec: 0.001
+  model_states_only: false
+fit:
+  method: ls
+  starts: 8
+  refine_max_nfev: 300
+  seed: 0
+start:
+  set: harrison
+  initial:
+    lambda_C_p: 0.0077
+  bounds:
+    lambda_C_p: [0.00769, 0.00771]
+checks:
+- quantity: errors_meV.rmse
+  value: 128.78
+  abs: 19.32
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: errors_meV.symmetry_points
+  value: 141.02
+  abs: 21.15
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: errors_meV.near_fermi
+  value: 6.8
+  abs: 5.0
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: errors_meV.near_fermi_1eV
+  value: 20.23
+  abs: 5.0
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: edges_eV.tb.gap
+  value: 0.193
+  abs: 0.05
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: edges_eV.dft.gap
+  value: 0.1879
+  abs: 0.001
+  kind: regression
+  source: the DFT data (reference_report.json)
+- quantity: n_params
+  value: 19.0
+  abs: 0.5
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)

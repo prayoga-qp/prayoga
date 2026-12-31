@@ -1,0 +1,87 @@
+# examples/skfitter/EuMnBi: the illustrative project as an SKFitter recipe. Made by
+# tools/skfitter_examples/make_references.py recipes from example.json and reference_report.json - run
+# that again rather than editing this file.
+format: prayoga-skfitter-recipe
+version: 1
+name: EuMn2Bi2-Magnetic-f
+description: 'The hardest set-up: f, d and p orbitals together, exchange splitting with antiparallel moments on two elements,
+  and the strong spin-orbit coupling of Bi, fitted to a non-collinear DFT run.'
+seed: eumn2bi2
+source:
+  code: vasp
+  files:
+    vasprun: vasprun.xml.gz
+    kpoints: KPOINTS
+  sha256:
+    vasprun: c154d2d96980fae76358862b637eadd1ef350c9a980f13c4e6b3b799a0f058a9
+    kpoints: caf1ce0b5a8e110c4f0f894464cb471cc80411bcf17dbc8e40edf45a900a7029
+model:
+  orbitals:
+    Eu: [f]
+    Mn: [d]
+    Bi: [p]
+  magnetic_orbitals:
+    Eu: [f]
+    Mn: [d]
+  bands_below: 29
+  bands_above: 10
+  neighbours: 13
+  hopping: decay
+  soc: true
+  overlap: false
+  electrons: 58
+  fit_eta: false
+  eta: 2.5
+  symprec: 0.001
+  model_states_only: false
+fit:
+  method: ls
+  starts: 2
+  refine_max_nfev: 40
+  seed: 0
+start:
+  set: harrison
+  initial:
+    delta_spin_Mn_d: 7.0
+    delta_spin_Eu_f: 10.0
+    lambda_Bi_p: 1.25
+  bounds:
+    delta_spin_Mn_d: [0.0, 12.0]
+    delta_spin_Eu_f: [8.0, 14.0]
+    lambda_Bi_p: [1.249, 1.251]
+checks:
+- quantity: errors_meV.rmse
+  value: 158.11
+  abs: 23.72
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: errors_meV.symmetry_points
+  value: 186.69
+  abs: 28.0
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: errors_meV.near_fermi
+  value: 361.71
+  abs: 54.26
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: errors_meV.near_fermi_1eV
+  value: 256.93
+  abs: 38.54
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: edges_eV.tb.gap
+  value: 0.6101
+  abs: 0.0915
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: edges_eV.dft.gap
+  value: 0.0045
+  abs: 0.001
+  kind: regression
+  source: the DFT data (reference_report.json)
+- quantity: n_params
+  value: 26.0
+  abs: 0.5
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)

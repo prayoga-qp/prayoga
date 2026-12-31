@@ -1,0 +1,56 @@
+{
+ "id": "dft-ph-si-fd",
+ "order": 39,
+ "name": "Si phonons by finite displacements (phonopy) against DFPT",
+ "material": "Silicon, diamond structure (2 atoms), experimental lattice, fixed occupations",
+ "speciality": [
+  "Phonons",
+  "Finite displacements",
+  "phonopy",
+  "Supercell",
+  "DFPT comparison"
+ ],
+ "summary": "The same silicon as dft-ph-si, by finite displacements: phonopy displaces one atom in a 64-atom supercell, pw.x computes the forces, and the force constants give the dispersion - within a few cm⁻¹ of DFPT at Γ, X and L, with ε∞ from ph.x at Γ.",
+ "seed": "fd_si",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "provenance.json",
+  "qe_run.zip",
+  "qe_phonons.json",
+  "qe_phonopy.yaml.gz",
+  "qe_fd_forces.zip"
+ ],
+ "reference": "dft-ph-si's DFPT run (within max(5 cm⁻¹, 2 %)); neutron scattering (Nilsson & Nelin 1972).",
+ "check": "OK: X 140.8, 409.9, 461.5 and L 108.0, 373.3, 413.7, 490.0 cm⁻¹ against dft-ph-si's DFPT run (within max(5 cm⁻¹, 2 %)) and neutron scattering (within max(15 cm⁻¹, 8 %)); ε∞ 14.03 from ph.x at Γ; no imaginary modes; regression on the stack run",
+ "tries": [
+  {
+   "id": "small-supercell",
+   "title": "A 3 × 3 × 3 supercell of the primitive cell",
+   "about": "54 atoms, a little smaller, but X and L are not on its q-grid: they are interpolated, and the transverse acoustic mode at X comes out about 12 % low (122 against DFPT's 139 cm⁻¹).",
+   "change": {
+    "set": {
+     "phonons.supercell": [
+      3,
+      3,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "id": "no-nac",
+   "title": "Without ph.x at Γ",
+   "about": "nac: off - no ε∞ and Born charges, and in silicon nothing changes in the frequencies: a non-polar crystal has no LO-TO splitting. The run is shorter by ph.x's Γ point.",
+   "change": {
+    "set": {
+     "phonons.nac": "off"
+    }
+   }
+  }
+ ]
+}

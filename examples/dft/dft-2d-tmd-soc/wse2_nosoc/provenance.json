@@ -1,0 +1,293 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-29T18:07:29+00:00",
+ "job": {
+  "id": "53fe905660e24246986ef92c0865122a",
+  "kind": "dft.qe",
+  "project_id": "f2ba7f4d09f24e308873b6f0cd1fa6d2",
+  "created": "2026-10-29T17:58:38Z",
+  "started": "2026-10-29T18:05:46Z",
+  "seed": "t_tmd_soc_wse2_nosoc",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 24,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "24"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "WSe2 monolayer without spin-orbit coupling",
+  "description": "From 2D examples (experimental structure): WSe2, space group P-6m2 (187), 3 atoms in the the cell of the file, 2D layer (vacuum along a3).",
+  "protocol": {
+   "name": "balanced",
+   "library": "PseudoDojo 0.4 PBE SR standard"
+  },
+  "species": [
+   {
+    "label": "W",
+    "element": "W",
+    "mass": 183.84,
+    "pseudo": "W.dojo04-pbe-sr.upf",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   },
+   {
+    "label": "Se",
+    "element": "Se",
+    "mass": 78.971,
+    "pseudo": "Se.dojo04-pbe-sr.upf",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      3.282,
+      0.0,
+      0.0
+     ],
+     [
+      -1.641,
+      2.8422953752,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      20.0
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "W",
+     "position": [
+      0.6666666667,
+      0.3333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.3333333333,
+      0.6666666667,
+      0.5836
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.3333333333,
+      0.6666666667,
+      0.4164
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 86,
+   "ecutrho": 344
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.01
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    12,
+    12,
+    1
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": null,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 55,
+      "label": "G"
+     },
+     {
+      "k": [
+       -0.5,
+       0.0,
+       0.0
+      ],
+      "n": 32,
+      "label": "M"
+     },
+     {
+      "k": [
+       -0.6666666667,
+       0.3333333333,
+       0.0
+      ],
+      "n": 63,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 1,
+      "label": "G"
+     }
+    ]
+   },
+   "conv_thr": null,
+   "diago_full_acc": null
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": null,
+  "defect": null,
+  "surface": null,
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "W",
+   "element": "W",
+   "file": "W.dojo04-pbe-sr.upf",
+   "md5": "cb94e439a9e4ea809831d6e90c63864e",
+   "size": 282123,
+   "sources": [
+    "PseudoDojo 0.4 PBE SR standard"
+   ],
+   "own_file": false,
+   "functional": "PBE",
+   "relativistic": "scalar",
+   "pseudo_type": "NC"
+  },
+  {
+   "species": "Se",
+   "element": "Se",
+   "file": "Se.dojo04-pbe-sr.upf",
+   "md5": "3cc46b3642295b3f4fdae63b742ce36d",
+   "size": 209555,
+   "sources": [
+    "PseudoDojo 0.4 PBE SR standard"
+   ],
+   "own_file": false,
+   "functional": "PBE",
+   "relativistic": "scalar",
+   "pseudo_type": "NC"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "PseudoDojo 0.4 PBE SR standard",
+   "family": "PseudoDojo 0.4 PBE standard",
+   "url": "http://www.pseudo-dojo.org",
+   "licence": "CC BY 4.0",
+   "citation": "M. J. van Setten, M. Giantomassi, E. Bousquet, M. J. Verstraete, D. R. Hamann, X. Gonze, G.-M. Rignanese, Comput. Phys. Commun. 226, 39 (2018)"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 24,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "24"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 13.6,
+    "returncode": 0,
+    "iterations": 11
+   },
+   "bands": {
+    "seconds": 83.7,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 5.0,
+    "returncode": 0
+   }
+  },
+  "seconds": 102.4,
+  "fermi_energy_eV": 1.6761,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 1.655879,
+  "kpoints_path": 151,
+  "bands": 32,
+  "electrons": 46.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [],
+  "gap_direct": true
+ },
+ "files": {
+  "qe_bands.xml": "126bb78ff6304558808c12bfa3897c37",
+  "qe_bands.in": "cd3af08e808d4a9baee8df4eda21be7e",
+  "qe_scf.out": "de5fea9e80c0486f84b0313fabc8cf66",
+  "qe_projwfc_up": "e7172a4bfb304361b8804e86264516ff",
+  "qe_density.zip": "a156afad487042f0a8251ca33c1294e4"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "M. J. van Setten, M. Giantomassi, E. Bousquet, M. J. Verstraete, D. R. Hamann, X. Gonze, G.-M. Rignanese, Comput. Phys. Commun. 226, 39 (2018)"
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "id": "dft-pt-soc",
+ "order": 12,
+ "name": "Pt - strong spin-orbit coupling in a metal",
+ "material": "Platinum, fcc (1 atom)",
+ "speciality": [
+  "Spin-orbit coupling",
+  "Heavy metal",
+  "For the spin Hall effect"
+ ],
+ "summary": "Fully relativistic platinum: spin-orbit splittings of several tenths of an eV at E_F, the source of its large spin Hall conductivity.",
+ "seed": "pt_soc",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "provenance.json",
+  "qe_run.zip"
+ ],
+ "reference": "Agrees with the VASP data of the Platinum-SOC project to 0.09 eV RMS, 0.02 eV after a 0.09 eV shift of E_F.",
+ "check": "OK: a metal; the bands match VASP to 16 meV after the E_F shift",
+ "tries": [
+  {
+   "id": "no-soc",
+   "title": "Without spin-orbit coupling",
+   "about": "Scalar-relativistic: the d bands at Γ and X stay degenerate - compare the bands near E_F.",
+   "change": {
+    "spin": "none"
+   }
+  }
+ ]
+}

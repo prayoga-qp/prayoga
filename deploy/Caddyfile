@@ -1,0 +1,71 @@
+# The public web site: HTTPS (certificates from Let's Encrypt; DNS of PRAYOGA_DOMAIN must point to this server and
+# ports 80 and 443 must be open), the web front end, and the API and login behind it.
+{
+	email {$ACME_EMAIL}
+}
+
+# Other names of the site (PRAYOGA_REDIRECT_DOMAINS, e.g. "prayoga-qp.in" when PRAYOGA_DOMAIN is www.prayoga-qp.in):
+# HTTPS for them too, and a permanent redirect to PRAYOGA_DOMAIN. Unset: this block matches no real name.
+{$PRAYOGA_REDIRECT_DOMAINS:http://redirect.invalid} {
+	redir https://{$PRAYOGA_DOMAIN}{uri} permanent
+}
+
+# The site: PRAYOGA_DOMAIN (the main name: logins, links, upload addresses) and PRAYOGA_ALSO_DOMAINS (other names served
+# as they are, e.g. an old name until it becomes a redirect; separated by spaces; each gets its own certificate).
+{$PRAYOGA_DOMAIN} {$PRAYOGA_ALSO_DOMAINS} {
+	encode zstd gzip
+
+	# Keycloak's admin console: only from the addresses in KEYCLOAK_ADMIN_ALLOW (default: everywhere)
+	@kcadmin path /auth/admin /auth/admin/*
+	handle @kcadmin {
+		@outside not remote_ip {$KEYCLOAK_ADMIN_ALLOW:0.0.0.0/0 ::/0}
+		respond @outside "Not found" 404
+		reverse_proxy keycloak:8080
+	}
+	handle /auth/* {
+		reverse_proxy keycloak:8080
+	}
+
+	# file uploads (the API checks each against the size the user reserved and the plan's limit)
+	handle /api/uploads/* {
+		reverse_proxy api:8000
+	}
+	handle /api/* {
+		request_body {
+			max_size 20MB
+		}
+		reverse_proxy api:8000 {
+			flush_interval -1
+		}
+	}
+
+	# before the public release (PRAYOGA_PUBLIC_RELEASE, default false): the about page and the app leave out the
+	# links to the repository, PyPI, the images and the DOI ("public release coming soon")
+	handle /site/public-release {
+		header Content-Type "text/plain; charset=utf-8"
+		header Cache-Control no-store
+		respond "{$PRAYOGA_PUBLIC_RELEASE:false}" 200
+	}
+
+	handle {
+		root * /srv/web
+		# the app's files have a hash in their name: cached for good. Every page (index.html, which names them) and
+		# build.json are checked each time, so a browser never keeps running an older app after an update
+		@assets path /assets/*
+		header @assets Cache-Control "public, max-age=31536000, immutable"
+		@pages not path /assets/*
+		header @pages Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+		# no framing by other sites (Keycloak's pages keep their own, stricter policy)
+		?Content-Security-Policy "frame-ancestors 'self'"
+		-Server
+	}
+}

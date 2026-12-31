@@ -1,0 +1,134 @@
+{
+ "example": "mos2-TMDC-2D",
+ "skfitter": "1.1.3",
+ "made_by": "tools/skfitter_examples/make_references.py run (server/tests/test_examples.py::test_example_end_to_end)",
+ "errors_meV": {
+  "rmse": 115.13,
+  "symmetry_points": 97.95,
+  "near_fermi": 104.94,
+  "near_fermi_1eV": 78.24
+ },
+ "gaps_near_fermi_rms_meV": null,
+ "n_params": 34,
+ "at_bounds": 7,
+ "properties": [
+  "electronic.bands",
+  "geometric.shc",
+  "geometric.spin_berry"
+ ],
+ "levels_eV": {
+  "Γ": {
+   "dft": [-2.5688, -2.5688, -1.7209, -1.7209, -1.647, -1.647, -0.4985, -0.4985, 1.5643, 1.5643, 1.6432, 1.6432],
+   "tb": [-2.2423, -2.2423, -2.1072, -2.1072, -1.5591, -1.5591, -0.407, -0.407, 1.5549, 1.5549, 1.7478, 1.7478]
+  },
+  "M": {
+   "dft": [-2.167, -2.167, -1.9881, -1.9881, -1.9841, -1.9841, -1.6265, -1.6265, 1.0938, 1.0938, 1.1365, 1.1365],
+   "tb": [-2.204, -2.204, -2.0921, -2.0921, -1.8944, -1.8944, -1.634, -1.634, 1.1124, 1.1124, 1.1614, 1.1614]
+  },
+  "K": {
+   "dft": [-3.4078, -3.4078, -3.3841, -3.3841, -1.2186, -1.2186, -1.0706, -1.0706, 0.5712, 0.5712, 0.5959, 0.5959],
+   "tb": [-3.4263, -3.4263, -3.3534, -3.3534, -1.2459, -1.2459, -1.0004, -1.0004, 0.5211, 0.5211, 0.6694, 0.6694]
+  },
+  "A": {
+   "dft": [-2.5737, -2.5737, -2.5737, -2.5737, -0.7815, -0.7815, -0.7815, -0.7815, 1.621, 1.621, 1.621, 1.621],
+   "tb": [-2.5641, -2.5641, -2.5641, -2.5641, -0.8337, -0.8337, -0.8337, -0.8337, 1.6513, 1.6513, 1.6513, 1.6513]
+  },
+  "L": {
+   "dft": [-2.0745, -2.0745, -2.0745, -2.0745, -1.7239, -1.7239, -1.7239, -1.7239, 1.1129, 1.1129, 1.1129, 1.1129],
+   "tb": [-2.1429, -2.1429, -2.1429, -2.1429, -1.7204, -1.7204, -1.7204, -1.7204, 1.0889, 1.0889, 1.0889, 1.0889]
+  },
+  "H": {
+   "dft": [-3.3741, -3.3741, -3.35, -3.35, -1.2023, -1.2023, -1.0552, -1.0552, 0.5828, 0.5828, 0.5856, 0.5856],
+   "tb": [-3.4249, -3.4249, -3.352, -3.352, -1.2459, -1.2459, -1.0004, -1.0004, 0.5898, 0.5898, 0.6144, 0.6144]
+  }
+ },
+ "edges_eV": {
+  "dft": {
+   "vbm": -0.4985,
+   "cbm": 0.4707,
+   "gap": 0.9692
+  },
+  "tb": {
+   "vbm": -0.407,
+   "cbm": 0.5015,
+   "gap": 0.9085
+  }
+ },
+ "params": {
+  "e_orbit0_Mo_d_e1": 1.5,
+  "e_orbit0_Mo_d_e2": -0.266315,
+  "e_orbit0_Mo_dz2": -2.5,
+  "e_orbit2_S_pxy": -5.29842,
+  "e_orbit2_S_pz": -2.796759,
+  "e_site0_Mo_d_e1": 1.5,
+  "e_site0_Mo_d_e2": -0.266315,
+  "e_site0_Mo_dz2": -2.5,
+  "e_site1_Mo_d_e1": 1.5,
+  "e_site1_Mo_d_e2": -0.266315,
+  "e_site1_Mo_dz2": -2.5,
+  "e_site2_S_pxy": -5.29842,
+  "e_site2_S_pz": -2.796759,
+  "e_site3_S_pxy": -5.29842,
+  "e_site3_S_pz": -2.796759,
+  "e_site4_S_pxy": -5.29842,
+  "e_site4_S_pz": -2.796759,
+  "e_site5_S_pxy": -5.29842,
+  "e_site5_S_pz": -2.796759,
+  "eta_Mo_de1-Mo_de1_ddd": 2.5,
+  "eta_Mo_de1-Mo_de1_ddp": 2.5,
+  "eta_Mo_de2-Mo_de2_ddd": 2.5,
+  "eta_Mo_de2-Mo_de2_ddp": 2.5,
+  "eta_Mo_de2-Mo_de2_dds": 2.5,
+  "eta_Mo_de2-Mo_dz2_ddd": 2.5,
+  "eta_Mo_de2-Mo_dz2_dds": 2.5,
+  "eta_Mo_dz2-Mo_dz2_ddd": 2.5,
+  "eta_Mo_dz2-Mo_dz2_dds": 2.5,
+  "eta_S_pxy-Mo_de1_pdp": 2.5,
+  "eta_S_pxy-Mo_de1_pds": 2.5,
+  "eta_S_pxy-Mo_de2_pdp": 2.5,
+  "eta_S_pxy-Mo_de2_pds": 2.5,
+  "eta_S_pxy-Mo_dz2_pdp": 2.5,
+  "eta_S_pxy-Mo_dz2_pds": 2.5,
+  "eta_S_pxy-S_pxy_ppp": 2.5,
+  "eta_S_pxy-S_pxy_pps": 2.5,
+  "eta_S_pxy-S_pz_ppp": 2.5,
+  "eta_S_pxy-S_pz_pps": 2.5,
+  "eta_S_pz-Mo_de1_pdp": 2.5,
+  "eta_S_pz-Mo_de1_pds": 2.5,
+  "eta_S_pz-Mo_de2_pdp": 2.5,
+  "eta_S_pz-Mo_de2_pds": 2.5,
+  "eta_S_pz-Mo_dz2_pdp": 2.5,
+  "eta_S_pz-Mo_dz2_pds": 2.5,
+  "eta_S_pz-S_pz_ppp": 2.5,
+  "eta_S_pz-S_pz_pps": 2.5,
+  "lambda_Mo_d": 0.12327,
+  "lambda_S_p": 0.12,
+  "v_Mo_de1-Mo_de1_ddd_0": 0.472203,
+  "v_Mo_de1-Mo_de1_ddp_0": 1.608908,
+  "v_Mo_de2-Mo_de2_ddd_0": 0.357848,
+  "v_Mo_de2-Mo_de2_ddp_0": 1.272652,
+  "v_Mo_de2-Mo_de2_dds_0": -1.044969,
+  "v_Mo_de2-Mo_dz2_ddd_0": -0.243933,
+  "v_Mo_de2-Mo_dz2_dds_0": -1.609067,
+  "v_Mo_dz2-Mo_dz2_ddd_0": -0.132381,
+  "v_Mo_dz2-Mo_dz2_dds_0": -2.832486,
+  "v_S_pxy-Mo_de1_pdp_0": 1.214125,
+  "v_S_pxy-Mo_de1_pds_0": -3.6097,
+  "v_S_pxy-Mo_de2_pdp_0": 0.520283,
+  "v_S_pxy-Mo_de2_pds_0": -2.801604,
+  "v_S_pxy-Mo_dz2_pdp_0": 2.325317,
+  "v_S_pxy-Mo_dz2_pds_0": 2.0,
+  "v_S_pxy-S_pxy_ppp_0": -1.493575,
+  "v_S_pxy-S_pxy_pps_0": 2.08074,
+  "v_S_pxy-S_pz_ppp_0": 0.506425,
+  "v_S_pxy-S_pz_pps_0": 0.695706,
+  "v_S_pz-Mo_de1_pdp_0": -0.112391,
+  "v_S_pz-Mo_de1_pds_0": -1.453169,
+  "v_S_pz-Mo_de2_pdp_0": 1.306509,
+  "v_S_pz-Mo_de2_pds_0": -2.356566,
+  "v_S_pz-Mo_dz2_pdp_0": 1.817851,
+  "v_S_pz-Mo_dz2_pds_0": -3.153304,
+  "v_S_pz-S_pz_ppp_0": -0.384104,
+  "v_S_pz-S_pz_pps_0": 0.78679
+ }
+}

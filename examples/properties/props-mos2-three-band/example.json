@@ -1,0 +1,115 @@
+{
+  "id": "props-mos2-three-band",
+  "order": 8,
+  "name": "MoS₂ three-band model",
+  "material": "MoS₂ monolayer - three-band model (textbook)",
+  "speciality": [
+    "Textbook model",
+    "Valley Berry curvature",
+    "Valley Chern numbers",
+    "Valley Zeeman"
+  ],
+  "summary": "The minimal model of a single MoS₂ layer (no inversion): valley Berry curvature, spin-valley locking and the valley Zeeman effect.",
+  "seed": "mos2_3band",
+  "model": {
+    "textbook": "mos2_three_band",
+    "params": {
+      "soc": true,
+      "shift": -0.8
+    }
+  },
+  "model_source": "Textbook: Liu, Shan, Yao, Yao and Xiao, PRB 88, 085433 (2013), GGA set, with SOC (parameters quoted from memory)",
+  "expect": "A direct gap of 1.59 eV at K and K′; Ω of opposite sign at K and K′; C = 0, valley Chern ∓1.08 (two spin bands); σ_xy = 0 until a field and holes.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {
+        "weights": "spin"
+      },
+      "note": "the valence band split by spin-orbit coupling at K and K′"
+    },
+    {
+      "calculator": "geometric.berry_curvature",
+      "inputs": {
+        "mode": "map",
+        "nk": 100
+      },
+      "note": "opposite at K and K′"
+    },
+    {
+      "calculator": "geometric.chern",
+      "inputs": {
+        "nk": 60
+      },
+      "note": "C = 0; valley Chern ∓1.08"
+    },
+    {
+      "calculator": "geometric.shc",
+      "inputs": {
+        "mesh": [
+          120,
+          120,
+          1
+        ],
+        "energies": {
+          "min": -1.2,
+          "max": 1.2,
+          "n": 97
+        },
+        "smearing": 0.005
+      },
+      "note": "zero in the gap"
+    }
+  ],
+  "tries": [
+    {
+      "id": "zeeman",
+      "title": "Zeeman field 10 T, hole-doped",
+      "about": "No anomalous Hall conductivity in the gap; about −0.8 S/cm once E_F is in the valence band at K (−0.80 to −1.0 eV).",
+      "change": {
+        "modifiers": [
+          {
+            "kind": "zeeman",
+            "B": [
+              0,
+              0,
+              10
+            ]
+          }
+        ],
+        "calculator": "geometric.ahc",
+        "inputs": {
+          "geometric.ahc": {
+            "mesh": [
+              120,
+              120,
+              1
+            ],
+            "energies": {
+              "min": -1.0,
+              "max": -0.6,
+              "n": 9
+            },
+            "smearing": 0.002
+          }
+        }
+      }
+    },
+    {
+      "id": "nosoc",
+      "title": "Without spin-orbit coupling",
+      "about": "A spinless model: no valence-band splitting, and the valley curvature of one band.",
+      "change": {
+        "params": {
+          "soc": false
+        },
+        "calculator": "electronic.bands",
+        "inputs": {
+          "electronic.bands": {
+            "weights": "none"
+          }
+        }
+      }
+    }
+  ]
+}

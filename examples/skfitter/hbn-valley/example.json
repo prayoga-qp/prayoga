@@ -1,0 +1,76 @@
+{
+  "id": "hbn-valley",
+  "order": 3,
+  "name": "hBN-Valley",
+  "material": "Hexagonal boron nitride (BN) - 2D monolayer",
+  "speciality": [
+    "Quantum ESPRESSO files",
+    "Two elements",
+    "pz model of the model's own states",
+    "Valley Berry curvature (map)"
+  ],
+  "summary": "Broken inversion symmetry: Berry curvature of opposite sign at K and K′.",
+  "code": "espresso",
+  "files": {
+    "qe_xml": "qe_bands.xml",
+    "qe_bands_in": "qe_bands.in",
+    "qe_scf": "qe_scf.out",
+    "qe_projwfc": "qe_projwfc_up"
+  },
+  "seed": "hbn",
+  "cfg": {
+    "orbital_config": {
+      "B": [
+        "pz"
+      ],
+      "N": [
+        "pz"
+      ]
+    },
+    "magnetic_orbitals": {},
+    "n_bands_below": 1,
+    "n_bands_above": 1,
+    "n_neighbors": 3,
+    "symprec": 0.001,
+    "fit_eta": true,
+    "fixed_eta": 2.5,
+    "include_soc": false,
+    "non_orthogonal": true,
+    "model_states_only": true,
+    "tb_nelect": null
+  },
+  "opts": {
+    "method": "ls",
+    "n_starts": 8,
+    "refine_max_nfev": 300,
+    "seed": 0
+  },
+  "start_set": "harrison",
+  "properties_continue": {
+    "what": "the Berry curvature map (opposite signs at K and K′), Wilson loops and valley Chern numbers",
+    "calculations": [
+      {
+        "calculator": "geometric.berry_curvature",
+        "inputs": {
+          "mode": "map",
+          "nk": 120
+        }
+      },
+      {
+        "calculator": "geometric.wilson"
+      },
+      {
+        "calculator": "geometric.chern",
+        "inputs": {
+          "nk": 120
+        }
+      }
+    ]
+  },
+  "steps": {
+    "dft": "The four Quantum ESPRESSO files are already chosen: press Read the DFT data.",
+    "setup": "pz on B and N, only pz-like states fitted, Harrison starting values: press Run fit.",
+    "result": "About 19 meV; the gap at K is 4.68 eV (DFT 4.70). Next: properties.",
+    "properties": "Export the Wannier files for other codes (the band check runs on them); then Continue in Properties: the Berry curvature map (opposite signs at K and K′), Wilson loops and valley Chern numbers."
+  }
+}

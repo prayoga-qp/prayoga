@@ -1,0 +1,23 @@
+# The `prayoga` meta package on PyPI: installs prayoga-core (the computing core, ../../pyproject.toml). Built and
+# published with prayoga-core at a release (same version):  python -m build packaging/meta-prayoga
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prayoga"
+version = "1.0.0"
+description = "PRAYOGA (Platform for Research and Academia: Yoga of Gyana and Application): installs prayoga-core"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "AGPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "PRAYOGA authors, IIT Bombay", email = "support@prayoga-qp.in" }]
+dependencies = ["prayoga-core==1.0.0"]
+
+[project.urls]
+Homepage = "https://prayoga-qp.in"
+Source = "https://github.com/prayoga-qp/prayoga"
+
+[tool.setuptools]
+py-modules = []

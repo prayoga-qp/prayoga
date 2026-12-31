@@ -1,0 +1,95 @@
+{
+  "id": "iron-magnetic",
+  "order": 6,
+  "name": "Iron-Magnetic",
+  "material": "Iron (Fe) - BCC",
+  "speciality": [
+    "VASP files (spin-polarised)",
+    "Magnetic material (exchange splitting δ)",
+    "Spin-orbit coupling added (λ fixed)",
+    "AHC"
+  ],
+  "summary": "Ferromagnetic iron: the exchange splitting is fitted, spin-orbit coupling is added by hand, and the anomalous Hall conductivity follows.",
+  "code": "vasp",
+  "files": {
+    "vasprun": "vasprun.xml",
+    "kpoints": "KPOINTS"
+  },
+  "seed": "fe",
+  "cfg": {
+    "orbital_config": {
+      "Fe": [
+        "s",
+        "p",
+        "d"
+      ]
+    },
+    "magnetic_orbitals": {
+      "Fe": [
+        "s",
+        "d"
+      ]
+    },
+    "n_bands_below": 7,
+    "n_bands_above": 1,
+    "n_neighbors": 3,
+    "symprec": 0.001,
+    "fit_eta": true,
+    "fixed_eta": 2.5,
+    "include_soc": true,
+    "non_orthogonal": false,
+    "model_states_only": false,
+    "tb_nelect": null
+  },
+  "opts": {
+    "method": "ls",
+    "n_starts": 8,
+    "refine_max_nfev": 300,
+    "seed": 0
+  },
+  "start_set": "harrison",
+  "overrides": {
+    "lambda_Fe_d": [
+      0.06,
+      0.0599,
+      0.0601
+    ],
+    "lambda_Fe_p": [
+      0.0,
+      0.0,
+      0.0001
+    ]
+  },
+  "properties_continue": {
+    "what": "bands with spin weights and the anomalous Hall conductivity",
+    "calculations": [
+      {
+        "calculator": "electronic.bands",
+        "inputs": {
+          "weights": "spin"
+        }
+      },
+      {
+        "calculator": "geometric.ahc",
+        "inputs": {
+          "mesh": [
+            40,
+            40,
+            40
+          ],
+          "energies": {
+            "min": -2,
+            "max": 2,
+            "n": 201
+          }
+        }
+      }
+    ]
+  },
+  "steps": {
+    "dft": "The two VASP files (collinear, spin-polarised) are already chosen: press Read the DFT data.",
+    "setup": "Fe s, p, d; exchange splitting on s and d; spin-orbit coupling on with λ(Fe, d) fixed at 60 meV: press Run fit (a few minutes).",
+    "result": "About 140 meV; δ(Fe, d) comes out near 2.2 eV. Next: properties.",
+    "properties": "Export the Wannier files for other codes (the band check runs on them); then Continue in Properties: bands with spin weights and the anomalous Hall conductivity."
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "props-cubic-mass",
+  "order": 13,
+  "name": "Simple cubic s band: effective mass",
+  "material": "One s orbital, simple cubic (textbook)",
+  "speciality": [
+    "Textbook model",
+    "Effective masses",
+    "DOS",
+    "Analytic check"
+  ],
+  "summary": "A cosine band whose effective mass and density of states are known exactly: a check of the tools.",
+  "seed": "cubic_s",
+  "model": {
+    "textbook": "cubic_s",
+    "params": {
+      "t": 1.0,
+      "a": 3.0
+    }
+  },
+  "model_source": "Textbook: E = −2t Σ cos(k a), t = 1 eV, a = 3 Å",
+  "expect": "m* = ħ²/(2 t a²) = 0.424 mₑ at Γ (the band bottom); a 12 eV wide band; a metal at E_F = 0 (half filled).",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {},
+      "note": "from −6t at Γ to +6t at R"
+    },
+    {
+      "calculator": "electronic.masses",
+      "inputs": {
+        "where": "point",
+        "k": [
+          0,
+          0,
+          0
+        ],
+        "band": 0
+      },
+      "note": "isotropic, 0.424 mₑ"
+    },
+    {
+      "calculator": "electronic.dos",
+      "inputs": {
+        "mesh": [
+          40,
+          40,
+          40
+        ],
+        "energies": {
+          "min": -7,
+          "max": 7,
+          "n": 701
+        }
+      },
+      "note": "√E at the band edges, flat-topped in the middle"
+    }
+  ],
+  "tries": [
+    {
+      "id": "t2",
+      "title": "t = 2 eV",
+      "about": "Twice the hopping: half the mass (0.212 mₑ), twice the bandwidth.",
+      "change": {
+        "params": {
+          "t": 2.0
+        },
+        "calculator": "electronic.masses"
+      }
+    },
+    {
+      "id": "a4",
+      "title": "a = 4 Å",
+      "about": "A longer bond, the same 12 eV bandwidth in a smaller zone: the mass falls as 1/a² (0.238 mₑ).",
+      "change": {
+        "params": {
+          "a": 4.0
+        },
+        "calculator": "electronic.masses"
+      }
+    }
+  ]
+}

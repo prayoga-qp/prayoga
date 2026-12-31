@@ -1,0 +1,671 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-21T13:49:41+00:00",
+ "job": {
+  "id": "1e65553ffbf846eb914dd88486894adf",
+  "kind": "dft.qe",
+  "project_id": "997fbff6b811422caf6c831dd14dd810",
+  "created": "2026-10-21T11:41:36Z",
+  "started": "2026-10-21T11:41:36Z",
+  "seed": "s_pt111_o_clean",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "relax",
+   "scf",
+   "potential",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "Pt (Fm-3m) (111) 2x2: clean slab (16 atoms, the adsorbate run's settings)",
+  "description": "The clean (111) 2x2 slab of Pt (Fm-3m) with the settings of Pt (Fm-3m) (111) 2x2: O@fcc (17 atoms): the reference of the adsorption energy.",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Pt",
+    "element": "Pt",
+    "mass": 195.08,
+    "pseudo": "pt_pbe_v1.4.uspp.F.UPF",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      5.5496568615,
+      -0.0,
+      0.0
+     ],
+     [
+      2.7748284307,
+      4.8061438243,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      26.7969137791
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Pt",
+     "position": [
+      0.25,
+      0.25,
+      0.3265301397
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.75,
+      0.25,
+      0.3265301397
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.25,
+      0.75,
+      0.3265301397
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.75,
+      0.75,
+      0.3265301397
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.0833333333,
+      0.0833333333,
+      0.4110786047
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.5833333333,
+      0.0833333333,
+      0.4110786047
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.0833333333,
+      0.5833333333,
+      0.4110786047
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.5833333333,
+      0.5833333333,
+      0.4110786047
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.4166666667,
+      0.4166666667,
+      0.4956270697
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.9166666667,
+      0.4166666667,
+      0.4956270697
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.4166666667,
+      0.9166666667,
+      0.4956270697
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.9166666667,
+      0.9166666667,
+      0.4956270697
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.25,
+      0.25,
+      0.5801755347
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.75,
+      0.25,
+      0.5801755347
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.25,
+      0.75,
+      0.5801755347
+     ]
+    },
+    {
+     "species": "Pt",
+     "position": [
+      0.75,
+      0.75,
+      0.5801755347
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 50.0,
+   "ecutrho": 400.0
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.01
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    7,
+    7,
+    1
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": 148,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 15,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.5,
+       0.0,
+       0.0
+      ],
+      "n": 8,
+      "label": "M"
+     },
+     {
+      "k": [
+       0.6666666667,
+       0.3333333333,
+       0.0
+      ],
+      "n": 17,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 1,
+      "label": "G"
+     }
+    ]
+   },
+   "conv_thr": 2.6e-07,
+   "diago_full_acc": false
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": {
+   "forc_conv_thr": 0.001,
+   "etot_conv_thr": 0.0001,
+   "nstep": 50,
+   "fixed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "free_radius": null,
+   "center": null
+  },
+  "defect": null,
+  "surface": {
+   "kind": "slab",
+   "label": "(111) 2x2",
+   "host": "Pt (Fm-3m)",
+   "miller": [
+    1,
+    1,
+    1
+   ],
+   "miller_primitive": [
+    1,
+    1,
+    1
+   ],
+   "termination": 0,
+   "shift": 0.5,
+   "symmetric": true,
+   "stoichiometric": true,
+   "polar": null,
+   "top": "Pt",
+   "bottom": "Pt",
+   "supercell": [
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "cells": 4,
+   "layers": 4,
+   "layer_z_A": [
+    8.75,
+    11.0156,
+    13.2813,
+    15.5469
+   ],
+   "layer_atoms": [
+    [
+     1,
+     2,
+     3,
+     4
+    ],
+    [
+     5,
+     6,
+     7,
+     8
+    ],
+    [
+     9,
+     10,
+     11,
+     12
+    ],
+    [
+     13,
+     14,
+     15,
+     16
+    ]
+   ],
+   "top_layer": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "bottom_layer": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "fixed_layers": [
+    1,
+    2
+   ],
+   "fix": "bottom",
+   "area_A2": 26.67245,
+   "vacuum_A": 20.0,
+   "thickness_A": 6.7969,
+   "slab_z": [
+    0.32653,
+    0.580176
+   ],
+   "dipole": {
+    "tefield": true,
+    "dipfield": true,
+    "edir": 3,
+    "emaxpos": 0.925365,
+    "eopreg": 0.055977,
+    "eamp": 0.0
+   },
+   "units": 4,
+   "atoms_total": 16,
+   "host_recipe": {
+    "format": "prayog-qe-recipe",
+    "version": 1,
+    "name": "Pt (Fm-3m)",
+    "structure": {
+     "lattice": {
+      "ibrav": 0,
+      "vectors": [
+       [
+        0.0,
+        1.9621,
+        1.9621
+       ],
+       [
+        1.9621,
+        0.0,
+        1.9621
+       ],
+       [
+        1.9621,
+        1.9621,
+        0.0
+       ]
+      ]
+     },
+     "positions": "crystal",
+     "atoms": [
+      [
+       "Pt",
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "species": {
+     "Pt": {
+      "pseudo": "pt_pbe_v1.4.uspp.F.UPF"
+     }
+    },
+    "spin": "none",
+    "cutoffs": {
+     "ecutwfc": 35,
+     "ecutrho": 280
+    },
+    "occupations": {
+     "kind": "smearing",
+     "smearing": "mv",
+     "degauss": 0.01
+    },
+    "scf": {
+     "kmesh": [
+      14,
+      14,
+      14
+     ]
+    },
+    "bands": {
+     "nbnd": "auto",
+     "path": {
+      "units": "crystal_b",
+      "points": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        23,
+        "G"
+       ],
+       [
+        0.5,
+        0.0,
+        0.5,
+        12,
+        "X"
+       ],
+       [
+        0.5,
+        0.25,
+        0.75,
+        8,
+        "W"
+       ],
+       [
+        0.375,
+        0.375,
+        0.75,
+        25,
+        "K"
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        20,
+        "G"
+       ],
+       [
+        0.5,
+        0.5,
+        0.5,
+        14,
+        "L"
+       ],
+       [
+        0.625,
+        0.25,
+        0.625,
+        8,
+        "U"
+       ],
+       [
+        0.5,
+        0.25,
+        0.75,
+        17,
+        "W"
+       ],
+       [
+        0.5,
+        0.5,
+        0.5,
+        14,
+        "L"
+       ],
+       [
+        0.375,
+        0.375,
+        0.75,
+        1,
+        "K"
+       ],
+       [
+        0.625,
+        0.25,
+        0.625,
+        8,
+        "U"
+       ],
+       [
+        0.5,
+        0.0,
+        0.5,
+        1,
+        "X"
+       ]
+      ]
+     }
+    },
+    "electrons": {
+     "conv_thr": 1e-09
+    },
+    "protocol": {
+     "name": "balanced",
+     "library": "SSSP 1.3.0 PBE efficiency"
+    }
+   },
+   "reference": true,
+   "adsorbates": []
+  },
+  "extra": {
+   "control": {
+    "tefield": true,
+    "dipfield": true
+   },
+   "system": {
+    "edir": 3,
+    "emaxpos": 0.925365,
+    "eopreg": 0.055977,
+    "eamp": 0.0
+   },
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Pt",
+   "element": "Pt",
+   "file": "pt_pbe_v1.4.uspp.F.UPF",
+   "md5": "f09d6de1a584b5a045c4fc126da2d0c4",
+   "size": 675946,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBX PBC PBE functional",
+   "relativistic": "scalar",
+   "pseudo_type": "US"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ],
+  "steps": {
+   "relax": {
+    "seconds": 6265.0,
+    "returncode": 0,
+    "bfgs_steps": 8
+   },
+   "scf": {
+    "seconds": 926.5,
+    "returncode": 0,
+    "iterations": 29
+   },
+   "potential": {
+    "seconds": 7.0,
+    "returncode": 0
+   },
+   "bands": {
+    "seconds": 429.6,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 55.2,
+    "returncode": 0
+   }
+  },
+  "seconds": 7683.8,
+  "fermi_energy_eV": 3.7826,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 41,
+  "bands": 148,
+  "electrons": 256.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [
+   "bands: pw.x reported 4 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "gap_direct": false
+ },
+ "files": {
+  "qe_bands.xml": "09ab2a6f884f4015819f6b7c9c5d46a6",
+  "qe_bands.in": "dbc277a3a6944483a643fbd00edcd39d",
+  "qe_scf.out": "c157535b90b94a81b0c8d0f423238ed6",
+  "qe_projwfc_up": "a40fe8144be440039fc81b59fbbc1b15",
+  "qe_potential.json": "476839df51294f1eb05e423512259ccd",
+  "qe_relaxed.yaml": "83b4cbc880c34a9cadb4f06b23c7ec66",
+  "qe_density.zip": "b350e32c372f48c7b65022ace9e501f8"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "job_id": "5a935b23f22e466fbe3ba1f75d14e793",
+ "seed": "t_tmd_soc_ws2",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 0.3252,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 1.632325,
+  "kpoints_path": 151,
+  "bands": 40,
+  "electrons": 26.0,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 269.6,
+  "steps": {
+   "scf": {
+    "seconds": 31.6,
+    "returncode": 0,
+    "iterations": 12
+   },
+   "bands": {
+    "seconds": 229.4,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 8.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands: pw.x reported 4 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 24,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": false,
+  "vbm_point": 88,
+  "cbm_point": 119,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -2671.118325,
+  "surface": null,
+  "recipe": "WS2 monolayer with spin-orbit coupling",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "t_tmd_soc_ws2"
+ },
+ "meta": {
+  "formula": "WS2",
+  "spacegroup": "P-6m2",
+  "efermi": 0.3252,
+  "nelect": 26.0,
+  "soc": true,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "W",
+    "Z": 74,
+    "frac": [
+     0.6666666667000001,
+     0.3333333332999999,
+     0.4999999999999998
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.33333333330000003,
+     0.6666666667,
+     0.5788499999999999
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.33333333330000003,
+     0.6666666667,
+     0.4211499999999998
+    ]
+   }
+  ],
+  "elements": [
+   "W",
+   "S"
+  ],
+  "lattice": [
+   [
+    3.1529999999999996,
+    0.0,
+    0.0
+   ],
+   [
+    -1.5765,
+    2.7305780981,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    20.000000000000004
+   ]
+  ],
+  "nk": 151,
+  "nbands": 40,
+  "orbital_names": [
+   "s",
+   "p",
+   "d"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1
+   ],
+   "d": [
+    2
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 3.1529999999999996,
+  "moments": null
+ },
+ "warnings": [
+  "Quantum ESPRESSO: bands: pw.x reported 4 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+ ]
+}

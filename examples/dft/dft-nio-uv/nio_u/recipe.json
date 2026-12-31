@@ -1,0 +1,191 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "NiO (AFM-II), DFT+U: U(Ni 3d) 6.2 eV",
+ "description": "NiO, AFM-II order in the 4-atom rhombohedral cell of the experimental rock salt (a = 4.177 A); the Hubbard settings compared in the NiO U+V example.",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     -2.0885,
+     2.0885,
+     0.0
+    ],
+    [
+     0.0,
+     -2.0885,
+     2.0885
+    ],
+    [
+     2.0885,
+     2.0885,
+     4.177
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Ni1",
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    "Ni2",
+    0.5,
+    0.0,
+    0.5
+   ],
+   [
+    "O",
+    0.25,
+    0.5,
+    0.25
+   ],
+   [
+    "O",
+    0.75,
+    0.5,
+    0.75
+   ]
+  ]
+ },
+ "species": {
+  "Ni1": {
+   "pseudo": "ni_pbe_v1.4.uspp.F.UPF",
+   "starting_magnetization": 0.5
+  },
+  "Ni2": {
+   "pseudo": "ni_pbe_v1.4.uspp.F.UPF",
+   "starting_magnetization": -0.5
+  },
+  "O": {
+   "pseudo": "O.pbe-n-kjpaw_psl.0.1.UPF"
+  }
+ },
+ "spin": "collinear",
+ "cutoffs": {
+  "ecutwfc": 50,
+  "ecutrho": 400
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "scf": {
+  "kmesh": [
+   13,
+   14,
+   7
+  ]
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     23,
+     "G"
+    ],
+    [
+     -0.5,
+     0.5,
+     -0.5,
+     12,
+     "X"
+    ],
+    [
+     -0.5,
+     0.25,
+     -1.0,
+     8,
+     "W"
+    ],
+    [
+     -0.375,
+     0.0,
+     -1.125,
+     25,
+     "K"
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     20,
+     "G"
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     14,
+     "L"
+    ],
+    [
+     -0.375,
+     0.375,
+     -0.875,
+     8,
+     "U"
+    ],
+    [
+     -0.5,
+     0.25,
+     -1.0,
+     17,
+     "W"
+    ],
+    [
+     0.0,
+     0.0,
+     -1.0,
+     14,
+     "L"
+    ],
+    [
+     -0.375,
+     0.0,
+     -1.125,
+     1,
+     "K"
+    ],
+    [
+     -0.375,
+     0.375,
+     -0.875,
+     8,
+     "U"
+    ],
+    [
+     -0.5,
+     0.5,
+     -0.5,
+     1,
+     "X"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-09
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "SSSP 1.3.0 PBE efficiency"
+ },
+ "hubbard": {
+  "projector": "ortho-atomic",
+  "u": {
+   "Ni1-3d": 6.2,
+   "Ni2-3d": 6.2
+  }
+ }
+}

@@ -1,0 +1,36 @@
+# prayoga-wb: WannierBerri for PRAYOGA as a separate program (GPL-2.0-or-later). PRAYOGA (AGPL-3.0-or-later) starts it
+# with `python -m prayoga_wb serve` and exchanges only JSON messages and files with it; see README.md and PRAYOGA's
+# docs/LICENSES.md, "WannierBerri boundary".
+#
+#   pip install ./wbdriver        # next to prayoga-core (from the repository root)
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prayoga-wb"
+version = "1.0.0"
+description = "WannierBerri for PRAYOGA (Platform for Research and Academia: Yoga of Gyana and Application), as a separate program"
+readme = "README.md"
+license = "GPL-2.0-or-later"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"                    # WannierBerri 26.x
+authors = [{ name = "PRAYOGA authors, IIT Bombay", email = "support@prayoga-qp.in" }]
+# WannierBerri (GPL-2.0-only) from 26.x: 1.x imports irrep (GPL-3.0) whenever it is imported, 26.x only for its
+# symmetrisation (its "symmetry" extra), which prayoga-wb does not install: symmetrisation is switched off
+# (prayoga_wb.SYMMETRISATION) because GPL-3.0 and GPL-2.0-only cannot be combined in one program. Not its "default"
+# extra either (it pulls "symmetry" and ray): numba, which 26.x imports, and fortio (GPL-2.0, reads Wannier90's
+# Fortran files: .chk, .spn, .mmn) are listed here instead. No irrep, ray or other GPL-3.0 code in this process.
+dependencies = [
+    "numpy>=2.0",
+    "wannierberri==26.11",                      # pinned, as in the image (server/constraints.txt): the version the
+                                                # numbers and the einsum shim were validated with (26.12: 14 Dec 2026)
+    "numba>=0.60",
+    "fortio>=0.4",
+]
+
+[project.scripts]
+prayoga-wb = "prayoga_wb.server:main"
+
+[tool.setuptools]
+packages = ["prayoga_wb"]

@@ -1,0 +1,1273 @@
+{
+"families": [
+{
+"id": "electronic",
+"title": "Electronic structure",
+"installed": true,
+"allowed": true
+},
+{
+"id": "geometric",
+"title": "Berry phase and topology",
+"installed": true,
+"allowed": false
+},
+{
+"id": "boltzmann",
+"title": "Semiclassical transport",
+"installed": false,
+"allowed": false
+},
+{
+"id": "optical",
+"title": "Optics and opto-electronics",
+"installed": false,
+"allowed": false
+},
+{
+"id": "magnetic",
+"title": "Magnetic and field response",
+"installed": false,
+"allowed": false
+}
+],
+"calculators": [
+{
+"id": "electronic.bands",
+"family": "electronic",
+"title": "Band structure",
+"version": 1,
+"help": "Bands along a k-path, optionally coloured by element, atom, s/p/d/f, orbital or spin weight.",
+"formula": "H(\\mathbf k)\\,|n\\mathbf k\\rangle = E_n(\\mathbf k)\\,|n\\mathbf k\\rangle",
+"requires": {
+"dims": [
+1,
+2,
+3
+],
+"spinful": false,
+"layer_xy": false,
+"hexagonal": false,
+"broken_trs": false
+},
+"engines": [
+"native"
+],
+"inputs": {
+"path": {
+"kind": "kpath",
+"label": "k-path",
+"default": "auto",
+"help": "auto: the standard path of the lattice; or labelled points (fractional k)"
+},
+"dk": {
+"kind": "number",
+"label": "Path spacing",
+"default": 0.02,
+"help": "",
+"unit": "1/Å",
+"min": 0.0001,
+"max": 1.0,
+"integer": false
+},
+"weights": {
+"kind": "choice",
+"label": "Weights by",
+"default": "none",
+"help": "",
+"options": [
+{
+"value": "none",
+"label": "none"
+},
+{
+"value": "element",
+"label": "element"
+},
+{
+"value": "site",
+"label": "atom"
+},
+{
+"value": "l",
+"label": "s / p / d / f"
+},
+{
+"value": "orbital",
+"label": "orbital"
+},
+{
+"value": "spin",
+"label": "spin"
+}
+]
+},
+"emin": {
+"kind": "number",
+"label": "Window from",
+"default": -6.0,
+"help": "",
+"unit": "eV",
+"min": null,
+"max": null,
+"integer": false
+},
+"emax": {
+"kind": "number",
+"label": "to",
+"default": 6.0,
+"help": "",
+"unit": "eV",
+"min": null,
+"max": null,
+"integer": false
+}
+}
+},
+{
+"id": "electronic.dos",
+"family": "electronic",
+"title": "Density of states",
+"version": 1,
+"help": "DOS and projected DOS on a uniform mesh, by the linear tetrahedron method (triangles in 2D) or Gaussian smearing; also the number of electrons per cell below each energy (carrier density relative to E_F).",
+"formula": "g(E) = \\frac{1}{N_k}\\sum_{n\\mathbf k}\\delta(E - E_n(\\mathbf k))",
+"requires": {
+"dims": [
+1,
+2,
+3
+],
+"spinful": false,
+"layer_xy": false,
+"hexagonal": false,
+"broken_trs": false
+},
+"engines": [
+"native"
+],
+"inputs": {
+"mesh": {
+"kind": "mesh",
+"label": "k-mesh",
+"default": [
+24,
+24,
+24
+],
+"help": ""
+},
+"method": {
+"kind": "choice",
+"label": "Method",
+"default": "tetrahedron",
+"help": "",
+"options": [
+{
+"value": "tetrahedron",
+"label": "tetrahedra / triangles"
+},
+{
+"value": "gaussian",
+"label": "Gaussian smearing"
+}
+]
+},
+"sigma": {
+"kind": "number",
+"label": "Gaussian width",
+"default": 0.05,
+"help": "",
+"unit": "eV",
+"min": 0.0001,
+"max": null,
+"integer": false
+},
+"energies": {
+"kind": "energy_grid",
+"label": "Energies",
+"default": {
+"min": -4.0,
+"max": 4.0,
+"n": 801
+},
+"help": ""
+},
+"projections": {
+"kind": "choice",
+"label": "Projected on",
+"default": "element",
+"help": "",
+"options": [
+{
+"value": "none",
+"label": "none"
+},
+{
+"value": "element",
+"label": "element"
+},
+{
+"value": "site",
+"label": "atom"
+},
+{
+"value": "l",
+"label": "s / p / d / f"
+},
+{
+"value": "orbital",
+"label": "orbital"
+},
+{
+"value": "spin",
+"label": "spin"
+}
+]
+}
+}
+},
+{
+"id": "electronic.edges",
+"family": "electronic",
+"title": "Band edges and gap",
+"version": 1,
+"help": "VBM, CBM, the gap (direct or indirect), the smallest direct gap and, for hexagonal 2D lattices, the valleys.",
+"formula": "E_g = \\min_{\\mathbf k} E_c(\\mathbf k) - \\max_{\\mathbf k} E_v(\\mathbf k)",
+"requires": {
+"dims": [
+1,
+2,
+3
+],
+"spinful": false,
+"layer_xy": false,
+"hexagonal": false,
+"broken_trs": false
+},
+"engines": [
+"native"
+],
+"inputs": {
+"mesh": {
+"kind": "number",
+"label": "Search mesh per direction",
+"default": 24,
+"help": "",
+"unit": "",
+"min": 4,
+"max": 200,
+"integer": true
+},
+"n_occupied": {
+"kind": "number",
+"label": "Occupied bands (0: those below E_F)",
+"default": 0,
+"help": "Needed for a metal; the bands below E_F otherwise.",
+"advanced": true,
+"unit": "",
+"min": 0,
+"max": null,
+"integer": true
+},
+"valleys": {
+"kind": "bool",
+"label": "Valleys K, K' (hexagonal 2D)",
+"default": true,
+"help": ""
+}
+}
+},
+{
+"id": "electronic.masses",
+"family": "electronic",
+"title": "Effective masses",
+"version": 1,
+"help": "Effective-mass tensor m_e (∂²E/∂k_a∂k_b)⁻¹ ħ² of a band at a k-point (by default the VBM and CBM), from second-order perturbation theory on the exact H(k) derivatives (or finite differences of E). Principal masses and directions; in 2D the in-plane tensor.",
+"formula": "\\frac{\\partial^2E_n}{\\partial k_a\\partial k_b} = \\langle n|\\partial_a\\partial_bH|n\\rangle + 2\\,\\mathrm{Re}\\sum_{m\\neq n}\\frac{\\langle n|\\partial_aH|m\\rangle\\langle m|\\partial_bH|n\\rangle}{E_n-E_m}",
+"requires": {
+"dims": [
+1,
+2,
+3
+],
+"spinful": false,
+"layer_xy": false,
+"hexagonal": false,
+"broken_trs": false
+},
+"engines": [
+"native"
+],
+"inputs": {
+"where": {
+"kind": "choice",
+"label": "At",
+"default": "edges",
+"help": "",
+"options": [
+{
+"value": "edges",
+"label": "VBM and CBM"
+},
+{
+"value": "point",
+"label": "a k-point and band"
+}
+]
+},
+"k": {
+"kind": "vector",
+"label": "k (fractional)",
+"default": [
+0.0,
+0.0,
+0.0
+],
+"help": "",
+"unit": ""
+},
+"band": {
+"kind": "number",
+"label": "Band (0 = lowest)",
+"default": 0,
+"help": "",
+"unit": "",
+"min": 0,
+"max": null,
+"integer": true
+},
+"n_occupied": {
+"kind": "number",
+"label": "Occupied bands (0: those below E_F)",
+"default": 0,
+"help": "Needed for a metal; the bands below E_F otherwise.",
+"advanced": true,
+"unit": "",
+"min": 0,
+"max": null,
+"integer": true
+},
+"method": {
+"kind": "choice",
+"label": "Method",
+"default": "perturbation",
+"help": "",
+"options": [
+{
+"value": "perturbation",
+"label": "perturbation theory"
+},
+{
+"value": "finite_difference",
+"label": "finite differences of E"
+}
+]
+},
+"step": {
+"kind": "number",
+"label": "Finite-difference step",
+"default": 0.005,
+"help": "",
+"advanced": true,
+"unit": "1/Å",
+"min": 1e-05,
+"max": null,
+"integer": false
+}
+}
+},
+{
+"id": "electronic.compare",
+"family": "electronic",
+"title": "Model comparison",
+"version": 1,
+"help": "The bands of this model and of other models (SK, Wannier, uploaded) on one path, with the RMS difference of the bands nearest E_F (paired by their position from the gap).",
+"formula": "\\mathrm{RMS} = \\sqrt{\\frac{1}{N}\\sum_{n,\\mathbf k}\\left(E^{A}_n(\\mathbf k) - E^{B}_{n'}(\\mathbf k)\\right)^2}",
+"requires": {
+"dims": [
+1,
+2,
+3
+],
+"spinful": false,
+"layer_xy": false,
+"hexagonal": false,
+"broken_trs": false
+},
+"engines": [
+"native"
+],
+"inputs": {
+"models": {
+"kind": "files",
+"label": "Other models",
+"default": [],
+"help": ""
+},
+"labels": {
+"kind": "files",
+"label": "Their names",
+"default": [],
+"help": "",
+"advanced": true
+},
+"path": {
+"kind": "kpath",
+"label": "k-path",
+"default": "auto",
+"help": "auto: the standard path of the lattice; or labelled points (fractional k)"
+},
+"dk": {
+"kind": "number",
+"label": "Path spacing",
+"default": 0.02,
+"help": "",
+"unit": "1/Å",
+"min": 0.0001,
+"max": 1.0,
+"integer": false
+},
+"n_below": {
+"kind": "number",
+"label": "Bands below E_F compared",
+"default": 2,
+"help": "",
+"unit": "",
+"min": 0,
+"max": 50,
+"integer": true
+},
+"n_above": {
+"kind": "number",
+"label": "Bands above E_F compared",
+"default": 2,
+"help": "",
+"unit": "",
+"min": 0,
+"max": 50,
+"integer": true
+},
+"emin": {
+"kind": "number",
+"label": "Window from",
+"default": -6.0,
+"help": "",
+"unit": "eV",
+"min": null,
+"max": null,
+"integer": false
+},
+"emax": {
+"kind": "number",
+"label": "to",
+"default": 6.0,
+"help": "",
+"unit": "eV",
+"min": null,
+"max": null,
+"integer": false
+}
+}
+},
+{
+"id": "geometric.berry_curvature",
+"family": "geometric",
+"title": "Berry curvature",
+"version": 1,
+"help": "Band-resolved Berry curvature Ω_n(k) along a k-path or as a map of the k-plane (2D-type cells), with the sums over the chosen bands and over the occupied ones. Degenerate groups share their mean (gauge invariant).",
+"formula": "\\Omega^{\\gamma}_n = -2\\,\\mathrm{Im}\\sum_{m\\neq n}\\frac{\\langle n|\\partial_\\alpha H|m\\rangle\\langle m|\\partial_\\beta H|n\\rangle}{(E_n-E_m)^2}",
+"requires": {
+"dims": [
+2,
+3
+],
+"spinful": false,
+"layer_xy": false,
+"hexagonal": false,
+"broken_trs": false
+},
+"engines": [
+"native",
+"wannierberri"
+],
+"inputs": {
+"mode": {
+"kind": "choice",
+"label": "Where",
+"default": "path",
+"help": "",
+"options": [
+{
+"value": "path",
+"label": "along the k-path"
+},
+{
+"value": "map",
+"label": "map of the k-plane"
+}
+]
+},
+"component": {
+"kind": "choice",
+"label": "Component Ω_γ (γ = z: Ω_xy)",
+"default": "z",
+"help": "",
+"options": [
+{
+"value": "x",
+"label": "x"
+},
+{
+"value": "y",
+"label": "y"
+},
+{
+"value": "z",
+"label": "z"
+}
+]
+},
+"bands": {
+"kind": "bands",
+"label": "Bands",
+"default": "all",
+"help": "all, occupied, edges (top valence + bottom conduction) or band indices (0 = lowest)"
+},
+"n_occupied": {
+"kind": "number",
+"label": "Occupied bands (0: those below E_F)",
+"default": 0,
+"help": "Needed for a metal; the bands below E_F otherwise.",
+"advanced": true,
+"unit": "",
+"min": 0,
+"max": null,
+"integer": true
+},
+"path": {
+"kind": "kpath",
+"label": "k-path",
+"default": "auto",
+"help": "auto: the standard path of the lattice; or labelled points (fractional k)"
+},
+"dk": {
+"kind": "number",
+"label": "Path spacing",
+"default": 0.01,
+"help": "",
+"unit": "1/Å",
+"min": 0.0001,
+"max": 1.0,
+"integer": false
+},
+"nk": {
+"kind": "number",
+"label": "Map points per direction",
+"default": 40,
+"help": "",
+"unit": "",
+"min": 4,
+"max": 1000,
+"integer": true
+},
+"k3": {
+"kind": "number",
+"label": "Map plane: reduced k3",
+"default": 0.0,
+"help": "",
+"unit": "",
+"min": null,
+"max": null,
+"integer": false
+},
+"average_degenerate": {
+"kind": "bool",
+"label": "Average over degenerate bands",
+"default": true,
+"help": "",
+"advanced": true
+},
+"degen_thresh": {
+"kind": "number",
+"label": "Degeneracy threshold",
+"default": 0.0001,
+"help": "",
+"advanced": true,
+"unit": "eV",
+"min": 0,
+"max": null,
+"integer": false
+}
+}
+},
+{
+"id": "geometric.spin_berry",
+"family": "geometric",
+"title": "Spin Berry curvature",
+"version": 1,
+"help": "Spin Berry curvature Ω^s_αβ(k) along the k-path with J_α = ½{σ_s, ∂_α H}: per band and the Fermi-sea sum (the integrand of the spin Hall conductivity). Kramers-degenerate pairs are summed when the bands come in complete degenerate pairs.",
+"formula": "\\Omega^{s}_{n,\\alpha\\beta} = -2\\,\\mathrm{Im}\\sum_{m\\neq n}\\frac{\\langle n|J^s_\\alpha|m\\rangle\\langle m|\\partial_\\beta H|n\\rangle}{(E_n-E_m)^2}",
+"requires": {
+"dims": [
+2,
+3
+],
+"spinful": true,
+"layer_xy": false,
+"hexagonal": false,
+"broken_trs": false
+},
+"engines": [
+"native"
+],
+"inputs": {
+"spin": {
+"kind": "choice",
+"label": "Spin s",
+"default": "z",
+"help": "",
+"options": [
+{
+"value": "x",
+"label": "x"
+},
+{
+"value": "y",
+"label": "y"
+},
+{
+"value": "z",
+"label": "z"
+}
+]
+},
+"alpha": {
+"kind": "choice",
+"label": "Current α",
+"default": "x",
+"help": "",
+"options": [
+{
+"value": "x",
+"label": "x"
+},
+{
+"value": "y",
+"label": "y"
+},
+{
+"value": "z",
+"label": "z"
+}
+]
+},
+"beta": {
+"kind": "choice",
+"label": "Field β",
+"default": "y",
+"help": "",
+"options": [
+{
+"value": "x",
+"label": "x"
+},
+{
+"value": "y",
+"label": "y"
+},
+{
+"value": "z",
+"label": "z"
+}
+]
+},
+"bands": {
+"kind": "bands",
+"label": "Bands",
+"default": "all",
+"help": "all, occupied, edges (top valence + bottom conduction) or band indices (0 = lowest)"
+},
+"path": {
+"kind": "kpath",
+"label": "k-path",
+"default": "auto",
+"help": "auto: the standard path of the lattice; or labelled points (fractional k)"
+},
+"dk": {
+"kind": "number",
+"label": "Path spacing",
+"default": 0.01,
+"help": "",
+"unit": "1/Å",
+"min": 0.0001,
+"max": 1.0,
+"integer": false
+},
+"efermi": {
+"kind": "number",
+"label": "E_F",
+"default": 0.0,
+"help": "",
+"unit": "eV",
+"min": null,
+"max": null,
+"integer": false
+},
+"smearing": {
+"kind": "number",
+"label": "kT",
+"default": 0.0,
+"help": "",
+"unit": "eV",
+"min": 0,
+"max": null,
+"integer": false
+},
+"units": {
+"kind": "choice",
+"label": "Units",
+"default": "au",
+"help": "",
+"options": [
+{
+"value": "au",
+"label": "atomic units (spin current ħ/2)"
+},
+{
+"value": "A2",
+"label": "Å² (Pauli)"
+}
+]
+},
+"pair_degenerate": {
+"kind": "choice",
+"label": "Kramers pairs",
+"default": "auto",
+"help": "",
+"advanced": true,
+"options": [
+{
+"value": "auto",
+"label": "sum when degenerate"
+},
+{
+"value": "yes",
+"label": "sum"
+},
+{
+"value": "no",
+"label": "single states"
+}
+]
+},
+"degen_thresh": {
+"kind": "number",
+"label": "Degeneracy threshold",
+"default": 0.0001,
+"help": "",
+"advanced": true,
+"unit": "eV",
+"min": 0,
+"max": null,
+"integer": false
+}
+}
+},
+{
+"id": "geometric.ahc",
+"family": "geometric",
+"title": "Anomalous Hall conductivity",
+"version": 1,
+"help": "Intrinsic anomalous Hall conductivity against the Fermi energy: the Fermi-sea sum of the Berry curvature (needs broken time reversal: a magnetic model with spin-orbit coupling, or a Zeeman field). S/cm with the cell volume; for a 2D material also the sheet value in e²/h.",
+"formula": "\\sigma_{\\alpha\\beta} = -\\frac{e^2}{\\hbar}\\frac{1}{V N_k}\\sum_{\\mathbf k}\\sum_n f_n\\,\\Omega_{n,\\alpha\\beta}",
+"requires": {
+"dims": [
+2,
+3
+],
+"spinful": false,
+"layer_xy": false,
+"hexagonal": false,
+"broken_trs": true
+},
+"engines": [
+"native",
+"wannierberri"
+],
+"inputs": {
+"mesh": {
+"kind": "mesh",
+"label": "k-mesh",
+"default": [
+40,
+40,
+40
+],
+"help": ""
+},
+"component": {
+"kind": "choice",
+"label": "Component (z: σ_xy)",
+"default": "z",
+"help": "",
+"options": [
+{
+"value": "x",
+"label": "x"
+},
+{
+"value": "y",
+"label": "y"
+},
+{
+"value": "z",
+"label": "z"
+}
+]
+},
+"energies": {
+"kind": "energy_grid",
+"label": "Fermi energies",
+"default": {
+"min": -2.0,
+"max": 2.0,
+"n": 200
+},
+"help": ""
+},
+"smearing": {
+"kind": "number",
+"label": "kT",
+"default": 0.02,
+"help": "",
+"unit": "eV",
+"min": 0,
+"max": null,
+"integer": false
+},
+"bands": {
+"kind": "bands",
+"label": "Bands",
+"default": "all",
+"help": "all, occupied, edges (top valence + bottom conduction) or band indices (0 = lowest)"
+},
+"refine": {
+"kind": "bool",
+"label": "Adaptive refinement of hot spots",
+"default": true,
+"help": "",
+"advanced": true
+},
+"refine_threshold": {
+"kind": "number",
+"label": "Refine where max|Ω| h² exceeds",
+"default": 1.0,
+"help": "",
+"advanced": true,
+"unit": "",
+"min": 0,
+"max": null,
+"integer": false
+},
+"refine_levels": {
+"kind": "number",
+"label": "Refinement levels",
+"default": 3,
+"help": "",
+"advanced": true,
+"unit": "",
+"min": 0,
+"max": 6,
+"integer": true
+},
+"degen_thresh": {
+"kind": "number",
+"label": "Degeneracy threshold",
+"default": 0.0001,
+"help": "",
+"advanced": true,
+"unit": "eV",
+"min": 0,
+"max": null,
+"integer": false
+}
+}
+},
+{
+"id": "geometric.shc",
+"family": "geometric",
+"title": "Spin Hall conductivity",
+"version": 1,
+"help": "Intrinsic spin Hall conductivity σ^s_αβ (spin s, current α, field β) against the Fermi energy, or at one Fermi energy against temperature (several shifted meshes give error bars). (ħ/e) S/cm, as WannierBerri.",
+"formula": "\\sigma^{s}_{\\alpha\\beta} = \\frac{e^2}{\\hbar}\\frac{1}{2}\\frac{1}{V N_k}\\sum_{\\mathbf k}\\sum_n f_n\\,\\Omega^{s}_{n,\\alpha\\beta}",
+"requires": {
+"dims": [
+2,
+3
+],
+"spinful": true,
+"layer_xy": false,
+"hexagonal": false,
+"broken_trs": false
+},
+"engines": [
+"native"
+],
+"inputs": {
+"spin": {
+"kind": "choice",
+"label": "Spin s",
+"default": "z",
+"help": "",
+"options": [
+{
+"value": "x",
+"label": "x"
+},
+{
+"value": "y",
+"label": "y"
+},
+{
+"value": "z",
+"label": "z"
+}
+]
+},
+"alpha": {
+"kind": "choice",
+"label": "Current α",
+"default": "x",
+"help": "",
+"options": [
+{
+"value": "x",
+"label": "x"
+},
+{
+"value": "y",
+"label": "y"
+},
+{
+"value": "z",
+"label": "z"
+}
+]
+},
+"beta": {
+"kind": "choice",
+"label": "Field β",
+"default": "y",
+"help": "",
+"options": [
+{
+"value": "x",
+"label": "x"
+},
+{
+"value": "y",
+"label": "y"
+},
+{
+"value": "z",
+"label": "z"
+}
+]
+},
+"mesh": {
+"kind": "mesh",
+"label": "k-mesh",
+"default": [
+40,
+40,
+40
+],
+"help": ""
+},
+"mode": {
+"kind": "choice",
+"label": "Against",
+"default": "efermi",
+"help": "",
+"options": [
+{
+"value": "efermi",
+"label": "Fermi energy"
+},
+{
+"value": "temperature",
+"label": "temperature"
+}
+]
+},
+"energies": {
+"kind": "energy_grid",
+"label": "Fermi energies",
+"default": {
+"min": -2.0,
+"max": 2.0,
+"n": 200
+},
+"help": ""
+},
+"smearing": {
+"kind": "number",
+"label": "kT",
+"default": 0.02,
+"help": "",
+"unit": "eV",
+"min": 0,
+"max": null,
+"integer": false
+},
+"temperatures": {
+"kind": "number_list",
+"label": "Temperatures",
+"default": [
+5,
+10,
+20,
+40,
+60,
+80,
+100,
+150,
+200,
+250,
+300
+],
+"help": "",
+"unit": "K",
+"min": 0
+},
+"efermi": {
+"kind": "number",
+"label": "E_F (temperature scan)",
+"default": 0.0,
+"help": "",
+"unit": "eV",
+"min": null,
+"max": null,
+"integer": false
+},
+"n_shifts": {
+"kind": "number",
+"label": "Meshes (temperature scan)",
+"default": 4,
+"help": "",
+"unit": "",
+"min": 1,
+"max": 32,
+"integer": true
+},
+"seed": {
+"kind": "number",
+"label": "Random seed of the shifts",
+"default": 0,
+"help": "",
+"advanced": true,
+"unit": "",
+"min": 0,
+"max": null,
+"integer": true
+},
+"refine": {
+"kind": "bool",
+"label": "Adaptive refinement of hot spots",
+"default": true,
+"help": "",
+"advanced": true
+},
+"refine_threshold": {
+"kind": "number",
+"label": "Refine where max|Ω| h² exceeds",
+"default": 1.0,
+"help": "",
+"advanced": true,
+"unit": "",
+"min": 0,
+"max": null,
+"integer": false
+},
+"refine_levels": {
+"kind": "number",
+"label": "Refinement levels",
+"default": 3,
+"help": "",
+"advanced": true,
+"unit": "",
+"min": 0,
+"max": 6,
+"integer": true
+},
+"degen_thresh": {
+"kind": "number",
+"label": "Degeneracy threshold",
+"default": 0.0001,
+"help": "",
+"advanced": true,
+"unit": "eV",
+"min": 0,
+"max": null,
+"integer": false
+}
+}
+},
+{
+"id": "geometric.wilson",
+"family": "geometric",
+"title": "Wilson loops around K and K'",
+"version": 1,
+"help": "Berry phases of circles around the valleys of a hexagonal 2D zone against the radius: the flux of Ω_z through the disk (mod 2π), per band and for the occupied bands together (U(N) Wilson loop).",
+"formula": "\\gamma(r) = -\\mathrm{Im}\\ln\\prod_i\\langle u(\\mathbf k_i)|u(\\mathbf k_{i+1})\\rangle",
+"requires": {
+"dims": [
+2
+],
+"spinful": false,
+"layer_xy": false,
+"hexagonal": true,
+"broken_trs": false
+},
+"engines": [
+"native"
+],
+"inputs": {
+"k3": {
+"kind": "number",
+"label": "Plane: reduced k3",
+"default": 0.0,
+"help": "",
+"unit": "",
+"min": null,
+"max": null,
+"integer": false
+},
+"radius": {
+"kind": "number",
+"label": "Largest radius (0: 0.4 |K−M|)",
+"default": 0.0,
+"help": "",
+"unit": "1/Å",
+"min": 0,
+"max": null,
+"integer": false
+},
+"n_loop": {
+"kind": "number",
+"label": "Points per loop",
+"default": 120,
+"help": "",
+"unit": "",
+"min": 8,
+"max": 5000,
+"integer": true
+},
+"n_radii": {
+"kind": "number",
+"label": "Number of circles",
+"default": 30,
+"help": "",
+"unit": "",
+"min": 1,
+"max": 500,
+"integer": true
+},
+"bands": {
+"kind": "bands",
+"label": "Bands",
+"default": "all",
+"help": "all, occupied, edges (top valence + bottom conduction) or band indices (0 = lowest)"
+},
+"n_occupied": {
+"kind": "number",
+"label": "Occupied bands (0: those below E_F)",
+"default": 0,
+"help": "Needed for a metal; the bands below E_F otherwise.",
+"advanced": true,
+"unit": "",
+"min": 0,
+"max": null,
+"integer": true
+}
+}
+},
+{
+"id": "geometric.chern",
+"family": "geometric",
+"title": "Chern and valley Chern numbers",
+"version": 1,
+"help": "Chern numbers of each band and of the occupied bands on an nk × nk mesh of a 2D zone by the lattice method of Fukui, Hatsugai and Suzuki (integers even on a coarse mesh); for a hexagonal zone also the valley Chern numbers C_K, C_K' (plaquettes split by their nearest zone corner).",
+"formula": "C = \\frac{1}{2\\pi}\\sum_{\\square} F_\\square,\\quad F_\\square = \\arg\\prod_{\\partial\\square} U_\\mu",
+"requires": {
+"dims": [
+2
+],
+"spinful": false,
+"layer_xy": true,
+"hexagonal": false,
+"broken_trs": false
+},
+"engines": [
+"native"
+],
+"inputs": {
+"nk": {
+"kind": "number",
+"label": "Mesh points per direction",
+"default": 60,
+"help": "",
+"unit": "",
+"min": 6,
+"max": 2000,
+"integer": true
+},
+"k3": {
+"kind": "number",
+"label": "Plane: reduced k3",
+"default": 0.0,
+"help": "",
+"unit": "",
+"min": null,
+"max": null,
+"integer": false
+},
+"bands": {
+"kind": "bands",
+"label": "Bands",
+"default": "all",
+"help": "all, occupied, edges (top valence + bottom conduction) or band indices (0 = lowest)"
+},
+"n_occupied": {
+"kind": "number",
+"label": "Occupied bands (0: those below E_F)",
+"default": 0,
+"help": "Needed for a metal; the bands below E_F otherwise.",
+"advanced": true,
+"unit": "",
+"min": 0,
+"max": null,
+"integer": true
+}
+}
+}
+],
+"limits": {
+"properties.max_kpoints": 64000
+},
+"engines": {
+"native": {
+"ok": true,
+"title": "Native (numpy)",
+"version": null,
+"message": ""
+},
+"wannierberri": {
+"ok": true,
+"title": "WannierBerri",
+"version": "1.8.0",
+"flavour": "1.7",
+"message": ""
+}
+}
+}

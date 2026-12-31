@@ -1,0 +1,22 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# shell scripts run on Linux servers and in containers: always LF
+*.sh text eol=lf
+
+# example and test data: the same bytes in every checkout - LF on Windows too, whatever core.autocrlf says (SKFitter
+# recipes record their DFT files' SHA-256, QE / Wannier90 / VASP files are compared and read as written). text=auto
+# leaves binary files alone. The data trees of DATA_LICENSE.md.
+examples/** text=auto eol=lf
+tests/data/** text=auto eol=lf
+tests/fixtures/** text=auto eol=lf
+tests/baselines/** text=auto eol=lf
+server/tests/data/** text=auto eol=lf
+tools/qe_fig2/** text=auto eol=lf
+tools/qe_soc_metals/** text=auto eol=lf
+tools/wannier_efield/results/** text=auto eol=lf
+
+# compressed data (illustrative projects keep large vasprun.xml files gzipped)
+*.gz binary
+# test fixtures: byte for byte as the programs wrote them (QE outputs keep their trailing blanks; no CRLF on Windows)
+server/tests/fixtures/** -text

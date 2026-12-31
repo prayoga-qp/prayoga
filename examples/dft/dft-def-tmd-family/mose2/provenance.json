@@ -1,0 +1,1056 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-31T09:17:10+00:00",
+ "job": {
+  "id": "e1d8b1dc59eb4cb8a90fb594341ffd19",
+  "kind": "dft.qe",
+  "project_id": "97f2128de85f4d5eb011cadc3fdde2e3",
+  "created": "2026-10-31T04:12:18Z",
+  "started": "2026-10-31T08:14:38Z",
+  "seed": "td_mose2_vse",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 24,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "24"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "MoSe2 monolayer: Se vacancy (74 atoms)",
+  "description": "Defect V_Se in MoSe2 (P-6m2): a 25-fold supercell (75 host atoms, periodic images 16.4 Angstrom apart), made by the defect builder. From TMD defects (experimental structure): MoSe2, space group P-6m2 (187), 3 atoms in the the cell of the file, 2D layer (vacuum along a3).",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Mo",
+    "element": "Mo",
+    "mass": 95.95,
+    "pseudo": "Mo_ONCV_PBE-1.0.oncvpsp.upf",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   },
+   {
+    "label": "Se",
+    "element": "Se",
+    "mass": 78.971,
+    "pseudo": "Se_pbe_v1.uspp.F.UPF",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      16.44,
+      0.0,
+      0.0
+     ],
+     [
+      -8.22,
+      14.237457638,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      20.0
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Mo",
+     "position": [
+      0.1669483098,
+      0.034014315,
+      0.499268148
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.0996577794,
+      0.100271317,
+      0.5828718725
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.1015896054,
+      0.1014646696,
+      0.4149673893
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.1681047164,
+      0.2346618101,
+      0.4995238629
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.0996414613,
+      0.2998207306,
+      0.5828827229
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.1018106688,
+      0.3009053344,
+      0.4149188644
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.1681047164,
+      0.4334429065,
+      0.4995238629
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.0996577794,
+      0.4993864624,
+      0.5828718725
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.1015896054,
+      0.5001249359,
+      0.4149673893
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.1669483098,
+      0.632933995,
+      0.499268148
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.0998259572,
+      0.6996519143,
+      0.5831287791
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.0998872571,
+      0.6997745142,
+      0.4154520512
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.1666666666,
+      0.8333333334,
+      0.4993781999
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.0998259572,
+      0.9001740428,
+      0.5831287791
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.0998872571,
+      0.9001127429,
+      0.4154520512
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.367066005,
+      0.034014315,
+      0.499268148
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.3000254093,
+      0.1000508186,
+      0.583669828
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.3016863394,
+      0.1033726787,
+      0.4164612125
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.3682695191,
+      0.2365390383,
+      0.5017700342
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.2995496855,
+      0.3011253039,
+      0.5859585321
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.3070022686,
+      0.3072468271,
+      0.4179641909
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.3732295235,
+      0.4366147619,
+      0.5050305848
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.2995496855,
+      0.4984243816,
+      0.5859585321
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.3070022686,
+      0.4997554414,
+      0.4179641909
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.3682695191,
+      0.6317304809,
+      0.5017700342
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.3000254093,
+      0.6999745907,
+      0.583669828
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.3016863394,
+      0.6983136606,
+      0.4164612125
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.367066005,
+      0.8330516902,
+      0.499268148
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.3003480857,
+      0.9001740428,
+      0.5831287791
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.3002254858,
+      0.9001127429,
+      0.4154520512
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.5665761112,
+      0.0332880557,
+      0.4983883455
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.5006135376,
+      0.100271317,
+      0.5828718725
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.4998750641,
+      0.1014646696,
+      0.4149673893
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.5665570935,
+      0.2346618101,
+      0.4995238629
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.5015756184,
+      0.3011253039,
+      0.5859585321
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.5002445586,
+      0.3072468271,
+      0.4179641909
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.5633852381,
+      0.4366147619,
+      0.5050305848
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.5,
+      0.5,
+      0.591863191
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.5633852381,
+      0.6267704765,
+      0.5050305848
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.5015756184,
+      0.7004503145,
+      0.5859585321
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.5002445586,
+      0.6929977314,
+      0.4179641909
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.5665570935,
+      0.8318952836,
+      0.4995238629
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.5006135376,
+      0.9003422206,
+      0.5828718725
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.4998750641,
+      0.8984103946,
+      0.4149673893
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.7664893226,
+      0.0329786454,
+      0.4982214729
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.7001032975,
+      0.1000516488,
+      0.5821236786
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.6997179618,
+      0.0998589809,
+      0.4142139713
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.7664893226,
+      0.2335106774,
+      0.4982214729
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.7001792694,
+      0.2998207306,
+      0.5828827229
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.6990946656,
+      0.3009053344,
+      0.4149188644
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.7653381899,
+      0.4334429065,
+      0.4995238629
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.6988746961,
+      0.4984243816,
+      0.5859585321
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.6927531729,
+      0.4997554414,
+      0.4179641909
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.7634609617,
+      0.6317304809,
+      0.5017700342
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.6988746961,
+      0.7004503145,
+      0.5859585321
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.6927531729,
+      0.6929977314,
+      0.4179641909
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.7653381899,
+      0.8318952836,
+      0.4995238629
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.7001792694,
+      0.9003585387,
+      0.5828827229
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.6990946656,
+      0.8981893312,
+      0.4149188644
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.9667119443,
+      0.0332880557,
+      0.4983883455
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.8999483512,
+      0.1000516488,
+      0.5821236786
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.9001410191,
+      0.0998589809,
+      0.4142139713
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.9670213546,
+      0.2335106774,
+      0.4982214729
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.8999483512,
+      0.2998967025,
+      0.5821236786
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.9001410191,
+      0.3002820382,
+      0.4142139713
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.9667119443,
+      0.4334238888,
+      0.4983883455
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.899728683,
+      0.4993864624,
+      0.5828718725
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.8985353304,
+      0.5001249359,
+      0.4149673893
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.965985685,
+      0.632933995,
+      0.499268148
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.8999491814,
+      0.6999745907,
+      0.583669828
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.8966273213,
+      0.6983136606,
+      0.4164612125
+     ]
+    },
+    {
+     "species": "Mo",
+     "position": [
+      0.965985685,
+      0.8330516902,
+      0.499268148
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.899728683,
+      0.9003422206,
+      0.5828718725
+     ]
+    },
+    {
+     "species": "Se",
+     "position": [
+      0.8985353304,
+      0.8984103946,
+      0.4149673893
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 35,
+   "ecutrho": 280
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.002
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    3,
+    3,
+    1
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": 371,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 3,
+      "label": "G"
+     },
+     {
+      "k": [
+       -2.5,
+       0.0,
+       0.0
+      ],
+      "n": 2,
+      "label": "M"
+     },
+     {
+      "k": [
+       -3.3333333335,
+       1.6666666665,
+       0.0
+      ],
+      "n": 3,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 1,
+      "label": "G"
+     }
+    ]
+   },
+   "conv_thr": 6.4e-07,
+   "diago_full_acc": false
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": null,
+  "defect": {
+   "label": "V_Se",
+   "host": "MoSe2 (P-6m2)",
+   "host_atoms": 3,
+   "supercell": [
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     0,
+     5,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "cells": 25,
+   "image_distance_A": 16.44,
+   "operations": [
+    {
+     "kind": "vacancy",
+     "element": null,
+     "host_element": "Se",
+     "position": [
+      0.5,
+      0.5,
+      0.41665
+     ],
+     "host_site": 3,
+     "label": "V_Se"
+    }
+   ],
+   "center": [
+    0.5,
+    0.5,
+    0.41665
+   ],
+   "atoms": [],
+   "vacancies": [
+    [
+     0.5,
+     0.5,
+     0.41665
+    ]
+   ],
+   "atoms_total": 74,
+   "shells": [
+    [
+     22,
+     37,
+     39
+    ],
+    [
+     21,
+     24,
+     36,
+     38,
+     41,
+     53,
+     56
+    ]
+   ],
+   "host_recipe": {
+    "format": "prayog-qe-recipe",
+    "version": 1,
+    "name": "MoSe2 (P-6m2)",
+    "structure": {
+     "lattice": {
+      "ibrav": 0,
+      "vectors": [
+       [
+        3.288,
+        0.0,
+        0.0
+       ],
+       [
+        -1.644,
+        2.8474915276,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        20.0
+       ]
+      ]
+     },
+     "positions": "crystal",
+     "atoms": [
+      [
+       "Mo",
+       0.6666666667,
+       0.3333333333,
+       0.5
+      ],
+      [
+       "Se",
+       0.3333333333,
+       0.6666666667,
+       0.58335
+      ],
+      [
+       "Se",
+       0.3333333333,
+       0.6666666667,
+       0.41665
+      ]
+     ]
+    },
+    "species": {
+     "Mo": {
+      "pseudo": "Mo_ONCV_PBE-1.0.oncvpsp.upf"
+     },
+     "Se": {
+      "pseudo": "Se_pbe_v1.uspp.F.UPF"
+     }
+    },
+    "spin": "none",
+    "cutoffs": {
+     "ecutwfc": 35,
+     "ecutrho": 280
+    },
+    "occupations": {
+     "kind": "smearing",
+     "smearing": "mv",
+     "degauss": 0.01
+    },
+    "scf": {
+     "kmesh": [
+      12,
+      12,
+      1
+     ]
+    },
+    "bands": {
+     "nbnd": "auto",
+     "path": {
+      "units": "crystal_b",
+      "points": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        55,
+        "G"
+       ],
+       [
+        -0.5,
+        0.0,
+        0.0,
+        32,
+        "M"
+       ],
+       [
+        -0.6666666667,
+        0.3333333333,
+        0.0,
+        63,
+        "K"
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1,
+        "G"
+       ]
+      ]
+     }
+    },
+    "electrons": {
+     "conv_thr": 1e-09
+    },
+    "protocol": {
+     "name": "balanced",
+     "library": "SSSP 1.3.0 PBE efficiency"
+    }
+   }
+  },
+  "surface": null,
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Mo",
+   "element": "Mo",
+   "file": "Mo_ONCV_PBE-1.0.oncvpsp.upf",
+   "md5": "1b5d28e075c9ccadda658a603575cd1f",
+   "size": 278626,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "PBE",
+   "relativistic": "scalar",
+   "pseudo_type": "NC"
+  },
+  {
+   "species": "Se",
+   "element": "Se",
+   "file": "Se_pbe_v1.uspp.F.UPF",
+   "md5": "1b3568f3a8ae88f9a2a0ad0698632c85",
+   "size": 565664,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBE PBE PBE functional",
+   "relativistic": "scalar",
+   "pseudo_type": "US"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 24,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "24"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 1131.3,
+    "returncode": 0,
+    "iterations": 24
+   },
+   "bands": {
+    "seconds": 2432.5,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 185.9,
+    "returncode": 0
+   }
+  },
+  "seconds": 3750.0,
+  "fermi_energy_eV": -0.1899,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 1.052499,
+  "kpoints_path": 9,
+  "bands": 371,
+  "electrons": 644.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [
+   "bands: pw.x reported 19 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "gap_direct": true
+ },
+ "files": {
+  "qe_bands.xml": "d7e1444ac66d4c128028e5d2abcfd2bb",
+  "qe_bands.in": "415a95421a654373a61af9b493fa3180",
+  "qe_scf.out": "30752522fea04e48a8f8547f2998270e",
+  "qe_projwfc_up": "9921e0177c9646baa901e2f4fc9637c5",
+  "qe_defect_states.json": "ccecbf42705d400eafa129c10156c508",
+  "qe_density.zip": "6ddcd722ffe34fd48f0390356a837af1"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

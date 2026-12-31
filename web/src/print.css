@@ -1,0 +1,44 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (C) 2026 Indian Institute of Technology Bombay */
+/* Printing (classes, Should items): a submitted snapshot prints as its header, answers, frozen outputs and runs -
+   no menus, buttons or workspace (the browser's "Save as PDF" makes the PDF). */
+.prayoga-print-only {
+  display: none;
+}
+@media print {
+  .prayoga-print-only {
+    display: block !important;
+  }
+  .mantine-AppShell-header,
+  .mantine-AppShell-navbar,
+  .mantine-Button-root,
+  .mantine-Menu-dropdown,
+  .mantine-Notifications-root,
+  .prayoga-noprint {
+    display: none !important;
+  }
+  .mantine-AppShell-main {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .mantine-Accordion-panel,
+  .mantine-Accordion-content,
+  .mantine-Collapse-root {
+    display: block !important;
+    height: auto !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+  }
+  .mantine-Card-root,
+  .mantine-Alert-root {
+    break-inside: avoid;
+  }
+  /* the answers' card holds every answer: it flows across pages (avoiding a break inside it would push it all to page
+     2, leaving page 1 with the cover alone); each answer inside still keeps together */
+  .prayoga-print-flow {
+    break-inside: auto !important;
+  }
+  img {
+    max-width: 100% !important;
+  }
+}

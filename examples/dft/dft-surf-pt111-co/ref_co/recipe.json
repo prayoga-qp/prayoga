@@ -1,0 +1,99 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "CO molecule (gas-phase reference)",
+ "description": "CO in a 12 Angstrom box: the gas-phase reference of an adsorption energy, made by the surface builder.",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     12.0,
+     0,
+     0
+    ],
+    [
+     0,
+     12.0,
+     0
+    ],
+    [
+     0,
+     0,
+     12.0
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "C",
+    0.5,
+    0.5,
+    0.4525840773
+   ],
+   [
+    "O",
+    0.5,
+    0.5,
+    0.5474159227
+   ]
+  ]
+ },
+ "species": {
+  "C": {
+   "pseudo": "C.pbe-n-kjpaw_psl.1.0.0.sssp.UPF"
+  },
+  "O": {
+   "pseudo": "O.pbe-n-kjpaw_psl.0.1.UPF"
+  }
+ },
+ "spin": "none",
+ "cutoffs": {
+  "ecutwfc": 50.0,
+  "ecutrho": 400.0
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "gaussian",
+  "degauss": 0.005
+ },
+ "scf": {
+  "kmesh": [
+   1,
+   1,
+   1
+  ]
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0,
+     0,
+     0,
+     2,
+     "G"
+    ],
+    [
+     0.5,
+     0,
+     0,
+     1,
+     "X"
+    ]
+   ]
+  }
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "SSSP 1.3.0 PBE efficiency"
+ },
+ "surface": {
+  "kind": "molecule",
+  "species": "CO",
+  "label": "CO"
+ }
+}

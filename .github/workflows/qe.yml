@@ -1,0 +1,95 @@
+# Quantum ESPRESSO from conda-forge runs the quick graphene recipe through prayoga_dft.qe_run, and SKFitter reads the
+# result (tests/test_qe_run.py, class RealQuantumEspresso). Runs for pull requests that touch the QE code, and by
+# hand from the Actions tab ("Run workflow"). The QE worker image (QE compiled from source) is built and checked by
+# qe-image.yml: on pull requests that change the image, nightly, and by hand.
+name: Quantum ESPRESSO
+
+on:
+  pull_request:
+    paths:
+      - "dft/prayoga_dft/qe*.py"
+      - "dft/prayoga_dft/qe_recipes/**"
+      - "tests/test_qe_*.py"
+      - "tests/fake_qe.py"
+      - "tools/wannier_w0/**"
+      - "wannier/prayoga_wannier/**"
+      - "tb/prayoga_tb/wannier90.py"
+      - "tests/test_wannier_engine.py"
+      - "server/prayoga_server/products/dft.py"
+      - "server/prayoga_server/api/dft.py"
+      - ".github/workflows/qe.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qe-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qe:
+    name: real pw.x / projwfc.x run
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    env:
+      MPLBACKEND: Agg
+      OMPI_MCA_rmaps_base_oversubscribe: "1"                  # Open MPI 4
+      PRTE_MCA_rmaps_default_mapping_policy: ":oversubscribe"  # Open MPI 5 (PRRTE)
+      PRAYOGA_QE_NP: "2"
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Quantum ESPRESSO and Python from conda-forge
+        # qe is pinned to the version of the worker image (server/Dockerfile): unpinned, the solver may pick an older
+        # qe build whose dependency on elpa has no upper bound, so pw.x is installed with a newer ELPA than it was
+        # linked against ("libelpa.so.19: cannot open shared object file"). The check stops here if a library is
+        # missing, with what was installed.
+        run: |
+          "$CONDA/bin/conda" create -y -q -p "$HOME/qe-env" -c conda-forge --override-channels python=3.11 "qe=7.5"
+          echo "$HOME/qe-env/bin" >> "$GITHUB_PATH"
+          for x in pw.x projwfc.x; do
+            if ldd "$HOME/qe-env/bin/$x" | grep "not found"; then
+              "$CONDA/bin/conda" list -p "$HOME/qe-env" | grep -iE "^(qe|elpa|scalapack|openmpi|libblas|liblapack|fftw) "
+              ls "$HOME/qe-env/lib" | grep -i elpa || true
+              echo "::error::$x cannot find a library (above)"; exit 1
+            fi
+          done
+
+      - name: Install prayoga-core with the test extras
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[test]" ./wbdriver
+          which pw.x projwfc.x mpirun python
+
+      - name: Pseudopotential of the quick recipe
+        run: |
+          mkdir -p "$HOME/pseudo"
+          curl -fsSL -o "$HOME/pseudo/C.pbe-n-kjpaw_psl.1.0.0.UPF" \
+            https://pseudopotentials.quantum-espresso.org/upf_files/C.pbe-n-kjpaw_psl.1.0.0.UPF
+          echo "PRAYOGA_QE_PSEUDO=$HOME/pseudo" >> "$GITHUB_ENV"
+
+      - name: MPI and Quantum ESPRESSO versions (what conda-forge installed)
+        run: |
+          "$CONDA/bin/conda" list -p "$HOME/qe-env" | grep -iE "^(qe|elpa|scalapack|openmpi|mpich|ucx|ucc|libfabric|prrte|pmix) " || true
+          mpirun --version 2>&1 | head -3 || true
+          if mpirun -np 2 hostname; then echo "mpirun -np 2: ok"
+          else echo "::warning::mpirun -np 2 failed on this machine: QE runs on one process here (see the step above)"; fi
+
+      - name: Library, recipe checks and runner tests (stand-in programs)
+        run: python -m pytest -v tests/test_qe_recipe.py tests/test_qe_library.py tests/test_qe_run.py -k "not RealQuantumEspresso"
+
+      - name: Real run of the quick graphene recipe
+        env:
+          PRAYOGA_QE_REQUIRED: "1"
+        run: python -m pytest -v -s tests/test_qe_run.py -k RealQuantumEspresso
+
+      - name: The same from the command line (kept as an artifact)
+        run: |
+          python -m prayoga_dft.qe_run graphene_quick --library "$PRAYOGA_QE_PSEUDO" --out qe_graphene_quick --np 2 \
+            --skfitter --zip
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: qe-graphene-quick
+          path: qe_graphene_quick_skfitter.zip

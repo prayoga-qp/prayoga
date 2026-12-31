@@ -1,0 +1,43 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: 'Iron: anomalous Hall conductivity from QE'
+source:
+  model: fe_qe_model.json
+  model_sha256: 06c495fb0ded768b9e35603f4567832899f702b53f887596c492396b574af95e
+calculations:
+- calculator: electronic.bands
+  engine: native
+  inputs:
+    path: auto
+    dk: 0.02
+    weights: spin
+    emin: -6.0
+    emax: 6.0
+  note: 'spinor bands: majority and minority d bands about 2.5 eV apart, mixed by spin-orbit coupling'
+- calculator: geometric.ahc
+  engine: native
+  inputs:
+    mesh: [40, 40, 40]
+    component: z
+    energies:
+      min: -2.0
+      max: 2.0
+      n: 201
+    smearing: 0.02
+    bands: all
+    refine: true
+    refine_threshold: 1.0
+    refine_levels: 3
+    degen_thresh: 0.0001
+  note: σ_xy(E_F) ≈ −629 S/cm (QE spin polarization (reported as 'magnetization') along +z; Wannier90 tutorial 18 uses −z
+    → +757 S/cm); the refinement samples the spikes of Ω near avoided crossings
+  check:
+  - quantity: sigma
+    at:
+      efermi: 0.0
+    value: -629.3
+    rel: 0.05
+    kind: regression
+    source: 'PRAYOGA main f9a1839: slow example tests (Windows and Linux, 18-21 Nov 2026)'

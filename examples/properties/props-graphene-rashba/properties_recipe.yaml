@@ -1,0 +1,56 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: 'Graphene in a field: from Rashba to C = 2'
+source:
+  model: graphene_rashba_model.json
+  model_sha256: 5858863816f8879d2a64431e208ad258a66100c7940052263ef317cf0e859bb1
+calculations:
+- calculator: electronic.bands
+  engine: native
+  inputs:
+    path: auto
+    dk: 0.02
+    weights: spin
+    emin: -1.5
+    emax: 1.5
+  note: 'the exchange splits the spins, Rashba mixes them where they cross: a 0.25 eV gap'
+- calculator: geometric.berry_curvature
+  engine: native
+  inputs:
+    mode: map
+    component: z
+    bands: all
+    n_occupied: 0
+    path: auto
+    dk: 0.01
+    nk: 120
+    k3: 0.0
+    average_degenerate: true
+    degen_thresh: 0.0001
+  note: the same sign at K and K′
+- calculator: geometric.chern
+  engine: native
+  inputs:
+    nk: 90
+    k3: 0.0
+    bands: all
+    n_occupied: 0
+  note: 'C = +2: each valley +1'
+- calculator: geometric.ahc
+  engine: native
+  inputs:
+    mesh: [150, 150, 1]
+    component: z
+    energies:
+      min: -0.6
+      max: 0.6
+      n: 61
+    smearing: 0.002
+    bands: all
+    refine: true
+    refine_threshold: 1.0
+    refine_levels: 3
+    degen_thresh: 0.0001
+  note: a plateau σ_xy = −2 e²/h from about −0.1 to +0.1 eV

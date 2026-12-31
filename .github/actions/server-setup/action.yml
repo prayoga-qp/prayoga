@@ -1,0 +1,44 @@
+# The web platform tests' set-up, shared by tests.yml (the fast set) and slow.yml (the long tests): Python 3.11 with
+# pip's cache, prayoga-core + prayoga-wb + server/requirements-dev.txt, Ubuntu's MUMPS and Wannier90, and Kwant with
+# MUMPS (its wheels kept between runs: they change only with packaging/negf_wheels).
+name: web platform test set-up
+description: Python, the web platform's packages, MUMPS / Wannier90 and Kwant for the server tests
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: "3.11"
+        cache: pip
+        cache-dependency-path: |
+          pyproject.toml
+          server/requirements-dev.txt
+          server/requirements.txt
+
+    - name: Install prayoga-core and the web platform
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        python -m pip install . ./wbdriver -r server/requirements-dev.txt
+
+    - name: Ubuntu's MUMPS (Kwant) and Wannier90
+      shell: bash
+      run: sudo apt-get update && sudo apt-get install -y --no-install-recommends gfortran libmumps-seq-dev wannier90
+
+    - id: kwant
+      uses: actions/cache@v4
+      with:
+        path: build/kwant-wheels
+        key: kwant-wheels-ubuntu-22.04-py3.11-${{ hashFiles('packaging/negf_wheels/**') }}
+
+    - name: Kwant with MUMPS for the NEGF Transport tests (built only when not kept)
+      shell: bash
+      env:
+        HIT: ${{ steps.kwant.outputs.cache-hit }}
+      run: |
+        if [ "$HIT" = true ]; then
+          python -m pip install --find-links build/kwant-wheels kwant
+          python packaging/negf_wheels/smoke_test.py --require-mumps
+        else
+          sh packaging/negf_wheels/build_kwant_debian.sh build/kwant-wheels
+        fi

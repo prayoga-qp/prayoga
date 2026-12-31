@@ -1,0 +1,30 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: 'Ceria: the empty 4f band'
+source:
+  model: ceo2_model.json
+  model_sha256: fa549c635ded065886ea6675ae0893b0a6b163f12d82b17b881935c20f40b95e
+calculations:
+- calculator: electronic.bands
+  engine: native
+  inputs:
+    path: auto
+    dk: 0.02
+    weights: l
+    emin: -6.0
+    emax: 6.0
+  note: the flat f band in the gap
+- calculator: electronic.dos
+  engine: native
+  inputs:
+    mesh: [24, 24, 24]
+    method: tetrahedron
+    sigma: 0.05
+    energies:
+      min: -4.0
+      max: 4.0
+      n: 801
+    projections: l
+  note: a sharp f peak

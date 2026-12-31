@@ -1,0 +1,43 @@
+{
+ "id": "dft-c",
+ "order": 2,
+ "name": "Diamond - a wide gap",
+ "material": "Carbon, diamond structure (2 atoms)",
+ "speciality": [
+  "Insulator",
+  "Indirect gap",
+  "Fast"
+ ],
+ "summary": "A wide indirect gap, the quickest run of the set: a good first calculation.",
+ "seed": "g6_c",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "provenance.json",
+  "qe_run.zip"
+ ],
+ "reference": "PBE about 4.1-4.2 eV, indirect; Materials Project mp-66. Experiment 5.48 eV.",
+ "check": "OK: 4.145 eV against 4.15 ± 0.2",
+ "tries": [
+  {
+   "id": "fast",
+   "title": "Fast protocol",
+   "about": "Low cutoffs and a coarse k-mesh: how much does the gap change for a run that is twice as fast?",
+   "change": {
+    "protocol": "fast"
+   }
+  },
+  {
+   "id": "precise",
+   "title": "Precise protocol",
+   "about": "The converged value, for comparison.",
+   "change": {
+    "protocol": "precise"
+   }
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "id": "dft-gaas",
+ "order": 3,
+ "name": "GaAs - semicore d and a failing diagonalisation",
+ "material": "Gallium arsenide, zinc blende (2 atoms)",
+ "speciality": [
+  "Direct gap",
+  "Semicore 3d",
+  "Robust diagonalisation"
+ ],
+ "summary": "A direct-gap semiconductor whose bands run needed the slower, robust diagonalisation.",
+ "seed": "g6_gaas",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "provenance.json",
+  "qe_run.zip"
+ ],
+ "reference": "PBE (no spin-orbit) 0.4-0.6 eV at the experimental lattice, direct at Γ. Experiment 1.52 eV.",
+ "check": "OK: 0.537 eV against 0.5 ± 0.3",
+ "tries": [
+  {
+   "id": "soc",
+   "title": "With spin-orbit coupling",
+   "about": "Fully relativistic files: the top of the valence band splits (about 0.34 eV measured) and the gap shrinks by about a third of that.",
+   "change": {
+    "spin": "soc"
+   }
+  },
+  {
+   "id": "cg",
+   "title": "cg from the start",
+   "about": "diagonalization = 'cg' in the recipe: no failed first try - compare the time.",
+   "change": {
+    "set": {
+     "extra.electrons.diagonalization": "cg"
+    }
+   }
+  },
+  {
+   "id": "precise",
+   "title": "Precise protocol",
+   "about": "Higher cutoffs and a denser mesh.",
+   "change": {
+    "protocol": "precise"
+   }
+  }
+ ]
+}

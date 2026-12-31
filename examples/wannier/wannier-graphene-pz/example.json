@@ -1,0 +1,86 @@
+{
+ "id": "wannier-graphene-pz",
+ "order": 1,
+ "name": "Graphene-pz-Wannier",
+ "seed": "graphene",
+ "material": "Graphene, 2 atoms, the π bands",
+ "speciality": [
+  "Wannier90",
+  "Disentanglement",
+  "2D",
+  "p_z"
+ ],
+ "summary": "Two p_z Wannier functions of graphene, disentangled from the σ bands they cross: a two-orbital model that reproduces the Dirac cone.",
+ "expect": "Ω = 2.88 Å² (1.44 per function, centred on the atoms); exact on the 18 × 18 mesh, 24 meV largest error along the path in the frozen window E_F ± 2.5 eV.",
+ "recipe": "recipe.json",
+ "dft": {
+  "recipe": "dft/recipe.json",
+  "run": "dft/summary.json",
+  "files": [
+   "dft/qe_bands.in",
+   "dft/qe_bands.xml.gz",
+   "dft/qe_density.zip",
+   "dft/qe_projwfc_up.gz",
+   "dft/qe_scf.out"
+  ]
+ },
+ "wannier": {
+  "summary": "wannier/wannier_summary.json",
+  "bands": "wannier/wannier_bands.json",
+  "files": [
+   "wannier/graphene.chk.gz",
+   "wannier/graphene.eig.gz",
+   "wannier/graphene.win",
+   "wannier/graphene.wout.gz",
+   "wannier/graphene_band.dat.gz",
+   "wannier/graphene_centres.xyz",
+   "wannier/graphene_hr.dat.gz",
+   "wannier/graphene_model.json.gz",
+   "wannier/graphene_tb.dat.gz",
+   "wannier/graphene_wsvec.dat.gz"
+  ]
+ },
+ "steps": {
+  "source": "The DFT run of this project (graphene, Quantum ESPRESSO, 12 bands): its charge density is kept, so a new run starts at the nscf.",
+  "mesh": "18 × 18 × 1: one k-point across the vacuum. 12 × 12 gets stuck in a poor minimum (try it).",
+  "projections": "C: p_z on both atoms - two functions.",
+  "windows": "Outer −25 … 15 eV, frozen E_F ± 2.5 eV: inside it only the two π bands (the σ bands lie below −3 and above +4 eV).",
+  "results": "Bands: the model follows the Dirac cone; Spreads: two equal functions on the atoms; Decay: hoppings above 1 meV reach 26 Å."
+ },
+ "tries": [
+  {
+   "id": "mesh12",
+   "title": "A 12 × 12 mesh",
+   "about": "Fewer k-points: disentanglement lands in a poor, complex minimum - larger spreads, an imaginary part in H(R) and errors of 0.2 eV. Compare the quality report.",
+   "change": {
+    "recipe": {
+     "mesh": [
+      12,
+      12,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "frozen-sigma",
+   "title": "Frozen window into the σ* bands",
+   "about": "Frozen up to E_F + 4.5 eV: σ* states then enter it - more bands than Wannier functions, which the check refuses (and says why).",
+   "change": {
+    "recipe": {
+     "windows": {
+      "outer": [
+       -25.0,
+       15.0
+      ],
+      "frozen": [
+       -2.5,
+       4.5
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "reference": "Made with tools/wannier_examples/make_examples.py: Quantum ESPRESSO 6.7 and Wannier90 3.1.0, SSSP pseudopotentials."
+}

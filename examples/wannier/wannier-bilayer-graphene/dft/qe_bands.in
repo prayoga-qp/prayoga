@@ -1,0 +1,37 @@
+&CONTROL
+  calculation = 'bands'
+  prefix = 'bilayer'
+  outdir = './qe_scratch'
+  pseudo_dir = './qe_pseudo'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 4
+  a = 2.46
+  c = 20.0
+  nat = 4
+  ntyp = 1
+  ecutwfc = 45
+  ecutrho = 360
+  nbnd = 24
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.01
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.3
+/
+ATOMIC_SPECIES
+  C 12.011 C.pbe-n-kjpaw_psl.1.0.0.UPF
+ATOMIC_POSITIONS crystal
+  C 0.333333333333 0.666666666667 0.416250000000
+  C 0.666666666667 0.333333333333 0.416250000000
+  C 0.666666666667 0.333333333333 0.583750000000
+  C 0.000000000000 0.000000000000 0.583750000000
+K_POINTS crystal_b
+4
+  0.000000000000 0.000000000000 0.000000000000 20 ! G
+  0.500000000000 0.000000000000 0.000000000000 12 ! M
+  0.333333333333 0.333333333333 0.000000000000 24 ! K
+  0.000000000000 0.000000000000 0.000000000000 1 ! G

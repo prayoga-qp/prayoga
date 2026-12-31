@@ -1,0 +1,43 @@
+{
+ "id": "dft-surf-cu111",
+ "order": 32,
+ "name": "Cu(111): work function and surface energy",
+ "material": "Cu(111) slab: 9 layers, 1 x 1, 20 Angstrom of vacuum; the oriented bulk",
+ "speciality": [
+  "Surface",
+  "Work function",
+  "Surface energy",
+  "Transition metal",
+  "Surface state"
+ ],
+ "summary": "A noble-metal face: its work function and surface energy, and the Shockley surface state in the projected bulk gap at Gamma.",
+ "seed": "s_cu111_slab",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_potential.json",
+  "qe_relaxed.yaml",
+  "provenance.json"
+ ],
+ "reference": "Experiment: work function 4.94 eV (photoemission); surface energy 1.79 J/m^2 (averaged over faces)",
+ "check": "OK: work function 4.80 eV against 4.94 eV; surface energy 1.29 J/m^2 (experiment 1.79, face-averaged)",
+ "tries": [],
+ "runs": [
+  {
+   "seed": "s_cu111_bulk",
+   "title": "Oriented bulk reference",
+   "recipe": "bulk/recipe.json",
+   "run": "bulk/summary.json",
+   "files": [
+    "bulk/qe_bands.xml",
+    "bulk/qe_bands.in",
+    "bulk/qe_scf.out.gz",
+    "bulk/provenance.json"
+   ]
+  }
+ ]
+}

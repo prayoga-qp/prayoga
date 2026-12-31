@@ -1,0 +1,69 @@
+{
+ "id": "dft-2d-mos2-layers",
+ "order": 13,
+ "name": "MoS2 from one layer to the bulk",
+ "material": "MoS2: monolayer (3 atoms), bilayer (6 atoms, 2H stacking) and bulk 2H (6 atoms)",
+ "speciality": [
+  "2D",
+  "Layers",
+  "Direct and indirect gap",
+  "Band edges"
+ ],
+ "summary": "Why a single layer of MoS2 glows and the bulk crystal does not: adding layers moves the valence band top from K to Γ and makes the gap indirect, while the gap at K hardly changes.",
+ "seed": "t_mos2_layers_bi",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "provenance.json"
+ ],
+ "reference": "Experiment: photoluminescence (Mak et al. 2010; Splendiani et al. 2010): the monolayer has a direct gap (optical, about 1.9 eV) and glows strongly; the bilayer is indirect (about 1.6 eV); the bulk is indirect, 1.29 eV",
+ "check": "OK: monolayer 1.79 eV direct at K; bilayer 1.25 eV and bulk 0.85 eV indirect (Γ → Λ); experiment 1.9 / 1.6 / 1.29 eV",
+ "tries": [
+  {
+   "id": "soc",
+   "title": "The bilayer with spin-orbit coupling",
+   "about": "The 2H bilayer has inversion symmetry, so every band stays spin-degenerate - yet the valence band at K still splits (by about 0.17 eV): spin-orbit coupling and the coupling between the layers together.",
+   "change": {
+    "spin": "soc"
+   }
+  },
+  {
+   "id": "dos",
+   "title": "With the density of states",
+   "about": "Where the S p and Mo d states lie in the bilayer.",
+   "change": {
+    "dos": true
+   }
+  }
+ ],
+ "runs": [
+  {
+   "seed": "t_mos2_layers_mono",
+   "title": "Monolayer",
+   "recipe": "mono/recipe.json",
+   "run": "mono/summary.json",
+   "files": [
+    "mono/qe_bands.xml.gz",
+    "mono/qe_bands.in",
+    "mono/qe_scf.out",
+    "mono/provenance.json"
+   ]
+  },
+  {
+   "seed": "t_mos2_layers_bulk",
+   "title": "Bulk (2H)",
+   "recipe": "bulk/recipe.json",
+   "run": "bulk/summary.json",
+   "files": [
+    "bulk/qe_bands.xml.gz",
+    "bulk/qe_bands.in",
+    "bulk/qe_scf.out",
+    "bulk/provenance.json"
+   ]
+  }
+ ]
+}

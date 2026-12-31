@@ -1,0 +1,114 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "BiTeI: giant bulk Rashba splitting",
+ "description": "From spin-texture examples (experimental structure): BiTeI, space group P3m1 (156), 3 atoms in the the cell of the file.",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     4.339,
+     0.0,
+     0.0
+    ],
+    [
+     -2.1695,
+     3.757684227,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     6.854
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Bi",
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    "Te",
+    0.3333333333,
+    0.6666666667,
+    0.251
+   ],
+   [
+    "I",
+    0.6666666667,
+    0.3333333333,
+    0.6928
+   ]
+  ]
+ },
+ "species": {
+  "Bi": {
+   "pseudo": "Bi.dojo04-pbe-fr.upf"
+  },
+  "Te": {
+   "pseudo": "Te.dojo04-pbe-fr.upf"
+  },
+  "I": {
+   "pseudo": "I.dojo04-pbe-fr.upf"
+  }
+ },
+ "spin": "soc",
+ "cutoffs": {
+  "ecutwfc": 80,
+  "ecutrho": 320
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "scf": {
+  "kmesh": [
+   9,
+   9,
+   5
+  ]
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.5,
+     60,
+     "H"
+    ],
+    [
+     0,
+     0,
+     0.5,
+     60,
+     "A"
+    ],
+    [
+     0.5,
+     0,
+     0.5,
+     1,
+     "L"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-09
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "PseudoDojo 0.4 PBE SR standard"
+ },
+ "spin_texture": true
+}

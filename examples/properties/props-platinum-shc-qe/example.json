@@ -1,0 +1,86 @@
+{
+ "id": "props-platinum-shc-qe",
+ "order": 10.5,
+ "name": "Platinum: spin Hall conductivity from QE",
+ "material": "Platinum (Pt) - FCC (fit of a QE run)",
+ "speciality": [
+  "QE → Slater-Koster → Properties",
+  "Hoppings per neighbour shell",
+  "SHC within 6% of first principles"
+ ],
+ "summary": "The spin Hall conductivity of platinum from the per-shell fit of the Platinum-SOC-QE Tight Binding project - every step made in PRAYOGA.",
+ "seed": "pt_qe",
+ "model": "pt_qe_model.json",
+ "model_source": "Slater-Koster fit of Platinum-SOC-QE (Quantum ESPRESSO, spin-orbit): Pt s p d, 4 shells with hoppings per shell, λ fitted, RMSE ≈ 28 meV",
+ "counterpart": "platinum-soc-qe",
+ "expect": "σ^z_xy(E_F) ≈ 2100 (ħ/e) S/cm (first principles about 2000; the decay-law fit of Platinum-SOC gives 1300).",
+ "calculations": [
+  {
+   "calculator": "electronic.bands",
+   "inputs": {
+    "weights": "l"
+   },
+   "note": "the d bands crossing E_F, split by spin-orbit coupling"
+  },
+  {
+   "calculator": "geometric.spin_berry",
+   "inputs": {
+    "dk": 0.01
+   },
+   "note": "sharp peaks where spin-orbit coupling splits bands near E_F"
+  },
+  {
+   "calculator": "geometric.shc",
+   "inputs": {
+    "mesh": [
+     40,
+     40,
+     40
+    ],
+    "energies": {
+     "min": -8,
+     "max": 5,
+     "n": 261
+    }
+   },
+   "note": "≈ 2100 (ħ/e) S/cm at E_F, its largest value just below E_F"
+  }
+ ],
+ "tries": [
+  {
+   "id": "coarse",
+   "title": "24³ mesh",
+   "about": "A coarser mesh: is the value converged?",
+   "change": {
+    "calculator": "geometric.shc",
+    "inputs": {
+     "geometric.shc": {
+      "mesh": [
+       24,
+       24,
+       24
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "temperature",
+   "title": "SHC vs temperature",
+   "about": "Four shifted 24³ meshes give error bars from 5 to 300 K.",
+   "change": {
+    "calculator": "geometric.shc",
+    "inputs": {
+     "geometric.shc": {
+      "mode": "temperature",
+      "mesh": [
+       24,
+       24,
+       24
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

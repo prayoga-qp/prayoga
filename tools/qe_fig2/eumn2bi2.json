@@ -1,0 +1,214 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "electrons": {
+  "conv_thr": 1e-07,
+  "mixing_beta": 0.2
+ },
+ "name": "EuMn2Bi2, PBE+U with spin-orbit (paper)",
+ "description": "EuMn2Bi2 (P-3m1, cell doubled along c, 10 atoms) at the structure of the VASP example (a = 4.802 \u00c5, c = 15.837 \u00c5). Non-collinear with spin-orbit coupling, moments along z: Eu A-type (+/- between layers), Mn Neel within each MnBi layer. PBE+U with U = 6.32 eV on Eu 4f and 4.16 eV on Mn 3d.",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     4.8021625,
+     2e-08,
+     0
+    ],
+    [
+     -2.40108067,
+     4.15879505,
+     0
+    ],
+    [
+     0,
+     0,
+     15.83736709
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Eu1",
+    0,
+    0,
+    0.99975862
+   ],
+   [
+    "Eu2",
+    0,
+    0,
+    0.50024131
+   ],
+   [
+    "Mn1",
+    0.6666666666666666,
+    0.3333333333333333,
+    0.18952713
+   ],
+   [
+    "Mn1",
+    0.6666666666666666,
+    0.3333333333333333,
+    0.689739
+   ],
+   [
+    "Mn2",
+    0.3333333333333333,
+    0.6666666666666666,
+    0.31047265
+   ],
+   [
+    "Mn2",
+    0.3333333333333333,
+    0.6666666666666666,
+    0.81026135
+   ],
+   [
+    "Bi",
+    0.6666666666666666,
+    0.3333333333333333,
+    0.37425304
+   ],
+   [
+    "Bi",
+    0.6666666666666666,
+    0.3333333333333333,
+    0.87424988
+   ],
+   [
+    "Bi",
+    0.3333333333333333,
+    0.6666666666666666,
+    0.12574678
+   ],
+   [
+    "Bi",
+    0.3333333333333333,
+    0.6666666666666666,
+    0.62575009
+   ]
+  ]
+ },
+ "species": {
+  "Eu1": {
+   "pseudo": "Eu.paw.z_17.atompaw.wentzcovitch.v1.2.upf",
+   "starting_magnetization": 0.8,
+   "angle1": 0,
+   "angle2": 0
+  },
+  "Eu2": {
+   "pseudo": "Eu.paw.z_17.atompaw.wentzcovitch.v1.2.upf",
+   "starting_magnetization": 0.8,
+   "angle1": 180,
+   "angle2": 0
+  },
+  "Mn1": {
+   "pseudo": "Mn.dojo04-pbe-fr.upf",
+   "starting_magnetization": 0.6,
+   "angle1": 0,
+   "angle2": 0
+  },
+  "Mn2": {
+   "pseudo": "Mn.dojo04-pbe-fr.upf",
+   "starting_magnetization": 0.6,
+   "angle1": 180,
+   "angle2": 0
+  },
+  "Bi": {
+   "pseudo": "Bi.dojo04-pbe-fr.upf"
+  }
+ },
+ "spin": "soc",
+ "cutoffs": {
+  "ecutwfc": 80,
+  "ecutrho": 400
+ },
+ "scf": {
+  "kmesh": [
+   8,
+   8,
+   2
+  ]
+ },
+ "bands": {
+  "nbnd": 200,
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0,
+     0,
+     0,
+     20,
+     "G"
+    ],
+    [
+     0.5,
+     0,
+     0,
+     20,
+     "M"
+    ],
+    [
+     0.3333333333333333,
+     0.3333333333333333,
+     0,
+     20,
+     "K"
+    ],
+    [
+     0,
+     0,
+     0,
+     20,
+     "G"
+    ],
+    [
+     0,
+     0,
+     0.5,
+     20,
+     "A"
+    ],
+    [
+     0.5,
+     0,
+     0.5,
+     20,
+     "L"
+    ],
+    [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.5,
+     20,
+     "H"
+    ],
+    [
+     0,
+     0,
+     0.5,
+     1,
+     "A"
+    ]
+   ]
+  }
+ },
+ "hubbard": {
+  "projector": "ortho-atomic",
+  "u": {
+   "Eu1-4f": 6.32,
+   "Eu2-4f": 6.32,
+   "Mn1-3d": 4.16,
+   "Mn2-3d": 4.16
+  }
+ }
+}

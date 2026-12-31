@@ -1,0 +1,35 @@
+&CONTROL
+  calculation = 'bands'
+  prefix = 'ex_nv_ref_n'
+  outdir = './qe_scratch'
+  pseudo_dir = './qe_pseudo'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 2
+  ntyp = 1
+  ecutwfc = 60
+  ecutrho = 480
+  nbnd = 12
+  occupations = 'smearing'
+  smearing = 'gaussian'
+  degauss = 0.005
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.3
+/
+ATOMIC_SPECIES
+  N 14.007 N.pbe-n-radius_5.UPF
+CELL_PARAMETERS angstrom
+  12.000000000000 0.000000000000 0.000000000000
+  0.000000000000 12.300000000000 0.000000000000
+  0.000000000000 0.000000000000 12.600000000000
+ATOMIC_POSITIONS crystal
+  N 0.500000000000 0.500000000000 0.456440476200
+  N 0.500000000000 0.500000000000 0.543559523800
+K_POINTS crystal_b
+2
+  0.000000000000 0.000000000000 0.000000000000 2 ! G
+  0.500000000000 0.000000000000 0.000000000000 1 ! X

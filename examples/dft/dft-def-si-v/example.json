@@ -1,0 +1,69 @@
+{
+ "id": "dft-def-si-v",
+ "order": 22,
+ "name": "Vacancy in silicon",
+ "material": "Si, diamond: 63 atoms (2 x 2 x 2 conventional cells)",
+ "speciality": [
+  "Defect",
+  "Vacancy",
+  "Charge states",
+  "Transition level",
+  "Finite size"
+ ],
+ "summary": "Silicon's vacancy, neutral and positive, in a 63-atom cell: its formation energy and its (+/0) level against experiment - and what a cell this small cannot show.",
+ "seed": "ex_si_v_q0",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_defect_states.json",
+  "qe_relaxed.yaml",
+  "provenance.json"
+ ],
+ "reference": "Experiment: E_f about 3.6 eV (positron annihilation, 3.6 +- 0.2 eV); V+: spin 1/2 and a tetragonal (D2d) distortion (EPR, Watkins)",
+ "check": "OK: E_f = 3.47 eV against 3.60 eV; (+/0) at E_VBM -0.04 eV (experiment +0.05); V+ neighbours 3.65 - 3.69 A apart (not paired), 0.01 uB",
+ "tries": [
+  {
+   "id": "wide-smearing",
+   "title": "A wide smearing (0.02 Ry)",
+   "about": "The smearing of a metal: the vacancy's electrons spread over its levels by 0.27 eV, more than their splitting - compare the levels' occupations and the formation energy.",
+   "change": {
+    "set": {
+     "occupations.degauss": 0.02
+    }
+   }
+  }
+ ],
+ "runs": [
+  {
+   "seed": "ex_si_v_host",
+   "title": "Host reference",
+   "recipe": "host/recipe.json",
+   "run": "host/summary.json",
+   "files": [
+    "host/qe_bands.xml.gz",
+    "host/qe_bands.in",
+    "host/qe_scf.out",
+    "host/qe_defect_states.json",
+    "host/provenance.json"
+   ]
+  },
+  {
+   "seed": "ex_si_v_qp1",
+   "title": "Charge +1",
+   "recipe": "qp1/recipe.json",
+   "run": "qp1/summary.json",
+   "files": [
+    "qp1/qe_bands.xml.gz",
+    "qp1/qe_bands.in",
+    "qp1/qe_scf.out",
+    "qp1/qe_defect_states.json",
+    "qp1/qe_relaxed.yaml",
+    "qp1/provenance.json"
+   ]
+  }
+ ]
+}

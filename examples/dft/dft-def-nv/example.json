@@ -1,0 +1,68 @@
+{
+ "id": "dft-def-nv",
+ "order": 23,
+ "name": "NV- centre in diamond",
+ "material": "C, diamond: 127 atoms (4 x 4 x 4 cells) with N and a vacancy, charge -1",
+ "speciality": [
+  "Defect",
+  "Complex",
+  "Charged",
+  "Spin triplet",
+  "Quantum emitter"
+ ],
+ "summary": "The nitrogen-vacancy centre: a spin triplet with its spin on the three carbons next to the vacancy, as EPR measures it, and its levels in diamond's gap.",
+ "seed": "ex_nv_qm1",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_projwfc_down.gz",
+  "qe_defect_states.json",
+  "qe_relaxed.yaml",
+  "provenance.json"
+ ],
+ "reference": "Experiment: S = 1 (2 Bohr magnetons); most of the spin on the three C next to the vacancy (EPR hyperfine)",
+ "check": "OK: 2.00 uB (S = 1); 1.66 uB on the three C next to the vacancy",
+ "tries": [
+  {
+   "id": "no-spin",
+   "title": "Without spins",
+   "about": "The same centre without spin polarisation: the e levels are half filled and the energy is higher than the triplet's.",
+   "change": {
+    "set": {
+     "spin": "none"
+    }
+   }
+  }
+ ],
+ "runs": [
+  {
+   "seed": "ex_nv_host",
+   "title": "Host reference",
+   "recipe": "host/recipe.json",
+   "run": "host/summary.json",
+   "files": [
+    "host/qe_bands.xml.gz",
+    "host/qe_bands.in",
+    "host/qe_scf.out",
+    "host/qe_defect_states.json",
+    "host/provenance.json"
+   ]
+  },
+  {
+   "seed": "ex_nv_ref_n",
+   "title": "N reference",
+   "recipe": "n/recipe.json",
+   "run": "n/summary.json",
+   "files": [
+    "n/qe_bands.xml",
+    "n/qe_bands.in",
+    "n/qe_scf.out",
+    "n/provenance.json"
+   ]
+  }
+ ]
+}

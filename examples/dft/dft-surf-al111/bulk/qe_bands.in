@@ -1,0 +1,34 @@
+&CONTROL
+  calculation = 'bands'
+  prefix = 's_al111_bulk'
+  outdir = './qe_scratch'
+  pseudo_dir = './qe_pseudo'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 1
+  ntyp = 1
+  ecutwfc = 30
+  ecutrho = 240
+  nbnd = 22
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.01
+/
+&ELECTRONS
+  conv_thr = 2.7d-8
+  mixing_beta = 0.3
+/
+ATOMIC_SPECIES
+  Al 26.982 Al.pbe-n-kjpaw_psl.1.0.0.UPF
+CELL_PARAMETERS angstrom
+  2.863428910000 -0.000000000000 0.000000000000
+  1.431714460000 2.479802180000 0.000000000000
+  -1.431714460000 -0.826600730000 2.337979920000
+ATOMIC_POSITIONS crystal
+  Al 0.000000000000 0.000000000000 0.000000000000
+K_POINTS crystal_b
+2
+  0.000000000000 0.000000000000 0.000000000000 8 ! G
+  0.000000000000 0.000000000000 0.500000000000 1 ! Z

@@ -1,0 +1,132 @@
+{
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 7.0889,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.53738,
+  "kpoints_path": 151,
+  "bands": 17,
+  "electrons": 18.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 201.8,
+  "steps": {
+   "scf": {
+    "seconds": 34.8,
+    "returncode": 0,
+    "iterations": 19
+   },
+   "bands": {
+    "seconds": 163.4,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 3.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands along the k-path (pw.x): the Davidson diagonalisation failed: Error in routine c_bands (1): too many bands are not converged; ran it again with diagonalization = 'cg' (slower, more robust)",
+   "bands: pw.x reported 40 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": true,
+  "band_overlap": false,
+  "vbm_point": 1,
+  "cbm_point": 69,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "recipe": "GaAs (zinc blende)",
+  "template": null,
+  "pdos_files": 0
+ },
+ "meta": {
+  "formula": "GaAs",
+  "spacegroup": "F-43m",
+  "efermi": 7.0889,
+  "nelect": 18.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Ga",
+    "Z": 31,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "symbol": "As",
+    "Z": 33,
+    "frac": [
+     0.7500000000000001,
+     0.7500000000000001,
+     0.7500000000000001
+    ]
+   }
+  ],
+  "elements": [
+   "Ga",
+   "As"
+  ],
+  "lattice": [
+   [
+    0.0,
+    2.8265,
+    2.8265
+   ],
+   [
+    2.8265,
+    0.0,
+    2.8265
+   ],
+   [
+    2.8265,
+    2.8265,
+    0.0
+   ]
+  ],
+  "nk": 151,
+  "nbands": 17,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 3.997274634047553
+ },
+ "warnings": [
+  "Quantum ESPRESSO: bands along the k-path (pw.x): the Davidson diagonalisation failed: Error in routine c_bands (1): too many bands are not converged; ran it again with diagonalization = 'cg' (slower, more robust)",
+  "Quantum ESPRESSO: bands: pw.x reported 40 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+ ]
+}

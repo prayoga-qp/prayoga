@@ -1,0 +1,16 @@
+&CONTROL
+  calculation='scf', prefix='fe2g', outdir='./out', pseudo_dir='./'
+/
+&SYSTEM
+  ibrav=3, celldm(1)=5.42, nat=1, ntyp=1, ecutwfc=25, ecutrho=200,
+  occupations='smearing', smearing='mv', degauss=0.02, nspin=2, starting_magnetization(1)=0.5
+/
+&ELECTRONS
+  conv_thr=1e-8
+/
+ATOMIC_SPECIES
+Fe 55.85 Fe.jry.pbe.UPF
+ATOMIC_POSITIONS crystal
+Fe 0 0 0
+K_POINTS gamma
+

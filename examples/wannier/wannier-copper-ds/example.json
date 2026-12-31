@@ -1,0 +1,90 @@
+{
+ "id": "wannier-copper-ds",
+ "order": 3,
+ "name": "Copper-d-s-Wannier",
+ "seed": "copper",
+ "dft_example": "dft-cu",
+ "material": "Copper, fcc (1 atom), a metal",
+ "speciality": [
+  "Wannier90",
+  "d orbitals",
+  "Interstitial s",
+  "Metal"
+ ],
+ "summary": "Copper's five d functions on the atom and two s functions in the tetrahedral holes (Wannier90's example 04): a metal, disentangled up to 2 eV above E_F.",
+ "expect": "Ω = 4.79 Å²: d functions 0.35–0.43 Å² on the atom, the two s functions 1.45 Å² in the tetrahedral holes (1.57 Å from the atom); exact on the mesh, 42 meV RMS along the path in the frozen window up to E_F + 2 eV.",
+ "recipe": "recipe.json",
+ "dft": {
+  "recipe": "dft/recipe.json",
+  "run": "dft/summary.json",
+  "files": [
+   "dft/qe_bands.in",
+   "dft/qe_bands.xml.gz",
+   "dft/qe_density.zip",
+   "dft/qe_projwfc_up.gz",
+   "dft/qe_scf.out"
+  ]
+ },
+ "wannier": {
+  "summary": "wannier/wannier_summary.json",
+  "bands": "wannier/wannier_bands.json",
+  "files": [
+   "wannier/copper.chk.gz",
+   "wannier/copper.eig.gz",
+   "wannier/copper.win",
+   "wannier/copper.wout.gz",
+   "wannier/copper_band.dat.gz",
+   "wannier/copper_centres.xyz",
+   "wannier/copper_hr.dat.gz",
+   "wannier/copper_model.json.gz",
+   "wannier/copper_tb.dat.gz",
+   "wannier/copper_wsvec.dat.gz"
+  ]
+ },
+ "steps": {
+  "source": "The DFT run of this project: the recipe of the DFT illustrative project Cu (fcc), with its charge density kept.",
+  "mesh": "6 × 6 × 6.",
+  "projections": "Cu: d on the atom, and two s functions at the tetrahedral sites (Wannier90 projection lines, num_wann = 7).",
+  "windows": "Outer −12 … 25 eV (12 bands), frozen up to E_F + 2 eV - a metal needs its Fermi surface inside the frozen window.",
+  "results": "Spreads: compact d, wider interstitial s - the report flags the s functions as far from the atom, which is what they are meant to be."
+ },
+ "tries": [
+  {
+   "id": "atom-s",
+   "title": "s and d on the atom",
+   "about": "Six functions, all on the atom: the s function spreads out - the s band of copper is free-electron-like, which interstitial centres describe better.",
+   "change": {
+    "recipe": {
+     "projections": {
+      "Cu": [
+       "s",
+       "d"
+      ],
+      "expert": []
+     },
+     "num_wann": null
+    }
+   }
+  },
+  {
+   "id": "frozen1",
+   "title": "Frozen window up to E_F + 1 eV",
+   "about": "A lower frozen top: the states between 1 and 2 eV are no longer kept exactly - compare the band error.",
+   "change": {
+    "recipe": {
+     "windows": {
+      "outer": [
+       -12.0,
+       25.0
+      ],
+      "frozen": [
+       -12.0,
+       1.0
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "reference": "Made with tools/wannier_examples/make_examples.py: Quantum ESPRESSO 6.7 and Wannier90 3.1.0, SSSP pseudopotentials."
+}

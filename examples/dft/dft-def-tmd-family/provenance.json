@@ -1,0 +1,1056 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-31T10:11:02+00:00",
+ "job": {
+  "id": "25026af946bc4caba5fb4a02bb0ca39f",
+  "kind": "dft.qe",
+  "project_id": "97f2128de85f4d5eb011cadc3fdde2e3",
+  "created": "2026-10-31T08:14:57Z",
+  "started": "2026-10-31T09:17:11Z",
+  "seed": "td_ws2_vs",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 24,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "24"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "WS2 monolayer: S vacancy (74 atoms)",
+  "description": "Defect V_S in WS2 (P-6m2): a 25-fold supercell (75 host atoms, periodic images 15.8 Angstrom apart), made by the defect builder. From TMD defects (experimental structure): WS2, space group P-6m2 (187), 3 atoms in the the cell of the file, 2D layer (vacuum along a3).",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "W",
+    "element": "W",
+    "mass": 183.84,
+    "pseudo": "W_pbe_v1.2.uspp.F.UPF",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   },
+   {
+    "label": "S",
+    "element": "S",
+    "mass": 32.06,
+    "pseudo": "s_pbe_v1.4.uspp.F.UPF",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      15.765,
+      0.0,
+      0.0
+     ],
+     [
+      -7.8825,
+      13.6528904905,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      20.0
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "W",
+     "position": [
+      0.1669332284,
+      0.0339009324,
+      0.5006339437
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.1013918507,
+      0.1011607085,
+      0.5802001106
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.0996486213,
+      0.1002448427,
+      0.421840893
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.1678946466,
+      0.234468123,
+      0.5005476498
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.1015677957,
+      0.3007838979,
+      0.5802214135
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.0996601196,
+      0.2998300598,
+      0.4219061345
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.1678946466,
+      0.4334265238,
+      0.5005476498
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.1013918507,
+      0.5002311422,
+      0.5802001106
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.0996486213,
+      0.4994037786,
+      0.421840893
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.1669332284,
+      0.6330322962,
+      0.5006339437
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.0999662406,
+      0.6999324811,
+      0.5796232857
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.0998053505,
+      0.6996107009,
+      0.4215127459
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.1666666666,
+      0.8333333334,
+      0.5004343637
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.0999662406,
+      0.9000337594,
+      0.5796232857
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.0998053505,
+      0.9001946495,
+      0.4215127459
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.3669677038,
+      0.0339009324,
+      0.5006339437
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.3013808801,
+      0.1027617601,
+      0.5789149059
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.2998756955,
+      0.099751391,
+      0.4209930088
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.3678788485,
+      0.2357576972,
+      0.4984375351
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.3064514515,
+      0.3064744842,
+      0.5772968492
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.2993314908,
+      0.3007609333,
+      0.419001407
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.3723405989,
+      0.4361702995,
+      0.4953978666
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.3064514515,
+      0.4999769673,
+      0.5772968492
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.2993314908,
+      0.4985705575,
+      0.419001407
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.3678788485,
+      0.6321211515,
+      0.4984375351
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.3013808801,
+      0.6986191199,
+      0.5789149059
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.2998756955,
+      0.7001243045,
+      0.4209930088
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.3669677038,
+      0.8330667716,
+      0.5006339437
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.3000675189,
+      0.9000337594,
+      0.5796232857
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.3003892991,
+      0.9001946495,
+      0.4215127459
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.5665384552,
+      0.0332692277,
+      0.5014848179
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.4997688578,
+      0.1011607085,
+      0.5802001106
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.5005962214,
+      0.1002448427,
+      0.421840893
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.5665734762,
+      0.234468123,
+      0.5005476498
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.5000230327,
+      0.3064744842,
+      0.5772968492
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.5014294425,
+      0.3007609333,
+      0.419001407
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.5638297005,
+      0.4361702995,
+      0.4953978666
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.5,
+      0.5,
+      0.4135899294
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.5638297005,
+      0.6276594011,
+      0.4953978666
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.5000230327,
+      0.6935485485,
+      0.5772968492
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.5014294425,
+      0.7006685092,
+      0.419001407
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.5665734762,
+      0.8321053534,
+      0.5005476498
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.4997688578,
+      0.8986081493,
+      0.5802001106
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.5005962214,
+      0.9003513787,
+      0.421840893
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.7665160781,
+      0.0330321565,
+      0.5015789087
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.6997733815,
+      0.0998866908,
+      0.5807756906
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.7000664945,
+      0.1000332473,
+      0.4224872158
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.7665160781,
+      0.2334839219,
+      0.5015789087
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.6992161021,
+      0.3007838979,
+      0.5802214135
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.7001699402,
+      0.2998300598,
+      0.4219061345
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.765531877,
+      0.4334265238,
+      0.5005476498
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.6935255158,
+      0.4999769673,
+      0.5772968492
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.6992390667,
+      0.4985705575,
+      0.419001407
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.7642423028,
+      0.6321211515,
+      0.4984375351
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.6935255158,
+      0.6935485485,
+      0.5772968492
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.6992390667,
+      0.7006685092,
+      0.419001407
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.765531877,
+      0.8321053534,
+      0.5005476498
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.6992161021,
+      0.8984322043,
+      0.5802214135
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.7001699402,
+      0.9003398804,
+      0.4219061345
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.9667307723,
+      0.0332692277,
+      0.5014848179
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.9001133092,
+      0.0998866908,
+      0.5807756906
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.8999667527,
+      0.1000332473,
+      0.4224872158
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.9669678435,
+      0.2334839219,
+      0.5015789087
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.9001133092,
+      0.3002266185,
+      0.5807756906
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.8999667527,
+      0.2999335055,
+      0.4224872158
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.9667307723,
+      0.4334615448,
+      0.5014848179
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.8988392915,
+      0.5002311422,
+      0.5802001106
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.8997551573,
+      0.4994037786,
+      0.421840893
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.9660990676,
+      0.6330322962,
+      0.5006339437
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.8972382399,
+      0.6986191199,
+      0.5789149059
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.900248609,
+      0.7001243045,
+      0.4209930088
+     ]
+    },
+    {
+     "species": "W",
+     "position": [
+      0.9660990676,
+      0.8330667716,
+      0.5006339437
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.8988392915,
+      0.8986081493,
+      0.5802001106
+     ]
+    },
+    {
+     "species": "S",
+     "position": [
+      0.8997551573,
+      0.9003513787,
+      0.421840893
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 35,
+   "ecutrho": 280
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.002
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    3,
+    3,
+    1
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": 371,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 3,
+      "label": "G"
+     },
+     {
+      "k": [
+       -2.5,
+       0.0,
+       0.0
+      ],
+      "n": 2,
+      "label": "M"
+     },
+     {
+      "k": [
+       -3.3333333335,
+       1.6666666665,
+       0.0
+      ],
+      "n": 3,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 1,
+      "label": "G"
+     }
+    ]
+   },
+   "conv_thr": 6.4e-07,
+   "diago_full_acc": false
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": null,
+  "defect": {
+   "label": "V_S",
+   "host": "WS2 (P-6m2)",
+   "host_atoms": 3,
+   "supercell": [
+    [
+     5,
+     0,
+     0
+    ],
+    [
+     0,
+     5,
+     0
+    ],
+    [
+     0,
+     0,
+     1
+    ]
+   ],
+   "cells": 25,
+   "image_distance_A": 15.765,
+   "operations": [
+    {
+     "kind": "vacancy",
+     "element": null,
+     "host_element": "S",
+     "position": [
+      0.5,
+      0.5,
+      0.57885
+     ],
+     "host_site": 2,
+     "label": "V_S"
+    }
+   ],
+   "center": [
+    0.5,
+    0.5,
+    0.57885
+   ],
+   "atoms": [],
+   "vacancies": [
+    [
+     0.5,
+     0.5,
+     0.57885
+    ]
+   ],
+   "atoms_total": 74,
+   "shells": [
+    [
+     22,
+     37,
+     39
+    ],
+    [
+     20,
+     23,
+     35,
+     38,
+     40,
+     52,
+     55
+    ]
+   ],
+   "host_recipe": {
+    "format": "prayog-qe-recipe",
+    "version": 1,
+    "name": "WS2 (P-6m2)",
+    "structure": {
+     "lattice": {
+      "ibrav": 0,
+      "vectors": [
+       [
+        3.153,
+        0.0,
+        0.0
+       ],
+       [
+        -1.5765,
+        2.7305780981,
+        0.0
+       ],
+       [
+        0.0,
+        0.0,
+        20.0
+       ]
+      ]
+     },
+     "positions": "crystal",
+     "atoms": [
+      [
+       "W",
+       0.6666666667,
+       0.3333333333,
+       0.5
+      ],
+      [
+       "S",
+       0.3333333333,
+       0.6666666667,
+       0.57885
+      ],
+      [
+       "S",
+       0.3333333333,
+       0.6666666667,
+       0.42115
+      ]
+     ]
+    },
+    "species": {
+     "W": {
+      "pseudo": "W_pbe_v1.2.uspp.F.UPF"
+     },
+     "S": {
+      "pseudo": "s_pbe_v1.4.uspp.F.UPF"
+     }
+    },
+    "spin": "none",
+    "cutoffs": {
+     "ecutwfc": 35,
+     "ecutrho": 280
+    },
+    "occupations": {
+     "kind": "smearing",
+     "smearing": "mv",
+     "degauss": 0.01
+    },
+    "scf": {
+     "kmesh": [
+      12,
+      12,
+      1
+     ]
+    },
+    "bands": {
+     "nbnd": "auto",
+     "path": {
+      "units": "crystal_b",
+      "points": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        55,
+        "G"
+       ],
+       [
+        -0.5,
+        0.0,
+        0.0,
+        32,
+        "M"
+       ],
+       [
+        -0.6666666667,
+        0.3333333333,
+        0.0,
+        63,
+        "K"
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        1,
+        "G"
+       ]
+      ]
+     }
+    },
+    "electrons": {
+     "conv_thr": 1e-09
+    },
+    "protocol": {
+     "name": "balanced",
+     "library": "SSSP 1.3.0 PBE efficiency"
+    }
+   }
+  },
+  "surface": null,
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "W",
+   "element": "W",
+   "file": "W_pbe_v1.2.uspp.F.UPF",
+   "md5": "9c083fa34c2a2ea0f02f1f893e16e1c8",
+   "size": 955949,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBE PBE PBE functional",
+   "relativistic": "scalar",
+   "pseudo_type": "US"
+  },
+  {
+   "species": "S",
+   "element": "S",
+   "file": "s_pbe_v1.4.uspp.F.UPF",
+   "md5": "88d86576ff6df21479756cfb9bdac1df",
+   "size": 582972,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBX PBC PBE functional",
+   "relativistic": "scalar",
+   "pseudo_type": "US"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 24,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "24"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 1020.3,
+    "returncode": 0,
+    "iterations": 18
+   },
+   "bands": {
+    "seconds": 1974.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 233.9,
+    "returncode": 0
+   }
+  },
+  "seconds": 3228.8,
+  "fermi_energy_eV": -0.2203,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 1.377212,
+  "kpoints_path": 9,
+  "bands": 371,
+  "electrons": 644.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [
+   "bands: pw.x reported 15 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "gap_direct": false
+ },
+ "files": {
+  "qe_bands.xml": "f7743b6d53094933a32b3690f6bd2232",
+  "qe_bands.in": "617c66af2bf7472a984336808abc7d52",
+  "qe_scf.out": "6b4df90c547b4936989096efc0dd5b75",
+  "qe_projwfc_up": "8e0b3c3427934d2584ed1cfc1dcc99e3",
+  "qe_defect_states.json": "65e3024064dc4062a2e214eb1724d2b2",
+  "qe_density.zip": "a919d1e60b0b426bb402998a81679fac"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

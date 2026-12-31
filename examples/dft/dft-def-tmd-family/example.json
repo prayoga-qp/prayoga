@@ -1,0 +1,118 @@
+{
+ "id": "dft-def-tmd-family",
+ "order": 28,
+ "name": "Chalcogen vacancies across the TMD family",
+ "material": "WS2, MoSe2 and WSe2 monolayers, 5 x 5 supercells (74 atoms each), each with its host reference",
+ "speciality": [
+  "Defect",
+  "2D",
+  "Defect levels",
+  "Family trend",
+  "Transition metal d"
+ ],
+ "summary": "The same vacancy in WS2, MoSe2 and WSe2: an empty, doubly degenerate metal-d level about 0.5 eV below the conduction band every time - the pattern of the whole family, and the starting point for spin-orbit coupling, which splits it in the W compounds.",
+ "seed": "td_ws2_vs",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_defect_states.json",
+  "provenance.json"
+ ],
+ "reference": "Experiment: STS on S vacancies in WS2 (Schuler et al. 2019): two empty in-gap states, split by spin-orbit coupling (about 0.25 eV); PBE without spin-orbit coupling gives one doubly degenerate level",
+ "check": "OK: an empty metal-d level below the CBM by 0.57 eV (WS2), 0.48 eV (MoSe2), 0.47 eV (WSe2)",
+ "tries": [
+  {
+   "id": "kmesh",
+   "title": "A denser k-mesh (4 × 4 × 1)",
+   "about": "Does the level move with a finer SCF mesh?",
+   "change": {
+    "set": {
+     "scf.kmesh": [
+      4,
+      4,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "dos",
+   "title": "With the density of states",
+   "about": "The W-d level in the gap of the DOS.",
+   "change": {
+    "dos": true
+   }
+  }
+ ],
+ "runs": [
+  {
+   "seed": "td_ws2_host",
+   "title": "WS2 host reference",
+   "recipe": "host/recipe.json",
+   "run": "host/summary.json",
+   "files": [
+    "host/qe_bands.xml.gz",
+    "host/qe_bands.in",
+    "host/qe_scf.out",
+    "host/qe_defect_states.json",
+    "host/provenance.json"
+   ]
+  },
+  {
+   "seed": "td_mose2_vse",
+   "title": "MoSe2: Se vacancy",
+   "recipe": "mose2/recipe.json",
+   "run": "mose2/summary.json",
+   "files": [
+    "mose2/qe_bands.xml.gz",
+    "mose2/qe_bands.in",
+    "mose2/qe_scf.out",
+    "mose2/qe_defect_states.json",
+    "mose2/provenance.json"
+   ]
+  },
+  {
+   "seed": "td_mose2_host",
+   "title": "MoSe2 host reference",
+   "recipe": "mose2_host/recipe.json",
+   "run": "mose2_host/summary.json",
+   "files": [
+    "mose2_host/qe_bands.xml.gz",
+    "mose2_host/qe_bands.in",
+    "mose2_host/qe_scf.out",
+    "mose2_host/qe_defect_states.json",
+    "mose2_host/provenance.json"
+   ]
+  },
+  {
+   "seed": "td_wse2_vse",
+   "title": "WSe2: Se vacancy",
+   "recipe": "wse2/recipe.json",
+   "run": "wse2/summary.json",
+   "files": [
+    "wse2/qe_bands.xml.gz",
+    "wse2/qe_bands.in",
+    "wse2/qe_scf.out",
+    "wse2/qe_defect_states.json",
+    "wse2/provenance.json"
+   ]
+  },
+  {
+   "seed": "td_wse2_host",
+   "title": "WSe2 host reference",
+   "recipe": "wse2_host/recipe.json",
+   "run": "wse2_host/summary.json",
+   "files": [
+    "wse2_host/qe_bands.xml.gz",
+    "wse2_host/qe_bands.in",
+    "wse2_host/qe_scf.out",
+    "wse2_host/qe_defect_states.json",
+    "wse2_host/provenance.json"
+   ]
+  }
+ ]
+}

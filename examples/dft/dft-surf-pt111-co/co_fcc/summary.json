@@ -1,0 +1,420 @@
+{
+ "job_id": "67479048394046e0b0123b5b0d7a70c9",
+ "seed": "s_pt111_co_co_fcc",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 3.8297,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 41,
+  "bands": 153,
+  "electrons": 266.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 16935.7,
+  "steps": {
+   "relax": {
+    "seconds": 14394.1,
+    "returncode": 0,
+    "bfgs_steps": 15
+   },
+   "scf": {
+    "seconds": 1987.5,
+    "returncode": 0,
+    "iterations": 40
+   },
+   "potential": {
+    "seconds": 8.5,
+    "returncode": 0
+   },
+   "bands": {
+    "seconds": 481.3,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 63.7,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 12,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": true,
+  "vbm_point": 1,
+  "cbm_point": 24,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": {
+   "converged": true,
+   "bfgs_steps": 15,
+   "scf_cycles": 17,
+   "energy_start_eV": -46679.772308,
+   "energy_final_eV": -46680.109523,
+   "energy_change_eV": -0.337214,
+   "total_force_Ry_bohr": 0.00187,
+   "forc_conv_thr": 0.001,
+   "atoms": 18,
+   "fixed_atoms": 8,
+   "max_displacement_A": 0.25199,
+   "displacements": [
+    {
+     "atom": 18,
+     "species": "O",
+     "d_A": 0.25199
+    },
+    {
+     "atom": 17,
+     "species": "C",
+     "d_A": 0.20759
+    },
+    {
+     "atom": 13,
+     "species": "Pt",
+     "d_A": 0.2007
+    },
+    {
+     "atom": 14,
+     "species": "Pt",
+     "d_A": 0.2007
+    },
+    {
+     "atom": 15,
+     "species": "Pt",
+     "d_A": 0.2007
+    },
+    {
+     "atom": 9,
+     "species": "Pt",
+     "d_A": 0.07733
+    },
+    {
+     "atom": 16,
+     "species": "Pt",
+     "d_A": 0.04502
+    },
+    {
+     "atom": 10,
+     "species": "Pt",
+     "d_A": 0.03714
+    },
+    {
+     "atom": 11,
+     "species": "Pt",
+     "d_A": 0.03714
+    },
+    {
+     "atom": 12,
+     "species": "Pt",
+     "d_A": 0.03714
+    },
+    {
+     "atom": 8,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 7,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 4,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 3,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 6,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 5,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 1,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 2,
+     "species": "Pt",
+     "d_A": 0.0
+    }
+   ],
+   "all_displacements_A": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.07733,
+    0.03714,
+    0.03714,
+    0.03714,
+    0.2007,
+    0.2007,
+    0.2007,
+    0.04502,
+    0.20759,
+    0.25199
+   ]
+  },
+  "defect_states": null,
+  "total_energy_eV": -46680.109523,
+  "surface": {
+   "work_function_eV": 6.5976,
+   "work_function_top_eV": 6.5976,
+   "work_function_bottom_eV": 5.6976,
+   "vacuum_top_eV": 10.42729,
+   "vacuum_bottom_eV": 9.52734,
+   "fermi_eV": 3.8297,
+   "step_eV": 0.8999
+  },
+  "recipe": "Pt (Fm-3m) (111) 2x2: CO@fcc (18 atoms)",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "s_pt111_co_co_fcc"
+ },
+ "meta": {
+  "formula": "Pt16CO",
+  "spacegroup": "P3m1",
+  "efermi": 3.8297,
+  "nelect": 266.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.2499999999999998,
+     0.25000000000000006,
+     0.32653013969999994
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.7499999999999998,
+     0.25000000000000006,
+     0.32653013969999994
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.24999999999999994,
+     0.75,
+     0.32653013969999994
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.7499999999999993,
+     0.75,
+     0.32653013969999994
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.08333333330000002,
+     0.0833333333,
+     0.41107860469999996
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.5833333332999999,
+     0.0833333333,
+     0.41107860469999996
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.08333333329999998,
+     0.5833333333,
+     0.41107860469999996
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.5833333332999999,
+     0.5833333333,
+     0.41107860469999996
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.41666666929999996,
+     0.4166664172999999,
+     0.49851298889999984
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.9174622905999996,
+     0.41507520429999994,
+     0.49698332229999986
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.41507542509999995,
+     0.917462082,
+     0.4969833225
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.9174622738,
+     0.9174620786,
+     0.49698332469999995
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.25228009940000007,
+     0.2522795273,
+     0.5876203141
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.7454398070999999,
+     0.2522795257,
+     0.5876202823000001
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.2522800882999999,
+     0.745439254,
+     0.5876202503
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.7499999941999996,
+     0.7499994080000001,
+     0.5818555415999999
+    ]
+   },
+   {
+    "symbol": "C",
+    "Z": 6,
+    "frac": [
+     0.08333332559999995,
+     0.083332767,
+     0.6380127995
+    ]
+   },
+   {
+    "symbol": "O",
+    "Z": 8,
+    "frac": [
+     0.08333332729999995,
+     0.0833323184,
+     0.6823241418
+    ]
+   }
+  ],
+  "elements": [
+   "Pt",
+   "C",
+   "O"
+  ],
+  "lattice": [
+   [
+    5.549656861500001,
+    -0.0,
+    0.0
+   ],
+   [
+    2.7748284307,
+    4.8061438243,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    26.7969137791
+   ]
+  ],
+  "nk": 41,
+  "nbands": 153,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 5.5496568615,
+  "moments": null
+ },
+ "warnings": []
+}

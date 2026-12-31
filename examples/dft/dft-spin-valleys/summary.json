@@ -1,0 +1,145 @@
+{
+ "job_id": "6da6320955d547c682e5f94e809a496b",
+ "seed": "wse2_mono",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 1.7417,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 1.333154,
+  "kpoints_path": 129,
+  "bands": 60,
+  "electrons": 46.0,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 2104.8,
+  "steps": {
+   "scf": {
+    "seconds": 290.1,
+    "returncode": 0,
+    "iterations": 11
+   },
+   "bands": {
+    "seconds": 1679.4,
+    "returncode": 0
+   },
+   "spin": {
+    "seconds": 101.9,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 32.1,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": false,
+  "vbm_point": 41,
+  "cbm_point": 107,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -8666.471252,
+  "surface": null,
+  "scf_from": null,
+  "spin_texture": {
+   "kpoints": 129,
+   "bands": 60,
+   "pair_rule": "threshold",
+   "marked_states": 3184,
+   "states": 7740,
+   "max_split_meV": 4.99,
+   "symmetry_note": ""
+  },
+  "recipe": "WSe2 monolayer: spin-valley locking",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "wse2_mono"
+ },
+ "meta": {
+  "formula": "WSe2",
+  "spacegroup": "P-6m2",
+  "efermi": 1.7417,
+  "nelect": 46.0,
+  "soc": true,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "W",
+    "Z": 74,
+    "frac": [
+     0.6666666666999999,
+     0.3333333333,
+     0.4999999999999998
+    ]
+   },
+   {
+    "symbol": "Se",
+    "Z": 34,
+    "frac": [
+     0.3333333333,
+     0.6666666667,
+     0.5835999999999999
+    ]
+   },
+   {
+    "symbol": "Se",
+    "Z": 34,
+    "frac": [
+     0.3333333333,
+     0.6666666667,
+     0.41640000000000005
+    ]
+   }
+  ],
+  "elements": [
+   "W",
+   "Se"
+  ],
+  "lattice": [
+   [
+    3.282,
+    0.0,
+    0.0
+   ],
+   [
+    -1.641,
+    2.8422953752,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    20.000000000000004
+   ]
+  ],
+  "nk": 129,
+  "nbands": 60,
+  "orbital_names": [
+   "s",
+   "p",
+   "d"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1
+   ],
+   "d": [
+    2
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 3.282,
+  "moments": null
+ },
+ "warnings": []
+}

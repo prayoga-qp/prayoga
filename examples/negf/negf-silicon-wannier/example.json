@@ -1,0 +1,77 @@
+{
+ "id": "negf-silicon-wannier",
+ "order": 9,
+ "name": "Silicon-Wannier90",
+ "material": "Silicon wire, 2 × 2 cells",
+ "speciality": [
+  "Wannier90",
+  "Long hoppings",
+  "Lead unit"
+ ],
+ "summary": "A Wannier90 model of bulk silicon (8 sp³ functions) cut into a thin wire: hoppings reach 3 cells, so the lead unit must be 3 cells long - and the bare surfaces fill the gap.",
+ "seed": "silicon_w90",
+ "model": "silicon_w90_model.json.gz",
+ "model_source": "Wannier90 (QE): 8 sp³ functions with wsvec; TBmodels test data (Apache 2.0)",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 5,
+   "cells": {
+    "1": 2,
+    "2": 2
+   },
+   "lead_cells": 3,
+   "supercell": null
+  },
+  "calc": "transmission",
+  "form": {
+   "name": "Si wire 2 × 2",
+   "energies": {
+    "min": -4,
+    "max": 4,
+    "n": 81
+   }
+  }
+ },
+ "expect": "No transport gap: the wire's bare surfaces (dangling bonds) put channels inside bulk silicon's 0.6 eV gap above E = 0 (the VBM). No centre warning (0.80 Å is normal for sp³ hybrids).",
+ "steps": {
+  "model": "A Wannier90 model: longest hopping 3 cells (summary). E = 0 is the valence-band maximum.",
+  "device": "Lead unit 3 cells: at least the longest hopping along the transport direction.",
+  "calc": "Run T(E) (about 15 s): look between 0 and 0.6 eV, where bulk silicon has no states."
+ },
+ "tries": [
+  {
+   "id": "lead1",
+   "title": "Lead unit 1",
+   "about": "Too short for 3-cell hoppings: the device is refused and the fix is offered.",
+   "change": {
+    "memory": {
+     "device": {
+      "lead_cells": 1
+     },
+     "form": {
+      "name": "Si wire, lead unit 1"
+     }
+    }
+   }
+  },
+  {
+   "id": "thick",
+   "title": "A thicker wire (3 × 3)",
+   "about": "More channels; closer to bulk silicon.",
+   "change": {
+    "memory": {
+     "device": {
+      "cells": {
+       "1": 3,
+       "2": 3
+      }
+     },
+     "form": {
+      "name": "Si wire 3 × 3"
+     }
+    }
+   }
+  }
+ ]
+}

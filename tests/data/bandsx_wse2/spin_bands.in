@@ -1,0 +1,10 @@
+&BANDS
+  prefix = 'wse2'
+  outdir = './tmp'
+  filband = 'qe_spin'
+  lsigma(1) = .true.
+  lsigma(2) = .true.
+  lsigma(3) = .true.
+  lsym = .false.
+  no_overlap = .true.
+/

@@ -1,0 +1,116 @@
+{
+ "id": "negf-gated-ribbon",
+ "order": 4,
+ "name": "Gated-Ribbon-SCF",
+ "material": "Zigzag graphene ribbon, 6 chains, finger gate",
+ "speciality": [
+  "Self-consistent",
+  "NEGF–Poisson",
+  "Gates and dielectrics"
+ ],
+ "summary": "A +1 V finger gate under the middle of a doped ribbon: the potential and the charge are found together, and the screened gate changes T(E).",
+ "seed": "graphene_pz",
+ "model": "graphene_pz_model.json",
+ "model_source": "Textbook p_z graphene, t = −2.7 eV (not a fit)",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 10,
+   "cells": {
+    "1": 6,
+    "2": 1
+   },
+   "lead_cells": 1,
+   "supercell": null
+  },
+  "calc": "scf",
+  "form": {
+   "name": "finger gate +1 V",
+   "energies": {
+    "min": -1.5,
+    "max": 1.5,
+    "n": 121
+   }
+  },
+  "electrostatics": {
+   "temperature_K": 300,
+   "mu": 0.3,
+   "grid": 1.0,
+   "vacuum": 6,
+   "gates": [
+    {
+     "name": "finger gate",
+     "side": "below",
+     "distance": 5,
+     "thickness": 2,
+     "voltage": 1.0,
+     "eps_r": 3.9,
+     "x": [
+      8,
+      16
+     ]
+    }
+   ]
+  }
+ },
+ "expect": "Converges in about 6 iterations; a screened well of about −0.2 eV over the gate, +0.6 electrons induced; a dip in T from −0.15 to 0 eV.",
+ "steps": {
+  "gates": "One finger gate below the middle third (x = 8 … 16 Å), 5 Å of SiO₂ (εr 3.9); μ = 0.3 eV.",
+  "calc": "Self-consistent run (seconds): look at the potential map, the profile, the convergence and T(E) against the flat band."
+ },
+ "tries": [
+  {
+   "id": "negative",
+   "title": "Gate at −1 V",
+   "about": "A barrier instead of a well: electrons pushed out.",
+   "change": {
+    "memory": {
+     "electrostatics": {
+      "gates": [
+       {
+        "name": "finger gate",
+        "side": "below",
+        "distance": 5,
+        "thickness": 2,
+        "voltage": -1.0,
+        "eps_r": 3.9,
+        "x": [
+         8,
+         16
+        ]
+       }
+      ]
+     },
+     "form": {
+      "name": "finger gate −1 V"
+     }
+    }
+   }
+  },
+  {
+   "id": "back",
+   "title": "A back gate over the whole length",
+   "about": "A uniform shift of the device: the staircase moves, no dip.",
+   "change": {
+    "memory": {
+     "electrostatics": {
+      "gates": [
+       {
+        "name": "back gate",
+        "side": "below",
+        "distance": 5,
+        "thickness": 2,
+        "voltage": 0.5,
+        "eps_r": 3.9,
+        "x": null
+       }
+      ]
+     },
+     "form": {
+      "name": "back gate +0.5 V"
+     }
+    }
+   }
+  }
+ ]
+}

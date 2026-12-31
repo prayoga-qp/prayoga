@@ -1,0 +1,40 @@
+&CONTROL
+  calculation = 'bands'
+  prefix = 'wse2'
+  outdir = './tmp'
+  pseudo_dir = './pseudo'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 3
+  ntyp = 2
+  ecutwfc = 40
+  ecutrho = 160
+  noncolin = .true.
+  lspinorb = .true.
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.01
+  nbnd = 40
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+/
+CELL_PARAMETERS angstrom
+  3.282 0.0 0.0
+  -1.641 2.842295 0.0
+  0.0 0.0 20.0
+ATOMIC_SPECIES
+  W 183.84 W.dojo04-pbe-fr.upf
+  Se 78.971 Se.dojo04-pbe-fr.upf
+ATOMIC_POSITIONS crystal
+  W 0.6666666667 0.3333333333 0.5
+  Se 0.3333333333 0.6666666667 0.5836
+  Se 0.3333333333 0.6666666667 0.4164
+K_POINTS crystal_b
+  5
+  0.0 0.0 0.0 6 ! G
+  0.5 0.0 0.0 4 ! M
+  0.3333333333 0.3333333333 0.0 6 ! K
+  0.0 0.0 0.0 6 ! G
+  -0.3333333333 -0.3333333333 0.0 1 ! K'

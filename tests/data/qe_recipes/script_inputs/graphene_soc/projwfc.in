@@ -1,0 +1,7 @@
+&PROJWFC
+  prefix = 'graphene_soc'
+  outdir = './tmp'
+  filproj = 'qe_proj'
+  lsym = .false.
+  DeltaE = 0.05
+/

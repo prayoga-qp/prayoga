@@ -1,0 +1,79 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: 'Platinum: spin Hall conductivity from QE'
+source:
+  model: pt_qe_model.json
+  model_sha256: 21e56ad7267f73a910d9f7418e849a8dc6ffedbe071e37248c4b6ce6ef872cd8
+calculations:
+- calculator: electronic.bands
+  engine: native
+  inputs:
+    path: auto
+    dk: 0.02
+    weights: l
+    emin: -6.0
+    emax: 6.0
+  note: the d bands crossing E_F, split by spin-orbit coupling
+- calculator: geometric.spin_berry
+  engine: native
+  inputs:
+    spin: z
+    spin_n: [1.0, 1.0, 1.0]
+    alpha: x
+    beta: y
+    mode: path
+    bands: all
+    path: auto
+    dk: 0.01
+    nk: 40
+    k3: 0.0
+    efermi: 0.0
+    smearing: 0.0
+    units: au
+    pair_degenerate: auto
+    degen_thresh: 0.0001
+  note: sharp peaks where spin-orbit coupling splits bands near E_F
+- calculator: geometric.shc
+  engine: native
+  inputs:
+    spin: z
+    spin_n: [1.0, 1.0, 1.0]
+    alpha: x
+    beta: y
+    mesh: [40, 40, 40]
+    mode: efermi
+    energies:
+      min: -8.0
+      max: 5.0
+      n: 261
+    smearing: 0.02
+    temperatures:
+    - 5.0
+    - 10.0
+    - 20.0
+    - 40.0
+    - 60.0
+    - 80.0
+    - 100.0
+    - 150.0
+    - 200.0
+    - 250.0
+    - 300.0
+    efermi: 0.0
+    n_shifts: 4
+    seed: 0
+    refine: true
+    refine_threshold: 1.0
+    refine_levels: 3
+    degen_thresh: 0.0001
+  note: ≈ 2100 (ħ/e) S/cm at E_F, its largest value just below E_F
+  check:
+  - quantity: sigma
+    at:
+      efermi: 0.0
+    value: 2110.0
+    rel: 0.05
+    kind: regression
+    source: 'PRAYOGA main f9a1839: slow example tests (Windows and Linux, 18-21 Nov 2026)'

@@ -1,0 +1,7 @@
+{
+  "name": "Zigzag ribbon, 5 chains",
+  "model": {"file": "negf/examples/models/graphene_pz_model.json"},
+  "transport_axis": 0, "length": 6, "cells": {"1": 5, "2": 1},
+  "calculation": "iv",
+  "iv": {"bias_min": -1.0, "bias_max": 1.0, "n": 21, "temperature_K": 300, "mode": "linear", "dE": 0.005}
+}

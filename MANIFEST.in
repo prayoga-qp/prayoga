@@ -1,0 +1,4 @@
+# The source release (sdist) of prayoga-core: what pyproject.toml packages, its README and licence - not the tests
+# (they need the whole repository: examples, server, web), which setuptools would otherwise add (tests/test*.py).
+prune tests
+global-exclude *.py[cod] __pycache__

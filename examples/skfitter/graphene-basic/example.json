@@ -1,0 +1,85 @@
+{
+  "id": "graphene-basic",
+  "order": 1,
+  "name": "Graphene-Basic",
+  "material": "Graphene (C) - 2D honeycomb",
+  "speciality": [
+    "VASP files",
+    "pz orbital",
+    "Parameter set (Harrison)",
+    "Non-orthogonal overlaps",
+    "Wannier export"
+  ],
+  "summary": "The whole workflow on the simplest case: VASP bands of graphene fitted with one pz orbital per atom.",
+  "code": "vasp",
+  "files": {
+    "vasprun": "vasprun.xml",
+    "kpoints": "KPOINTS"
+  },
+  "seed": "graphene",
+  "cfg": {
+    "orbital_config": {
+      "C": [
+        "pz"
+      ]
+    },
+    "magnetic_orbitals": {},
+    "n_bands_below": 1,
+    "n_bands_above": 1,
+    "n_neighbors": 3,
+    "symprec": 0.001,
+    "fit_eta": true,
+    "fixed_eta": 2.5,
+    "include_soc": false,
+    "non_orthogonal": true,
+    "model_states_only": true,
+    "tb_nelect": null
+  },
+  "opts": {
+    "method": "ls",
+    "n_starts": 8,
+    "refine_max_nfev": 300,
+    "seed": 0
+  },
+  "start_set": "harrison",
+  "export_kmesh": [
+    12,
+    12,
+    1
+  ],
+  "properties_continue": {
+    "what": "bands with orbital weights, DOS and effective masses; the Berry curvature is zero by symmetry",
+    "calculations": [
+      {
+        "calculator": "electronic.bands",
+        "inputs": {
+          "weights": "orbital"
+        }
+      },
+      {
+        "calculator": "electronic.dos",
+        "inputs": {
+          "mesh": [
+            60,
+            60,
+            1
+          ],
+          "energies": {
+            "min": -8,
+            "max": 6,
+            "n": 701
+          }
+        }
+      },
+      {
+        "calculator": "electronic.masses"
+      }
+    ]
+  },
+  "steps": {
+    "dft": "The two VASP files of this project are already chosen: press Read the DFT data.",
+    "setup": "pz on C, 3 shells, overlaps and η on, only pz-like states fitted, Harrison starting values: press Run fit.",
+    "result": "About 47 meV over the π bands, 5 meV near E_F. Next: properties.",
+    "properties": "Export the Wannier files for other codes (the band check runs on them); then Continue in Properties: bands with orbital weights, DOS and effective masses; the Berry curvature is zero by symmetry."
+  }
+}

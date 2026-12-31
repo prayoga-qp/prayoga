@@ -1,0 +1,88 @@
+{
+ "id": "wannier-bilayer-graphene",
+ "order": 4,
+ "name": "Bilayer-graphene-gate-Wannier",
+ "seed": "bilayer",
+ "material": "AB (Bernal) bilayer graphene, 4 atoms, the π bands",
+ "speciality": [
+  "Wannier90",
+  "Electric field",
+  "Gate-tunable gap",
+  "2D",
+  "p_z",
+  "Position matrices"
+ ],
+ "summary": "Four p_z Wannier functions of Bernal bilayer graphene with their position matrices r(R): a field across the two layers opens a gap at K that a gate can tune - checked against Quantum ESPRESSO in a field.",
+ "expect": "Ω = 3.81 Å² (four functions on the atoms); 7 meV largest error along the path in the frozen window E_F ± 2.5 eV. Gap vs E across the layers (no screening): 138 meV at 0.05 V/Å, 214 meV at 0.1 V/Å, 261 meV at 0.2 V/Å, saturating near 265 meV.",
+ "recipe": "recipe.json",
+ "dft": {
+  "recipe": "dft/recipe.json",
+  "run": "dft/summary.json",
+  "files": [
+   "dft/qe_bands.xml.gz",
+   "dft/qe_bands.in",
+   "dft/qe_scf.out",
+   "dft/qe_projwfc_up.gz",
+   "dft/qe_density.zip"
+  ]
+ },
+ "wannier": {
+  "summary": "wannier/wannier_summary.json",
+  "bands": "wannier/wannier_bands.json",
+  "files": [
+   "wannier/bilayer.chk.gz",
+   "wannier/bilayer.eig.gz",
+   "wannier/bilayer.win",
+   "wannier/bilayer.wout.gz",
+   "wannier/bilayer_band.dat.gz",
+   "wannier/bilayer_centres.xyz",
+   "wannier/bilayer_hr.dat.gz",
+   "wannier/bilayer_model.json.gz",
+   "wannier/bilayer_tb.dat.gz",
+   "wannier/bilayer_wsvec.dat.gz"
+  ]
+ },
+ "steps": {
+  "source": "The DFT run of this project (AB bilayer graphene, d = 3.35 Å, 20 Å cell, Quantum ESPRESSO, 24 bands): its charge density is kept, so a new run starts at the nscf.",
+  "mesh": "18 × 18 × 1: one k-point across the vacuum, as for monolayer graphene.",
+  "projections": "C: p_z on all four atoms - four functions, two per layer.",
+  "windows": "Outer −25 … 15 eV, frozen E_F ± 2.5 eV: inside it only the four π bands (two touching at K, two split off by the interlayer coupling γ1 ≈ 0.4 eV).",
+  "results": "Bands: the model on the four π bands, parabolic at K. The run also kept the _tb.dat: the model carries its position matrices, which the electric field uses (Continue in Properties → Band edges → Gap vs E)."
+ },
+ "tries": [
+  {
+   "id": "mesh12",
+   "title": "A 12 × 12 mesh",
+   "about": "Fewer k-points: compare the spreads and the band error along the path with the 18 × 18 run (monolayer graphene gets stuck in a poor minimum on 12 × 12).",
+   "change": {
+    "recipe": {
+     "mesh": [
+      12,
+      12,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "frozen-narrow",
+   "title": "Frozen window E_F ± 1 eV",
+   "about": "Only the low-energy bands near K are kept exactly: the split-off bands at ±0.4 eV and beyond are free to move - see how much the bands away from K change.",
+   "change": {
+    "recipe": {
+     "windows": {
+      "outer": [
+       -25.0,
+       15.0
+      ],
+      "frozen": [
+       -1.0,
+       1.0
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "reference": "Made with tools/wannier_examples/make_examples.py: Quantum ESPRESSO 6.7 and Wannier90 3.1.0, SSSP pseudopotentials. The field against DFT: tools/wannier_efield/compare_bilayer.py (docs/WANNIER.md \"W4f\")."
+}

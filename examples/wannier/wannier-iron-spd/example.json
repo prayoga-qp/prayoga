@@ -1,0 +1,107 @@
+{
+ "id": "wannier-iron-spd",
+ "order": 6,
+ "name": "Iron-s-p-d-Wannier",
+ "seed": "fe",
+ "dft_example": "dft-fe",
+ "material": "Iron, bcc (1 atom), ferromagnetic - collinear spin, one set of functions per spin",
+ "speciality": [
+  "Wannier90",
+  "Collinear spin",
+  "Ferromagnet",
+  "Metal"
+ ],
+ "summary": "Nine s, p and d functions for each spin of ferromagnetic bcc iron: two Wannier90 runs from one nscf, one spin-doubled model for NEGF Transport and Properties.",
+ "expect": "Ω = 9.69 Å² (spin up; 8.33 Å² down): d functions about 0.4 Å² on the atom, the s and p functions about 1.4 Å² and 0.6–1.5 Å from it; exact on the 10³ mesh; along the path in the frozen window up to E_F + 6 eV 10.7 meV RMS (up) and 4.8 meV RMS (down), about 115 meV largest. The disentanglement does not converge (10 000 iterations).",
+ "recipe": "recipe.json",
+ "dft": {
+  "recipe": "dft/recipe.json",
+  "run": "dft/summary.json",
+  "files": [
+   "dft/qe_bands.in",
+   "dft/qe_bands.xml.gz",
+   "dft/qe_density.zip",
+   "dft/qe_projwfc_down.gz",
+   "dft/qe_projwfc_up.gz",
+   "dft/qe_scf.out"
+  ]
+ },
+ "wannier": {
+  "summary": "wannier/wannier_summary.json",
+  "bands": "wannier/wannier_bands.json",
+  "files": [
+   "wannier/fe_dn.eig.gz",
+   "wannier/fe_dn.win",
+   "wannier/fe_dn.wout.gz",
+   "wannier/fe_dn_band.dat.gz",
+   "wannier/fe_dn_centres.xyz",
+   "wannier/fe_dn_hr.dat.gz",
+   "wannier/fe_dn_wsvec.dat.gz",
+   "wannier/fe_model.json.gz",
+   "wannier/fe_up.eig.gz",
+   "wannier/fe_up.win",
+   "wannier/fe_up.wout.gz",
+   "wannier/fe_up_band.dat.gz",
+   "wannier/fe_up_centres.xyz",
+   "wannier/fe_up_hr.dat.gz",
+   "wannier/fe_up_wsvec.dat.gz"
+  ]
+ },
+ "steps": {
+  "source": "The DFT run of this project: the recipe of the DFT illustrative project Fe (bcc, ferromagnetic), with its charge density kept - its spin (collinear) gives two channels.",
+  "mesh": "10 × 10 × 10 (1000 k-points, Advanced plan): 8³ is twice as far off between mesh points (try it).",
+  "projections": "Fe: s, p, d - nine functions per spin, eighteen in the model.",
+  "windows": "exclude_bands 1-4 (3s, 3p semicore), outer −10 … 32 eV, frozen up to E_F + 6 eV: all the d bands of both spins and the s-p bands up to there.",
+  "results": "Bands per spin: d bands on top of DFT, the exchange splitting of about 2 eV; Spreads: compact d, wider s and p; the report warns about the disentanglement and an imaginary part of H(R) up to 5 %."
+ },
+ "tries": [
+  {
+   "id": "mesh8",
+   "title": "A coarser mesh: 8 × 8 × 8",
+   "about": "512 k-points and a frozen window up to E_F + 4 eV, as the first attempt: 27 / 12 meV RMS (up / down) and 265 meV largest - the 10³ mesh and the higher frozen window more than halve that.",
+   "change": {
+    "recipe": {
+     "mesh": [
+      8,
+      8,
+      8
+     ],
+     "windows": {
+      "outer": [
+       -10.0,
+       32.0
+      ],
+      "frozen": [
+       -10.0,
+       4.0
+      ]
+     },
+     "iterations": {
+      "disentangle": 3000,
+      "localise": 2000
+     }
+    }
+   }
+  },
+  {
+   "id": "frozen8",
+   "title": "Frozen window up to E_F + 8 eV",
+   "about": "More s-p states frozen (at most 7 bands per spin at any k, below num_wann = 9): no better - 11.6 / 11.5 meV RMS - the errors only move. A higher frozen window is not always a better model.",
+   "change": {
+    "recipe": {
+     "windows": {
+      "outer": [
+       -10.0,
+       32.0
+      ],
+      "frozen": [
+       -10.0,
+       8.0
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "reference": "Made on PRAYOGA's own docker stack (Quantum ESPRESSO 7.5 and Wannier90 3.1.0 in the QE worker, 12 processes; PSL and PseudoDojo pseudopotentials as in the DFT illustrative project) and brought in with tools/wannier_examples/make_examples.py import. To keep the project small its .chk is not included: \"more iterations\" needs a run of your own (a \"try this\" or a new run); the model file holds the position matrices, and \"the model again\" keeps them."
+}

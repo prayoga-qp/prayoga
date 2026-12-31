@@ -1,0 +1,75 @@
+{
+ "example": "graphene-on-hbn",
+ "skfitter": "1.1.3",
+ "made_by": "tools/skfitter_examples/make_references.py run (server/tests/test_examples.py::test_example_end_to_end)",
+ "errors_meV": {
+  "rmse": 74.11,
+  "symmetry_points": 18.06,
+  "near_fermi": 3.53,
+  "near_fermi_1eV": 14.38
+ },
+ "gaps_near_fermi_rms_meV": 2.952,
+ "n_params": 20,
+ "at_bounds": 0,
+ "properties": [
+  "geometric.berry_curvature",
+  "geometric.chern",
+  "geometric.wilson"
+ ],
+ "levels_eV": {
+  "Γ": {
+   "dft": [-7.72, -6.5081, null, null],
+   "tb": [-7.7087, -6.5286, 10.588, 10.639]
+  },
+  "K": {
+   "dft": [-1.3714, -0.0179, 0.0143, 3.4518],
+   "tb": [-1.3744, -0.0186, 0.0144, 3.4547]
+  },
+  "M": {
+   "dft": [-2.3982, -2.2539, 1.7215, 3.5377],
+   "tb": [-2.3426, -2.2288, 1.7403, 3.5415]
+  },
+  "K'": {
+   "dft": [-1.3714, -0.0179, 0.0143, 3.4518],
+   "tb": [-1.3744, -0.0186, 0.0144, 3.4547]
+  }
+ },
+ "edges_eV": {
+  "dft": {
+   "vbm": -0.0179,
+   "cbm": 0.0143,
+   "gap": 0.0322
+  },
+  "tb": {
+   "vbm": -0.0186,
+   "cbm": 0.0144,
+   "gap": 0.033
+  }
+ },
+ "params": {
+  "e_orbit0_B_pz": 0.366598,
+  "e_orbit1_N_pz": -2.675598,
+  "e_orbit2_C_pz": -1.662776,
+  "e_orbit3_C_pz": -1.633029,
+  "e_site0_B_pz": 0.366598,
+  "e_site1_N_pz": -2.675598,
+  "e_site2_C_pz": -1.662776,
+  "e_site3_C_pz": -1.633029,
+  "eta_B_pz-B_pz_ppp": 1.370871,
+  "eta_B_pz-N_pz_ppp": 3.279773,
+  "eta_C_pz-C_pz_ppp": 3.063512,
+  "eta_N_pz-N_pz_ppp": 2.235193,
+  "eta_s_B_pz-B_pz_ppp": 4.981271,
+  "eta_s_B_pz-N_pz_ppp": 2.710424,
+  "eta_s_C_pz-C_pz_ppp": 3.471221,
+  "eta_s_N_pz-N_pz_ppp": 1.597372,
+  "s_B_pz-B_pz_ppp_0": 0.003506,
+  "s_B_pz-N_pz_ppp_0": 0.285563,
+  "s_C_pz-C_pz_ppp_0": 0.22278,
+  "s_N_pz-N_pz_ppp_0": 0.073396,
+  "v_B_pz-B_pz_ppp_0": -1.017261,
+  "v_B_pz-N_pz_ppp_0": -2.49505,
+  "v_C_pz-C_pz_ppp_0": -2.952206,
+  "v_N_pz-N_pz_ppp_0": -0.53462
+ }
+}

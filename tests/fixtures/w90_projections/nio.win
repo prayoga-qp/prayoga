@@ -1,0 +1,30 @@
+num_wann = 18
+num_bands = 18
+begin unit_cell_cart
+ang
+ -2.0885 2.0885 0.0
+ 0.0 -2.0885 2.0885
+ 2.0885 2.0885 4.177
+end unit_cell_cart
+begin atoms_frac
+  Ni1 0.0 0.0 0.0
+  Ni2 0.5 0.0 0.5
+  O   0.25 0.5 0.25
+  O   0.75 0.5 0.75
+end atoms_frac
+begin projections
+Ni1:d;s
+Ni2:s;d
+O:p
+end projections
+mp_grid = 2 2 2
+begin kpoints
+0 0 0
+0 0 0.5
+0 0.5 0
+0 0.5 0.5
+0.5 0 0
+0.5 0 0.5
+0.5 0.5 0
+0.5 0.5 0.5
+end kpoints

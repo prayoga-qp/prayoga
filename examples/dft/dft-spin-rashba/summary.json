@@ -1,0 +1,146 @@
+{
+ "job_id": "a609ade4b3ca4972b8abaa795557a95c",
+ "seed": "bitei",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 7.1684,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.116334,
+  "kpoints_path": 121,
+  "bands": 48,
+  "electrons": 38.0,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 246.4,
+  "steps": {
+   "scf": {
+    "seconds": 91.2,
+    "returncode": 0,
+    "iterations": 12
+   },
+   "bands": {
+    "seconds": 133.9,
+    "returncode": 0
+   },
+   "spin": {
+    "seconds": 13.5,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 6.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": true,
+  "band_overlap": false,
+  "vbm_point": 57,
+  "cbm_point": 57,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -5433.785496,
+  "surface": null,
+  "scf_from": null,
+  "spin_texture": {
+   "kpoints": 121,
+   "bands": 48,
+   "pair_rule": "threshold",
+   "marked_states": 2264,
+   "states": 5808,
+   "max_split_meV": 4.98,
+   "symmetry_note": ""
+  },
+  "recipe": "BiTeI: giant bulk Rashba splitting",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "bitei"
+ },
+ "meta": {
+  "formula": "BiTeI",
+  "spacegroup": "P3m1",
+  "efermi": 7.1684,
+  "nelect": 38.0,
+  "soc": true,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Bi",
+    "Z": 83,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Te",
+    "Z": 52,
+    "frac": [
+     0.3333333333,
+     0.6666666667,
+     0.25100000000000006
+    ]
+   },
+   {
+    "symbol": "I",
+    "Z": 53,
+    "frac": [
+     0.6666666667,
+     0.3333333332999999,
+     0.6928
+    ]
+   }
+  ],
+  "elements": [
+   "Bi",
+   "Te",
+   "I"
+  ],
+  "lattice": [
+   [
+    4.339,
+    0.0,
+    0.0
+   ],
+   [
+    -2.1695,
+    3.757684227,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    6.854
+   ]
+  ],
+  "nk": 121,
+  "nbands": 48,
+  "orbital_names": [
+   "s",
+   "p",
+   "d"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1
+   ],
+   "d": [
+    2
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 4.339,
+  "moments": null
+ },
+ "warnings": []
+}

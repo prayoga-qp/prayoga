@@ -1,0 +1,122 @@
+{
+  "id": "props-haldane",
+  "order": 1,
+  "name": "Haldane model",
+  "material": "Haldane model - honeycomb, spinless p_z (textbook)",
+  "speciality": [
+    "Textbook model",
+    "Chern insulator",
+    "Berry curvature map",
+    "AHC plateau e²/h"
+  ],
+  "summary": "Complex next-nearest-neighbour hopping breaks time reversal without a net field: a Chern insulator with a quantised Hall plateau.",
+  "seed": "haldane",
+  "model": {
+    "textbook": "haldane",
+    "params": {
+      "t1": -2.7,
+      "t2": 0.1,
+      "phi_deg": 90,
+      "M": 0.0
+    }
+  },
+  "model_source": "Textbook: Haldane, PRL 61, 2015 (1988); t1 = −2.7 eV, t2 = 0.1 eV, φ = 90°, M = 0",
+  "expect": "C = −1; σ_xy = +1 e²/h with E_F in the gap (1.04 eV at K and K′); the Berry curvature has the same sign at K and K′.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {},
+      "note": "a gap of 6√3 t2 ≈ 1.04 eV at K and K′ opened by t2 alone"
+    },
+    {
+      "calculator": "geometric.berry_curvature",
+      "inputs": {
+        "mode": "map",
+        "nk": 100
+      },
+      "note": "the same sign at K and K′: no valley cancellation"
+    },
+    {
+      "calculator": "geometric.chern",
+      "inputs": {
+        "nk": 60
+      },
+      "note": "C = −1; each valley carries −½"
+    },
+    {
+      "calculator": "geometric.ahc",
+      "inputs": {
+        "mesh": [
+          120,
+          120,
+          1
+        ],
+        "energies": {
+          "min": -3,
+          "max": 3,
+          "n": 121
+        },
+        "smearing": 0.005
+      },
+      "note": "a plateau of +1 e²/h while E_F is in the gap, falling off in the bands"
+    }
+  ],
+  "tries": [
+    {
+      "id": "phi-minus",
+      "title": "φ = −90°",
+      "about": "The time-reversed partner: C = +1, the curvature and σ_xy change sign.",
+      "change": {
+        "params": {
+          "phi_deg": -90
+        },
+        "calculator": "geometric.chern"
+      }
+    },
+    {
+      "id": "mass-small",
+      "title": "M = 0.3 eV",
+      "about": "Still topological (M < 3√3 t2 = 0.52 eV): C = −1, but the gaps at K and K′ differ (1.64 / 0.44 eV).",
+      "change": {
+        "params": {
+          "M": 0.3
+        },
+        "calculator": "geometric.chern"
+      }
+    },
+    {
+      "id": "mass-critical",
+      "title": "M = 3√3 t2 (0.520 eV)",
+      "about": "The transition: the gap closes at K′ and C is not defined; σ_xy at E_F = 0 is ½ e²/h.",
+      "change": {
+        "params": {
+          "M": 0.5196152
+        },
+        "calculator": "electronic.bands"
+      }
+    },
+    {
+      "id": "mass-large",
+      "title": "M = 0.8 eV",
+      "about": "Past the transition: a trivial insulator, C = 0, no Hall plateau; K and K′ now have opposite curvature.",
+      "change": {
+        "params": {
+          "M": 0.8
+        },
+        "calculator": "geometric.chern"
+      }
+    },
+    {
+      "id": "phi-zero",
+      "title": "φ = 0, M = 0.1 eV",
+      "about": "Time reversal restored: C = 0 and σ_xy = 0; the mass alone gives opposite curvature at K and K′ (valley Hall, like hBN).",
+      "change": {
+        "params": {
+          "phi_deg": 0,
+          "M": 0.1
+        },
+        "calculator": "geometric.berry_curvature"
+      }
+    }
+  ]
+}

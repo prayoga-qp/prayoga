@@ -1,0 +1,80 @@
+{
+  "id": "MnTe-altermagnet",
+  "order": 10,
+  "name": "MnTe-Altermagnet",
+  "material": "Manganese telluride (MnTe) - NiAs type",
+  "speciality": [
+    "VASP files (spin-polarised, antiparallel moments)",
+    "Altermagnet: spin splitting without net moment",
+    "Exchange splitting with the sign of each moment (MAGMOM)"
+  ],
+  "summary": "An altermagnet: two Mn sublattices with opposite moments, zero net magnetisation, yet spin-split bands along some directions. The model gives each Mn its own sign of the exchange splitting.",
+  "code": "vasp",
+  "files": {
+    "vasprun": "vasprun.xml.gz",
+    "kpoints": "KPOINTS"
+  },
+  "seed": "mnte",
+  "cfg": {
+    "orbital_config": {
+      "Mn": [
+        "s",
+        "d"
+      ],
+      "Te": [
+        "p"
+      ]
+    },
+    "magnetic_orbitals": {
+      "Mn": [
+        "d"
+      ]
+    },
+    "n_bands_below": 22,
+    "n_bands_above": 8,
+    "n_neighbors": 3,
+    "symprec": 0.001,
+    "fit_eta": false,
+    "fixed_eta": 2.5,
+    "include_soc": false,
+    "non_orthogonal": false,
+    "model_states_only": false,
+    "tb_nelect": null
+  },
+  "opts": {
+    "method": "ls",
+    "n_starts": 8,
+    "refine_max_nfev": 300,
+    "seed": 0
+  },
+  "start_set": "harrison",
+  "overrides": {
+    "e_orbit0_Mn_s": [
+      6.0,
+      3.0,
+      12.0
+    ],
+    "delta_spin_Mn_d": [
+      4.0,
+      0.0,
+      8.0
+    ]
+  },
+  "properties_continue": {
+    "what": "bands with spin weights: the spin splitting without a net moment",
+    "calculations": [
+      {
+        "calculator": "electronic.bands",
+        "inputs": {
+          "weights": "spin"
+        }
+      }
+    ]
+  },
+  "steps": {
+    "dft": "The two VASP files (collinear, spin-polarised, MAGMOM +4.5 / -4.5 on the two Mn) are chosen: press Read the DFT data, then look at Spin: Overlaid.",
+    "setup": "Mn s, d; Te p; exchange splitting on Mn d - the model line shows the moments Mn1 ↑, Mn2 ↓ taken from MAGMOM; Mn s starts at 6 eV: press Run fit (a few minutes).",
+    "result": "About 140 meV (about 165 meV near E_F); δ(Mn, d) near 7.1 eV. The band pairs are degenerate on Γ-K and split on Γ-M: the altermagnetic splitting. The model gap is 1.89 eV (DFT 1.24 eV).",
+    "properties": "Export the Wannier files for other codes (the band check runs on them); then Continue in Properties: bands with spin weights: the spin splitting without a net moment."
+  }
+}

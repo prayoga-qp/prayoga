@@ -1,0 +1,707 @@
+{
+ "job_id": "40f5ffce135f4367a600d4e47903d78a",
+ "seed": "ex_si_v_host",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 6.5277,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.574569,
+  "kpoints_path": 45,
+  "bands": 148,
+  "electrons": 256.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 1019.3,
+  "steps": {
+   "scf": {
+    "seconds": 117.9,
+    "returncode": 0,
+    "iterations": 14
+   },
+   "bands": {
+    "seconds": 810.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 90.7,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands: pw.x reported 23 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 12,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": false,
+  "vbm_point": 20,
+  "cbm_point": 6,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": {
+   "label": "host",
+   "reference": true,
+   "levels": 0,
+   "edges": {
+    "vbm_eV": 6.2008,
+    "cbm_eV": 6.7753,
+    "gap_eV": 0.5746,
+    "from": "occupation"
+   },
+   "bottom_eV": -5.76,
+   "moment_region": null,
+   "first": []
+  },
+  "total_energy_eV": -9943.953339,
+  "recipe": "Vacancy in silicon: host reference (64 atoms)",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "ex_si_v_host"
+ },
+ "meta": {
+  "formula": "Si",
+  "spacegroup": "Fd-3m",
+  "efermi": 6.5277,
+  "nelect": 256.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.75,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.8749999999999999,
+     0.125,
+     0.125
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.24999999999999994,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.375,
+     0.125,
+     0.125
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.5,
+     0.24999999999999994,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.625,
+     0.375,
+     0.125
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.75,
+     0.5,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.8749999999999999,
+     0.625,
+     0.125
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.5,
+     0.0,
+     0.24999999999999994
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.625,
+     0.125,
+     0.375
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.75,
+     0.24999999999999994,
+     0.24999999999999994
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.8749999999999999,
+     0.375,
+     0.375
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.75,
+     0.0,
+     0.5
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.8749999999999999,
+     0.125,
+     0.625
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.0,
+     0.24999999999999994,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.125,
+     0.375,
+     0.125
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.24999999999999994,
+     0.5,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.375,
+     0.625,
+     0.125
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.5,
+     0.75,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.625,
+     0.8749999999999999,
+     0.125
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.0,
+     0.0,
+     0.24999999999999994
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.125,
+     0.125,
+     0.375
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.24999999999999994,
+     0.24999999999999994,
+     0.24999999999999994
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.375,
+     0.375,
+     0.375
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.5,
+     0.5,
+     0.24999999999999994
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.625,
+     0.625,
+     0.375
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.75,
+     0.75,
+     0.24999999999999994
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.8749999999999999,
+     0.8749999999999999,
+     0.375
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.24999999999999994,
+     0.0,
+     0.5
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.375,
+     0.125,
+     0.625
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.5,
+     0.24999999999999994,
+     0.5
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.625,
+     0.375,
+     0.625
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.75,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.8749999999999999,
+     0.625,
+     0.625
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.5,
+     0.0,
+     0.75
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.625,
+     0.125,
+     0.8749999999999999
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.75,
+     0.24999999999999994,
+     0.75
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.8749999999999999,
+     0.375,
+     0.8749999999999999
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.0,
+     0.75,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.125,
+     0.8749999999999999,
+     0.125
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.0,
+     0.5,
+     0.24999999999999994
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.125,
+     0.625,
+     0.375
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.24999999999999994,
+     0.75,
+     0.24999999999999994
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.375,
+     0.8749999999999999,
+     0.375
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.0,
+     0.24999999999999994,
+     0.5
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.125,
+     0.375,
+     0.625
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.24999999999999994,
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.375,
+     0.625,
+     0.625
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.5,
+     0.75,
+     0.5
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.625,
+     0.8749999999999999,
+     0.625
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.0,
+     0.0,
+     0.75
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.125,
+     0.125,
+     0.8749999999999999
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.24999999999999994,
+     0.24999999999999994,
+     0.75
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.375,
+     0.375,
+     0.8749999999999999
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.5,
+     0.5,
+     0.75
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.625,
+     0.625,
+     0.8749999999999999
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.75,
+     0.75,
+     0.75
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.8749999999999999,
+     0.8749999999999999,
+     0.8749999999999999
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.0,
+     0.75,
+     0.5
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.125,
+     0.8749999999999999,
+     0.625
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.0,
+     0.5,
+     0.75
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.125,
+     0.625,
+     0.8749999999999999
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.24999999999999994,
+     0.75,
+     0.75
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.375,
+     0.8749999999999999,
+     0.8749999999999999
+    ]
+   }
+  ],
+  "elements": [
+   "Si"
+  ],
+  "lattice": [
+   [
+    10.862000000000002,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    10.862000000000002,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    10.862000000000002
+   ]
+  ],
+  "nk": 45,
+  "nbands": 148,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 10.862,
+  "moments": null
+ },
+ "warnings": [
+  "Quantum ESPRESSO: bands: pw.x reported 23 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+ ]
+}

@@ -1,0 +1,142 @@
+{
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 17.4585,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 152,
+  "bands": 17,
+  "electrons": 16.0,
+  "lsda": true,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 172.8,
+  "steps": {
+   "scf": {
+    "seconds": 34.2,
+    "returncode": 0,
+    "iterations": 15
+   },
+   "bands": {
+    "seconds": 22.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 3.0,
+    "returncode": 0
+   },
+   "dos": {
+    "seconds": 107.9,
+    "returncode": 0
+   },
+   "dos_projwfc": {
+    "seconds": 5.0,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 4,
+  "dos": {
+   "points": 6787,
+   "emin_eV": -71.012,
+   "emax_eV": 64.708,
+   "spin": true,
+   "projections": [
+    "Fe-s",
+    "Fe-p",
+    "Fe-d"
+   ],
+   "kmesh": [
+    31,
+    31,
+    31
+   ],
+   "degauss_Ry": 0.01
+  },
+  "gap_direct": false,
+  "band_overlap": true,
+  "vbm_point": null,
+  "cbm_point": null,
+  "total_magnetization": 2.25,
+  "absolute_magnetization": 2.37,
+  "site_moments": [
+   2.3009
+  ],
+  "recipe": "Fe (bcc, ferromagnetic)",
+  "template": null,
+  "pdos_files": 6
+ },
+ "meta": {
+  "formula": "Fe",
+  "spacegroup": "Im-3m",
+  "efermi": 17.4585,
+  "nelect": 16.0,
+  "soc": false,
+  "magnetic": true,
+  "sites": [
+   {
+    "symbol": "Fe",
+    "Z": 26,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "elements": [
+   "Fe"
+  ],
+  "lattice": [
+   [
+    -1.43325,
+    1.43325,
+    1.43325
+   ],
+   [
+    1.43325,
+    -1.43325,
+    1.43325
+   ],
+   [
+    1.43325,
+    1.43325,
+    -1.43325
+   ]
+  ],
+  "nk": 152,
+  "nbands": 17,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.4824618199480932
+ },
+ "warnings": []
+}

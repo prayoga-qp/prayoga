@@ -1,0 +1,52 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: 'Graphene on hBN: tall Berry curvature'
+source:
+  model: graphene_hbn_model.json
+  model_sha256: 20da3628a59ba4a42a6856fa785fb60c9c2f1b5afd3aac9e04aeba0ed1ed3dcc
+calculations:
+- calculator: geometric.berry_curvature
+  engine: native
+  inputs:
+    mode: path
+    component: z
+    bands: all
+    n_occupied: 0
+    path: auto
+    dk: 0.001
+    nk: 40
+    k3: 0.0
+    average_degenerate: true
+    degen_thresh: 0.0001
+  note: very tall, very narrow peaks at K and K′
+- calculator: geometric.wilson
+  engine: native
+  inputs:
+    k3: 0.0
+    radius: 0.0
+    n_loop: 120
+    n_radii: 30
+    bands: all
+    n_occupied: 0
+  note: Berry phases near ∓π around K and K′
+- calculator: geometric.chern
+  engine: native
+  inputs:
+    nk: 200
+    k3: 0.0
+    bands: all
+    n_occupied: 0
+  note: 'C = 0; valley Chern ∓0.72 (a small gap: closer to ±½ per Dirac cone)'
+  check:
+  - quantity: occupied.C
+    value: 0.0
+    abs: 0.001
+    kind: regression
+    source: 'PRAYOGA 1.0, 10 Dec 2026: the model of examples/skfitter/graphene-on-hbn/skfitter_recipe.yaml'
+  - quantity: occupied.C_K
+    value: -0.718
+    abs: 0.01
+    kind: regression
+    source: 'PRAYOGA 1.0, 10 Dec 2026: the model of examples/skfitter/graphene-on-hbn/skfitter_recipe.yaml'

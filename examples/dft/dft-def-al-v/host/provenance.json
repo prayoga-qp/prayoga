@@ -1,0 +1,1222 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-20T07:00:03+00:00",
+ "job": {
+  "id": "b042685d0e74420082989ded00f85723",
+  "kind": "dft.qe",
+  "project_id": "db4ca01f44bd4c029e2d941f1c5e6188",
+  "created": "2026-10-20T05:50:04Z",
+  "started": "2026-10-20T05:50:05Z",
+  "seed": "ex_al_v_host",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "Vacancy in aluminium: host reference (108 atoms)",
+  "description": "The perfect 108-fold supercell of Al (Fm-3m) (108 atoms): the reference for defects in the same supercell, made by the defect builder.",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Al",
+    "element": "Al",
+    "mass": 26.982,
+    "pseudo": "Al.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      12.1485,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      12.1485,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      12.1485
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.1666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.0,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.1666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.3333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.0,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.1666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.3333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.0,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.1666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.1666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.3333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.6666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.8333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.0,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.1666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.3333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.5,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.6666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.0,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.1666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.3333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.5,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.1666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.3333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.0,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.1666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.0,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.3333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.6666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.8333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.1666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.3333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.5,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.6666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.8333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.0,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.1666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.3333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.5,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.6666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.8333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.1666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.3333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.6666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.0,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.1666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.3333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.5,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.0,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.1666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.3333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.6666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.8333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.5,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.6666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.8333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.3333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.5,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.6666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.8333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.1666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.3333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.6666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.8333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.0,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.1666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.3333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.5,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.6666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.8333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.0,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.1666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.3333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.5,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.6666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.8333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.6666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.8333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.6666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.8333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.3333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.5,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.6666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.8333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.1666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.3333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.5,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.6666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.6666666667,
+      0.8333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.8333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.6666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.8333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.5,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.6666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.3333333333,
+      0.8333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.0,
+      0.8333333333,
+      0.8333333333
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 30,
+   "ecutrho": 240
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.01
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    3,
+    3,
+    3
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": 187,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 6,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.0,
+       3.0,
+       0.0
+      ],
+      "n": 3,
+      "label": "X"
+     },
+     {
+      "k": [
+       1.5,
+       3.0,
+       0.0
+      ],
+      "n": 3,
+      "label": "W"
+     },
+     {
+      "k": [
+       2.25,
+       2.25,
+       0.0
+      ],
+      "n": 7,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 5,
+      "label": "G"
+     },
+     {
+      "k": [
+       1.5,
+       1.5,
+       1.5
+      ],
+      "n": 4,
+      "label": "L"
+     },
+     {
+      "k": [
+       0.75,
+       3.0,
+       0.75
+      ],
+      "n": 3,
+      "label": "U"
+     },
+     {
+      "k": [
+       1.5,
+       3.0,
+       0.0
+      ],
+      "n": 5,
+      "label": "W"
+     },
+     {
+      "k": [
+       1.5,
+       1.5,
+       1.5
+      ],
+      "n": 4,
+      "label": "L"
+     },
+     {
+      "k": [
+       2.25,
+       2.25,
+       0.0
+      ],
+      "n": 1,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.75,
+       3.0,
+       0.75
+      ],
+      "n": 3,
+      "label": "U"
+     },
+     {
+      "k": [
+       0.0,
+       3.0,
+       0.0
+      ],
+      "n": 1,
+      "label": "X"
+     }
+    ]
+   },
+   "conv_thr": 3.2e-07,
+   "diago_full_acc": false
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": null,
+  "defect": {
+   "label": "host",
+   "reference": true,
+   "host": "Al (Fm-3m)",
+   "host_atoms": 1,
+   "supercell": [
+    [
+     -3,
+     3,
+     3
+    ],
+    [
+     3,
+     -3,
+     3
+    ],
+    [
+     3,
+     3,
+     -3
+    ]
+   ],
+   "cells": 108,
+   "image_distance_A": 12.149,
+   "operations": [],
+   "center": null,
+   "atoms": [],
+   "vacancies": [],
+   "atoms_total": 108,
+   "shells": []
+  },
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Al",
+   "element": "Al",
+   "file": "Al.pbe-n-kjpaw_psl.1.0.0.UPF",
+   "md5": "cfc449ca30b5f3223ec38ddd88ac046d",
+   "size": 1762723,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBX PBC",
+   "relativistic": "scalar",
+   "pseudo_type": "PAW"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 410.4,
+    "returncode": 0,
+    "iterations": 15
+   },
+   "bands": {
+    "seconds": 3190.5,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 595.1,
+    "returncode": 0
+   }
+  },
+  "seconds": 4197.5,
+  "fermi_energy_eV": 7.8329,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 45,
+  "bands": 187,
+  "electrons": 324.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [
+   "bands: pw.x reported 16 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "gap_direct": false
+ },
+ "files": {
+  "qe_bands.xml": "8e77017308cd49c09de55d233418ebce",
+  "qe_bands.in": "a034289311fd4ada8a4366add6815dc9",
+  "qe_scf.out": "3614188aac7b478d8ac49562d2ad4430",
+  "qe_projwfc_up": "a3295361689f4537ae556d5867b1b470",
+  "qe_defect_states.json": "97f5de9b6bca48f884a42a9263ac967e",
+  "qe_density.zip": "bf49f6d44d1a46369fb0f4ef437f82ec"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

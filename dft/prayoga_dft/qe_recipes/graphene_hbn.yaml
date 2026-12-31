@@ -1,0 +1,39 @@
+# Graphene on hBN, 1x1 (from tools/qe_2d/run_qe_2d.sh graphene_hbn; illustrative project "graphene-on-hbn").
+format: prayog-qe-recipe
+version: 1
+name: Graphene on hBN
+description: >-
+  Graphene on monolayer hBN, 1x1 cell (a = 2.48 A), interlayer distance 3.35 A, C over B / hollow stacking
+  (Giovannetti et al., PRB 76, 073103, 2007): the two C become inequivalent and a ~50 meV gap opens at K.
+  About 15-40 min on 4 cores.
+structure:
+  lattice: {ibrav: 4, a: 2.48, c: 23.35}
+  positions: crystal
+  atoms:
+    - [B, 0.333333333333, 0.666666666667, 0.0]
+    - [N, 0.666666666667, 0.333333333333, 0.0]
+    - [C, 0.333333333333, 0.666666666667, 0.143468950749]   # 3.35 A above hBN (3.35 / 23.35)
+    - [C, 0.0, 0.0, 0.143468950749]
+species:
+  B: {mass: 10.811, pseudo: B.pbe-n-kjpaw_psl.1.0.0.UPF}
+  N: {mass: 14.007, pseudo: N.pbe-n-kjpaw_psl.1.0.0.UPF}
+  C: {mass: 12.011, pseudo: C.pbe-n-kjpaw_psl.1.0.0.UPF}
+spin: none
+cutoffs: {ecutwfc: 60, ecutrho: 480}
+occupations: {kind: smearing, smearing: mv, degauss: 0.002}
+electrons: {conv_thr: 1.0e-10, mixing_beta: 0.3, diago_full_acc: true}
+scf:
+  kmesh: [24, 24, 1]
+  nbnd: 12
+bands:
+  nbnd: 16
+  conv_thr: 1.0e-13
+  path:
+    units: crystal_b
+    points:
+      - [0.0, 0.0, 0.0, 40, G]
+      - [0.333333333333, 0.333333333333, 0.0, 24, K]
+      - [0.5, 0.0, 0.0, 24, M]
+      - [0.666666666667, -0.333333333333, 0.0, 40, "K'"]
+      - [0.0, 0.0, 0.0, 1, G]
+projwfc: {deltae: 0.05, lsym: false}

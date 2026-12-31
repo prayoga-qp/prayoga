@@ -1,0 +1,77 @@
+{
+  "id": "props-mos2-layer",
+  "order": 7,
+  "name": "2H-MoS₂: spin-orbit splitting and spin Hall",
+  "material": "Molybdenum disulfide (2H-MoS₂) - layered TMDC (fit)",
+  "speciality": [
+    "Slater-Koster fit (VASP)",
+    "Spin-orbit splitting at K",
+    "Spin Berry curvature",
+    "SHC"
+  ],
+  "summary": "Bulk 2H-MoS₂ with spin-orbit coupling: the valence band split at K and the spin Hall conductivity - the fit of the MoS₂-TMDC Tight Binding project (for a single layer's valleys see the MoS₂ three-band model).",
+  "seed": "mos2",
+  "model": "mos2_model.json",
+  "model_source": "Slater-Koster fit of MoS₂-TMDC-2D (VASP): Mo d (trigonal prismatic), S p, spin-orbit coupling, RMSE ≈ 148 meV",
+  "counterpart": "mos2-TMDC-2D",
+  "expect": "The top valence band split at K (DFT 0.15 eV); every band doubly degenerate (inversion and time reversal), so the ordinary Berry curvature vanishes; σ^z_xy is zero in the gap and finite once E_F is in the valence band.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {
+        "weights": "spin"
+      },
+      "note": "the spin-orbit splitting of the valence band at K; bands doubly degenerate"
+    },
+    {
+      "calculator": "geometric.spin_berry",
+      "inputs": {},
+      "note": "largest around K"
+    },
+    {
+      "calculator": "geometric.shc",
+      "inputs": {
+        "mesh": [
+          40,
+          40,
+          10
+        ],
+        "energies": {
+          "min": -2,
+          "max": 1,
+          "n": 151
+        },
+        "refine": false
+      },
+      "note": "zero in the gap; finite once E_F is in the valence band (without refinement: about 20 s)"
+    }
+  ],
+  "tries": [
+    {
+      "id": "refine",
+      "title": "With adaptive refinement",
+      "about": "The hot spots sampled more finely (as the Slater-Koster fit's former step 4 did): a more converged curve, several times slower for this 44-orbital model.",
+      "change": {
+        "calculator": "geometric.shc",
+        "inputs": {
+          "geometric.shc": {
+            "refine": true
+          }
+        }
+      }
+    },
+    {
+      "id": "warm",
+      "title": "kT = 0.05 eV",
+      "about": "A larger smearing: the features of σ^z_xy(E_F) are washed out, the trend stays.",
+      "change": {
+        "calculator": "geometric.shc",
+        "inputs": {
+          "geometric.shc": {
+            "smearing": 0.05
+          }
+        }
+      }
+    }
+  ]
+}

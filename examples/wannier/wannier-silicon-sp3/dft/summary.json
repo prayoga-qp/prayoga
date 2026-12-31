@@ -1,0 +1,43 @@
+{
+ "qe": {
+  "steps": {
+   "scf": {
+    "seconds": 7.5,
+    "returncode": 0,
+    "iterations": 9
+   },
+   "bands": {
+    "seconds": 20.5,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 1.5,
+    "returncode": 0
+   }
+  },
+  "nprocs": 1,
+  "launcher": [],
+  "warnings": [
+   "bands: pw.x reported 1 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "recipe": "Si (diamond)",
+  "qe_version": "6.7MaX",
+  "problems": [],
+  "kpoints_path": 151,
+  "bands": 12,
+  "electrons": 8.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "fermi_energy_eV": 6.2026,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.575459,
+  "vbm_point": 69,
+  "cbm_point": 20,
+  "band_overlap": false,
+  "gap_direct": false,
+  "projected_states": 8,
+  "seconds": 29.7,
+  "density_prefix": "silicon"
+ }
+}

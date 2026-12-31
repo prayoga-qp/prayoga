@@ -1,0 +1,58 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: Graphene with fields
+source:
+  textbook:
+    name: graphene
+    params:
+      t1: -2.7
+calculations:
+- calculator: electronic.bands
+  engine: native
+  inputs:
+    path: auto
+    dk: 0.02
+    weights: none
+    emin: -6.0
+    emax: 6.0
+  note: 'the Dirac cones gapped by the mass: 0.2 eV'
+- calculator: geometric.berry_curvature
+  engine: native
+  inputs:
+    mode: map
+    component: z
+    bands: all
+    n_occupied: 0
+    path: auto
+    dk: 0.01
+    nk: 120
+    k3: 0.0
+    average_degenerate: true
+    degen_thresh: 0.0001
+  note: sharp peaks of opposite sign at K and K′
+- calculator: geometric.chern
+  engine: native
+  inputs:
+    nk: 120
+    k3: 0.0
+    bands: all
+    n_occupied: 0
+  note: C = 0, valley Chern ∓0.49
+- calculator: geometric.ahc
+  engine: native
+  inputs:
+    mesh: [120, 120, 1]
+    component: z
+    energies:
+      min: -3.0
+      max: 3.0
+      n: 121
+    smearing: 0.005
+    bands: all
+    refine: true
+    refine_threshold: 1.0
+    refine_levels: 3
+    degen_thresh: 0.0001
+  note: 'zero: time reversal holds'

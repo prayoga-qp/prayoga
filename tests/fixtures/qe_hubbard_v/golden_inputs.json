@@ -1,0 +1,425 @@
+{
+ "examples/dft/dft-2d-mos2-layers/bulk/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "720490a587d8f3804166975fd9b574d0ae5aad59f44f99c4bf730a1449f2def2",
+  "scf.in": "8d42acc817eaaca5f9dfa80701c26ac6509d78223d0efbf4747f14b1f4e78dbd"
+ },
+ "examples/dft/dft-2d-mos2-layers/mono/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "22d6a2dd71cc986853d2eb8d1eca475da037ffc4423a77f1bec30588dfaa3c41",
+  "scf.in": "9f2e9edce9446f97dd384bf37ea5529e3e03d754ceb5bd2c468106f49f2f0525"
+ },
+ "examples/dft/dft-2d-mos2-layers/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "6089698ee5ed449a48f36ccaf9a29c00f0c77cd13953c1f219a1547b8743d00a",
+  "scf.in": "e9ae3d6d95ed4afb67889c324568579c88657e40035d1e4e3098f338110e197d"
+ },
+ "examples/dft/dft-2d-mos2-stacking/bi2h/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "a6d725e2b37c0222082c7c499edb12337adf0b3b0466349a183922bd582aa93c",
+  "scf.in": "bbac8b2528d61754aa8d316e12b6cd3ecf0e2b126874fa8ca04c807c4398ae8f"
+ },
+ "examples/dft/dft-2d-mos2-stacking/bi2h_soc/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "7a6aac3e57b9cfb6f708f5480a7837ea2bd857f6888bf89825ab43963df991ef",
+  "scf.in": "cf4cc30c5270164511976b3ba76bb339a31252dfd6c8b3c4134b10952f8cc4bf"
+ },
+ "examples/dft/dft-2d-mos2-stacking/bi3r/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "fb39d65568778a5cce7694f5887224ec5b4ac77a85b8fd5507a7afe6474b2286",
+  "scf.in": "72179b36248af63ed74544e46a90fa74c3c5cda796297a38cbd7d3fb1c0fd36d"
+ },
+ "examples/dft/dft-2d-mos2-stacking/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "61bd9aa2aa706a0710e0c4924cd6213f6ba5876cccfbab3dba259dad560c6086",
+  "scf.in": "6b831639ede21ef6dcc5c9a09702de7e45710b93326ec8ca6b413724f1a1717b"
+ },
+ "examples/dft/dft-2d-tmd-soc/mos2/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "6dc7ccbc725f501df26910ad3c0e73e66864c1700cf1230ed84a394ef0224636",
+  "scf.in": "00b12709335a761d1e6ba94edaae1d645e68b176e90d78b86d1ed03097315d34"
+ },
+ "examples/dft/dft-2d-tmd-soc/mose2/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "03e28fbaad1b5e57d93fec6d73e392b74b902622ea475e2de8c0da2988c22d16",
+  "scf.in": "0bc37fe11cf6eb9fa725bfb581b45d72af2085bffd5fe4af63b7a607b82de68e"
+ },
+ "examples/dft/dft-2d-tmd-soc/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "8601682d0fc2effecccbf5788912c81108ef0a7807b71b6aacab46bd8e7e6c0f",
+  "scf.in": "1fddd3dabcb0e2268f109073dcd44fd309de619c021e407529b46c9c9e0aff96"
+ },
+ "examples/dft/dft-2d-tmd-soc/ws2/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "e1b480a93e9f9aaec48a087e31851feb7efac779824cb23516e49f39e188570d",
+  "scf.in": "fc402e59c7930efbfb32024e6765e1707a04b32272ba117524d2220515b653bd"
+ },
+ "examples/dft/dft-2d-tmd-soc/wse2_nosoc/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "d9f2e5b04bda3d12a6fc57ef4c46e8260a33a5ea8d2b1e8555bb462fa31f2c2a",
+  "scf.in": "066cff5395a872c265e3d6065051053c4b2aa6bb0163373c50979dd3a8c674e5"
+ },
+ "examples/dft/dft-bi2se3/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "e3b338446148d7df3dde3c1613c9972c61b87974bc5cf8c2c969f4aa70d90dc2",
+  "scf.in": "7353262d0e816691dedaca3d78736388f3e2847d10acaee4a58fbd49f000053a"
+ },
+ "examples/dft/dft-c/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "b2eacf3c07747238c521c3f068bbec5d6f0e0d5b402927471b90c0c1d1f3b6b9",
+  "scf.in": "aff879bb5a79cd69c0ae3a60052390e769627cae1d76d96356ffbc1f5cec9033"
+ },
+ "examples/dft/dft-cu/recipe.json": {
+  "dos_nscf.in": "42e254b4fd75f0765c52cfca45cb90e6ca66491f7739a058445ce31430159420",
+  "dos_projwfc.in": "d0f50e677bcdc679ac52b24c80ffe0f43e75e2b579831a6f4017869678ceb963",
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "07c367154ae979aa57889a5fe357e808037ad6b0cde271f29cd1643d0431364f",
+  "scf.in": "570a623a75fff4cab50e0957f31fe4455c1b9781d8eaa4107d433b8e3bad520f"
+ },
+ "examples/dft/dft-def-al-v/host/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "dc4c8e71a88786c786685d2a6d6143a626da672a757514ef8f3239b3db30f46c",
+  "scf.in": "76a63e9832f4442554c9a4071937e21971151159a5baf759f03e995d3a5dba3e"
+ },
+ "examples/dft/dft-def-al-v/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "3ad3a3787e5e23bd1d04a55be3a74a1f98826ce45538840534114afa29b5c600",
+  "scf.in": "38c4066246d76c3887a0e7ef96eecae4f5fec5f3fe9bfd58b96cb868824b9d8e"
+ },
+ "examples/dft/dft-def-mos2-vs/d2_host_mos2/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "5997ea6ed6f97475bd9a4f22d4d7e00f965381e8c35b65c6be1dde9e6cd2365f",
+  "scf.in": "cf6bc47e7b7beae2600acca33d618e165503c18b84bec40d11b1360d74bc34be"
+ },
+ "examples/dft/dft-def-mos2-vs/d3_ref_mo/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "e664d355610d7032e6307be6c7209d4833f2fdc70724ab72714615ecca19c147",
+  "scf.in": "8daa468515b3865013b9ed0c7be0255a87d879134b92476c4faa6a70d96677dc"
+ },
+ "examples/dft/dft-def-mos2-vs/d3_ref_s/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "ccab27acd0050c9f19adbc72d0f321a761d6d167b56c9617924fe4263de0a8f2",
+  "scf.in": "06a4bca7a153dce4b1a5e6c9e9ae45213defd5ed65dab6a84a7ffe46e2e768f2"
+ },
+ "examples/dft/dft-def-mos2-vs/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "e15ef803824bf065512c6223c45c66c07dfc68eebe6316a539e2ff28412911ca",
+  "scf.in": "431d81a0a6d937fd9a5d9111fa186ebe65d07edda4bc778d1b33af7934a71022"
+ },
+ "examples/dft/dft-def-nv/host/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "83b3dd2b34913e1b293406af4b2b35582c872a0f4cb8327391a82866823ea3f1",
+  "scf.in": "af05373dfd6a213317dd0d58d986d0d3e975b80a0d6f2e620c0252f8dbeface6"
+ },
+ "examples/dft/dft-def-nv/n/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "64e06660edd66ffc20e914db96e050d6a7b33d981bbab02a25f28c4f834f257d",
+  "scf.in": "b8c759633b0b9786f5f2be45a97c5600ae16433ebf33a388b47f2649efb38f95"
+ },
+ "examples/dft/dft-def-nv/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "f5463028c53103a738f71b478e286bee7a217604af823bdb8a69550fb2aabf7e",
+  "scf.in": "22a1b5e38e05caa565fefbc9dad873e919b798d13ff2539a37501ffec169d746"
+ },
+ "examples/dft/dft-def-si-v/host/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "56bb8f073fcbdde67ebd358038ca01730d11a3cd5fef369ae33fcc01b003fd95",
+  "scf.in": "f6f59939536dc949c5d6fbd8c0135d0cccf9dee36440ac5b2956e6279f981314"
+ },
+ "examples/dft/dft-def-si-v/qp1/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "89f33d2634708797a26e7cf8300a3750e238b422595f8ec1d7136c572b920c53",
+  "scf.in": "89cfce876d87ec95214b7ee79995f50cbedc13f996d10aebe30c8080c8dde097"
+ },
+ "examples/dft/dft-def-si-v/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "4d0b50bfd1718edd88c15612982008dd300467e98d0e92a25317508904ce2ee1",
+  "scf.in": "51ebe69210182e98a38bbe9aee42ccef65bae8830215da661f2d4fc0e1061baf"
+ },
+ "examples/dft/dft-def-si-v216/host/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "519bf1cb497f1086cbd62b63d1226d2255f0b6c7796ab542a1f919273b0ce8ec",
+  "scf.in": "0aee40ec2a3c9961aac2895381d3dc72f4a0242664bf1604fae56797e0c846fd"
+ },
+ "examples/dft/dft-def-si-v216/q0_m0/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "4692b03dbf2d85f2bd5c8ddc8d89a835de1bb04f2beaf9cd58ed63f64e5fbf57",
+  "scf.in": "0019eb938ea3c98536bcb5a29cee360fa246e1b2b7a8dd2bfdb26923165bf694"
+ },
+ "examples/dft/dft-def-si-v216/qp1/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "505c963310191310c6fa541c8b27442b07318ed5b7e075d4b9c79065d733543f",
+  "scf.in": "9c3aaa3d5bcad56ece6d1dae04557bb4655d392988f4b13dc8dfbd70c634aee3"
+ },
+ "examples/dft/dft-def-si-v216/qp1_m1/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "51894ca13337a6b0bd56e1699de4fb4e1fbaa2b82ab43e0776bf2eb920c0e9de",
+  "scf.in": "59ad15dc244fe0e76d5348eaa654c6ab97919b03955aadef4b22af49f558ff52"
+ },
+ "examples/dft/dft-def-si-v216/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "ef654a08031b75dad85c16d74caf627dfc0fa72fc35b7165d167b4118c9270b0",
+  "scf.in": "14deef7a4c583710f9595f1c3a99299502a311801c4d99e8efe72feccf3662cb"
+ },
+ "examples/dft/dft-def-tmd-family/host/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "fbccfcf1a58faba0e0ec2dd7d396a81ee846e38c9b229f208f0550a349ae7879",
+  "scf.in": "a693d13b67d7c5e6043d810621cedda42c86a473709b1030b3cff049868a8d26"
+ },
+ "examples/dft/dft-def-tmd-family/mose2/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "1e8f1a2f4e13925a99ce8ab02197533beb8895b92a6985735f3e3cc7772698ef",
+  "scf.in": "86d2310f90b234728005c1494bc68a133b13fdf3fdb18be4d5a2ab46f1d81691"
+ },
+ "examples/dft/dft-def-tmd-family/mose2_host/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "61c5188e79ba25681247a357fb6d0cccd8310af661b73a2b40e65e9c1e3dd189",
+  "scf.in": "acdc147e275f1512d564df6d7793dc28a9acc992eeb4db540a1fe42bc8338d55"
+ },
+ "examples/dft/dft-def-tmd-family/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "30aeb7722990f564f8244e9cc1c213c96370f800ae18f64a2ba6a28206c834f4",
+  "scf.in": "3c8d2ddcfa330be31a2cfcaf76139aaf4345cf175d6ea3f3807b79851f570325"
+ },
+ "examples/dft/dft-def-tmd-family/wse2/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "39265f49f0f610cf5f7d763fac313aa1536827ce8d795d3daa793f10ffc0680a",
+  "scf.in": "9dd7121b05397adf6b04882ada28a7b8b16a77699aed46acb87a6d7381bf772b"
+ },
+ "examples/dft/dft-def-tmd-family/wse2_host/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "d76de3b07ef875392850d2c81ee3288cfad8f0c248c82e4609a160fef92c641c",
+  "scf.in": "8eba1988458b6e1a20d32403da7e2e4fdd0c2f595adc5c75146a370974985a49"
+ },
+ "examples/dft/dft-def-tmd-mos2/bilayer/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "400c34dc07cde69cd671a64ab2f7556de01a11b94497cbf5f487e7cbac2ddfed",
+  "scf.in": "4973264fb4c4ff7d331eff52b7cc18385275c3dff73689511e0ca07cd5c53184"
+ },
+ "examples/dft/dft-def-tmd-mos2/bilayer_host/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "15a607435d0d22fbdda50b7f0271445392fbaeefd2d7cef2a690588d4052ad37",
+  "scf.in": "2b40e00130ca5757dedd202067d30481e58c97bf34bd7860de5c8836f10f1f45"
+ },
+ "examples/dft/dft-def-tmd-mos2/host/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "8cb80e030c1f666cbed94f2930320b496926c76bec28249aa75bb2ce5c65695b",
+  "scf.in": "70d88eb5186a610c5e2c9771a6343a620d85ef91becdec82c49f9f06d7bbcee4"
+ },
+ "examples/dft/dft-def-tmd-mos2/o_s/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "6bd8e47fd8d8e734393437d956b4b5db3c428d149b8181ee9e3d4d7f246ed0ef",
+  "scf.in": "c4d3c11409e6e86950f8ba59bb1cc0a47b1e229e27639652d96ff9307d9d87db"
+ },
+ "examples/dft/dft-def-tmd-mos2/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "1d759bdbeadd07b6ca0cae8805cbccc14aa296cdb7f04fe66a14092527d8ef24",
+  "scf.in": "2e0e04cd0ad65b4a83d4b492bc9f17d0d60c10c84312273b2b01b6f4436285b8"
+ },
+ "examples/dft/dft-fe-soc/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "d6de01ff8e5bf2e186a34f97eb0bca4312b333dea3adeaa78ddb17cfc7f3688b",
+  "scf.in": "072441775567975079ea67b70960d547035d575f0ee0e97037a18f31b71f2f09"
+ },
+ "examples/dft/dft-fe/recipe.json": {
+  "dos_nscf.in": "3de2b832036ea0a458c0b887d95d71ead643306f5e6af1cdf4e702a9d417cb69",
+  "dos_projwfc.in": "d0f50e677bcdc679ac52b24c80ffe0f43e75e2b579831a6f4017869678ceb963",
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "54b8b8da91f1534a7654b8d1c507937dc26fe0bed075e35136b454e760142dff",
+  "scf.in": "dd82af2a9aa237e97d2d38648d5a70c6dc48ed8fb7518c487d122b7c8463d6b5"
+ },
+ "examples/dft/dft-gaas/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "8354ed0076b4c3174167e7b92c21cd804d892470b028e331ad7752449aba7d8c",
+  "scf.in": "760b087c436abcf125f8bab101dec44bd3a5781e4b06b5f626b337a0ebc07c5a"
+ },
+ "examples/dft/dft-mgo/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "2587edb7a3bde5c416226b6ae8f13c7bee465f8137af71a705de4986a29af64d",
+  "scf.in": "85fb48fd55f636e23ba23a57ff02c5de6ab7c49614cec87895d7f692f7df098c"
+ },
+ "examples/dft/dft-mos2/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "d4c6fab0e2e5b5cc3aac791d12623a3b56d040776de5a4029ead8a26b5b6c89a",
+  "scf.in": "e15355b2a342f4e72f4d8b1538f56577059c22c3217f70ae065a4059db1d5803"
+ },
+ "examples/dft/dft-nio/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "585f204adee2550ec79ab8e9072ef9185df0c4e3f0614def486659900e2c4cb5",
+  "scf.in": "e0f13079efeeb6cc7a57d615842461f72cd79fae14579b4ab6cb5203575cf63d"
+ },
+ "examples/dft/dft-pt-soc/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "e19f31b928b5e3bc26830f9869c54df57e3c17c2386279df914ce124c0b47a33",
+  "scf.in": "f7bc27169d4aedecdb7a74eafa05b75b7276976a28b9e513c9b405c56db3a7d4"
+ },
+ "examples/dft/dft-si/recipe.json": {
+  "dos_nscf.in": "ce160bea9370b05a82016ef271e993291a3adbe6dbccd864a598885304bc7100",
+  "dos_projwfc.in": "d0f50e677bcdc679ac52b24c80ffe0f43e75e2b579831a6f4017869678ceb963",
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "5a77e8fe7c40406984119eb5e4c6077b0bd7713929d4540f567ae087e145ea70",
+  "scf.in": "216053b4e64dde100244cea0f43bfb9093a427ef85644ff837ecd2fcbab5e036"
+ },
+ "examples/dft/dft-spin-bilayers/mos2_bi2h/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "7a35cd7104b85570bd026dd7487905f8093b1bd47ef05f45ff07fef4296b18e2",
+  "scf.in": "8232858c23606e7d3a975867212c287ff3b05ca326bd4ba4e63249980e2b3ee2"
+ },
+ "examples/dft/dft-spin-bilayers/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "85b488b0b87bddd9092166138cab83c23cf12da5a54e4269be820ef8e41608e2",
+  "scf.in": "6a4c3db34eaa317418e6c03483fbefd412c4fa78676836e437840baa6a6fff47"
+ },
+ "examples/dft/dft-spin-bilayers/wse2_bi2h/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "01aebfdd08a28d68698e26a3625d7d2a26ee550521dd13646993c49426169f39",
+  "scf.in": "e5b3fd00995b63ccf4d1bcd5ebd6aa14b6975c9370bc3dccf36ddc2fc611a546"
+ },
+ "examples/dft/dft-spin-rashba/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "f8227ed231bf7e5f46707aa88e0dd4ede92429068b20650bb18cb1285d9cc1eb",
+  "scf.in": "daa0d1c44938e9d5e3dd0888f701531bb09d33ce9917b847943bcda36cb209cf"
+ },
+ "examples/dft/dft-spin-valleys/mosse_janus/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "400914dbd64846cbebff6154a988d86590a78cd72c83222256861aa48553020a",
+  "scf.in": "00c41cfdb4c78ca60170bb0693a4bfe4b09bb930d1d9b7eff4875b047b5a02cf"
+ },
+ "examples/dft/dft-spin-valleys/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "b9503c3e00e8265db6663ff66e09d060f43eb2afa82b860a4f1cfafe95ec98c7",
+  "scf.in": "1fddd3dabcb0e2268f109073dcd44fd309de619c021e407529b46c9c9e0aff96"
+ },
+ "examples/dft/dft-surf-al111/bulk/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "2437c1041c17eaf5e09c066df0073e0001114ec9ef97a7ca062e2e7ce326c9cb",
+  "scf.in": "8c5c353a897ab884b175419204b277b3c6763f9d26fdadcc669793597e312463"
+ },
+ "examples/dft/dft-surf-al111/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "1c58d9b698ed489c6de645db459b27d9adc6af58715375f87847e6ccb606fe98",
+  "scf.in": "09d4300551cf7e5518524dec74b9480acfecbcd26abaf83f9cfab4527f567078"
+ },
+ "examples/dft/dft-surf-cu111/bulk/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "04de8c869924330eeefc35f2a0fdd71bc3dd988399b243d13fcf8c3e7c84fc7b",
+  "scf.in": "2112c13b5a4dfda692ae2519cb609d08f14a1668f6282dc947aa0074b3ddc600"
+ },
+ "examples/dft/dft-surf-cu111/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "686bc188c806df79cc5be86b094b0bf91ebaca7a1c6bd9ef349b3f362ac91bda",
+  "scf.in": "7019d0386b8ea1fc1244517e33f9145c04a294b66557016f200e5712998d4c64"
+ },
+ "examples/dft/dft-surf-pt111-co/clean/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "d6412ff6d2f76e0774f031bfc6c4c6769d1a436ff9d7d7416c1eb6ba46a13765",
+  "scf.in": "a857d42b01b3e55efe96bf1d036fadc20c35786e04bf4e16440745100c2fa31c"
+ },
+ "examples/dft/dft-surf-pt111-co/co_fcc/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "e6a48fa7a63f160260c81e9e7ed019a5f6276c0ca83acd7018a2ee9e11787b02",
+  "scf.in": "820d085178372de3da9b7f4cdb9ce0e5e74697e5bb76c319491a4631a108039f"
+ },
+ "examples/dft/dft-surf-pt111-co/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "a7c823f3c37362758881afea5563c4b3c1df753c424d4602842c8186b641da24",
+  "scf.in": "562cb18149594bb3568e701614bd27265f2cab74a3d1b9a0a7530c0cfb9dfd9f"
+ },
+ "examples/dft/dft-surf-pt111-co/ref_co/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "43aa921a826c46185fbcbd6c60223d504670cff3625f06c5c22777ac3b70fff0",
+  "scf.in": "18e1a6a229c9d38ff7a3d76e4e8eb730c6a8590485a6c4589c8513605419a071"
+ },
+ "examples/dft/dft-surf-pt111-o/clean/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "2c66855e2c23777f5059942e12b70ea8835448d515b94aed86ae8d35d84dd02f",
+  "scf.in": "d3becef89a7182a577a8f98d522fab261b599e27d1bf3aea8454af34b9bbc5bd"
+ },
+ "examples/dft/dft-surf-pt111-o/o_hcp/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "a9c97df70fa0c6b49821b51dc795c78df14e182296f12e5272a324650d6d8361",
+  "scf.in": "58390aabdfe762a6e56ebc6d98ee01be89aef47473649977655a4ea318658d29"
+ },
+ "examples/dft/dft-surf-pt111-o/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "ec5adc2aeb6521e9a4ed8c00d330a32d0ebdf903fb98ce0a082511df67349814",
+  "scf.in": "b0ecd94eef53440b697352b54d6d9da0fe8ba21b92ab2ed16d237ee0651a7d42"
+ },
+ "examples/dft/dft-surf-pt111-o/ref_o/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "28caa13d4fc125b00cbbc587df5dd2b44179f36052d202920dc18a148f54cf02",
+  "scf.in": "9c8d7735f8786dc7b2ed3a7a0a7af287437f29fb1137cb5e14a2db679ad5bbf0"
+ },
+ "examples/dft/dft-zno/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "b3e5756e98ad1cbbf250278d8cac514a5212ff8a98c6c7a38e6a800a7e37b96c",
+  "scf.in": "c3d323da50a541b007d34425ae1a14b8025af26e738583fcf73e02a7e58969df"
+ },
+ "examples/wannier/wannier-bilayer-graphene/dft/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "9d91eef5539eea272b3783cdeb0f431efac672e9de76493eab3eacbafb9ccb4b",
+  "scf.in": "d23ecc8e6a9376247f590d5c3391e6adf4492956469e1f36b19c646bae5e9387"
+ },
+ "examples/wannier/wannier-copper-ds/dft/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "07c367154ae979aa57889a5fe357e808037ad6b0cde271f29cd1643d0431364f",
+  "scf.in": "570a623a75fff4cab50e0957f31fe4455c1b9781d8eaa4107d433b8e3bad520f"
+ },
+ "examples/wannier/wannier-gaas-sp/dft/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "8354ed0076b4c3174167e7b92c21cd804d892470b028e331ad7752449aba7d8c",
+  "scf.in": "760b087c436abcf125f8bab101dec44bd3a5781e4b06b5f626b337a0ebc07c5a"
+ },
+ "examples/wannier/wannier-graphene-pz/dft/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "5f71b4671c1bc85c81b8cf1a4af16d2158efa1add7a7f1cc4698cb8a2ae1c150",
+  "scf.in": "ec1660011839c8a3efb0b40cf25e95f66b46b7e9145667f84b0efb8a9a5701a9"
+ },
+ "examples/wannier/wannier-iron-soc/dft/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "d6de01ff8e5bf2e186a34f97eb0bca4312b333dea3adeaa78ddb17cfc7f3688b",
+  "scf.in": "072441775567975079ea67b70960d547035d575f0ee0e97037a18f31b71f2f09"
+ },
+ "examples/wannier/wannier-iron-spd/dft/recipe.json": {
+  "dos_nscf.in": "3de2b832036ea0a458c0b887d95d71ead643306f5e6af1cdf4e702a9d417cb69",
+  "dos_projwfc.in": "d0f50e677bcdc679ac52b24c80ffe0f43e75e2b579831a6f4017869678ceb963",
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "54b8b8da91f1534a7654b8d1c507937dc26fe0bed075e35136b454e760142dff",
+  "scf.in": "dd82af2a9aa237e97d2d38648d5a70c6dc48ed8fb7518c487d122b7c8463d6b5"
+ },
+ "examples/wannier/wannier-silicon-sp3/dft/recipe.json": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "5a77e8fe7c40406984119eb5e4c6077b0bd7713929d4540f567ae087e145ea70",
+  "scf.in": "216053b4e64dde100244cea0f43bfb9093a427ef85644ff837ecd2fcbab5e036"
+ },
+ "template:ce": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "49607466a69650559c6f55e5bfebd6fdce266bc23f8c1a133116c96b855fd5f1",
+  "scf.in": "5b69c832c0c179864df75fae971de3acd7a640215a54ab9e14e2c2f669ae7a5e"
+ },
+ "template:ceo2": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "30fa75486939bde28df7f1c00696c8a631adf83907fa96f8c30a302a8082dd16",
+  "scf.in": "736447040f6ccc45970d2c56a61f8d3be711d10d856c82bcfb303b5733472dd5"
+ },
+ "template:graphene_hbn": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "712ef74724014fd84647bdb121e966006d0af8d94b080a3f1237c1e4101d5df4",
+  "scf.in": "19dacc40db16ddae96b2327fac4ce3b33d07642f293e107dbc9b9087d84aa347"
+ },
+ "template:graphene_quick": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "5f71b4671c1bc85c81b8cf1a4af16d2158efa1add7a7f1cc4698cb8a2ae1c150",
+  "scf.in": "0a89de4e178ffbe5011fcbcf91ee102ddb8ec317f39b9e5db407663e75ef2a08"
+ },
+ "template:graphene_soc": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "c6149f461ef934d532a3e533d86129cb590a39e7d32ee9e23a54995a66e35ae1",
+  "scf.in": "28199bcc2c73a936ccfa15e186a2607d7d9a6f629e181c77b67d452c196fc531"
+ },
+ "template:hbn": {
+  "projwfc.in": "f32df71b7dff97ac71b8fa71c96fa2e50f1a3d25236226d6ef67026c9546a478",
+  "qe_bands.in": "acef570f57b7ce6ecb87a68322a1b8fe9293c3b1d03cba43e9d42ac9f017cdab",
+  "scf.in": "ade8acb0f35d0e454f7ae9f24f171cfc2e0e2fdcd949674d944d5ba81f19dd07"
+ }
+}

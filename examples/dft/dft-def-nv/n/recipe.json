@@ -1,0 +1,95 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "N reference (N2 molecule)",
+ "description": "The chemical potential reference of N: N2 molecule. The N2 molecule of N (element reference).",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     12.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     12.3,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     12.6
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "N",
+    0.5,
+    0.5,
+    0.4564404762
+   ],
+   [
+    "N",
+    0.5,
+    0.5,
+    0.5435595238
+   ]
+  ]
+ },
+ "species": {
+  "N": {
+   "pseudo": "N.pbe-n-radius_5.UPF"
+  }
+ },
+ "spin": "none",
+ "cutoffs": {
+  "ecutwfc": 60,
+  "ecutrho": 480
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "gaussian",
+  "degauss": 0.005
+ },
+ "scf": {
+  "kmesh": [
+   1,
+   1,
+   1
+  ],
+  "conv_thr": 1e-09
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0,
+     0,
+     0,
+     2,
+     "G"
+    ],
+    [
+     0.5,
+     0,
+     0,
+     1,
+     "X"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-09
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "SSSP 1.3.0 PBE efficiency"
+ }
+}

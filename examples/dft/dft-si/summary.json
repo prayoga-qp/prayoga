@@ -1,0 +1,148 @@
+{
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 6.57,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.575408,
+  "kpoints_path": 151,
+  "bands": 12,
+  "electrons": 8.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 38.0,
+  "steps": {
+   "scf": {
+    "seconds": 4.0,
+    "returncode": 0,
+    "iterations": 9
+   },
+   "bands": {
+    "seconds": 11.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.0,
+    "returncode": 0
+   },
+   "dos": {
+    "seconds": 18.1,
+    "returncode": 0
+   },
+   "dos_projwfc": {
+    "seconds": 2.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 4,
+  "dos": {
+   "points": 1391,
+   "emin_eV": -6.168,
+   "emax_eV": 21.632,
+   "spin": false,
+   "projections": [
+    "Si-s",
+    "Si-p"
+   ],
+   "kmesh": [
+    21,
+    21,
+    21
+   ],
+   "degauss_Ry": 0.01
+  },
+  "gap_direct": false,
+  "band_overlap": false,
+  "vbm_point": 1,
+  "cbm_point": 20,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "recipe": "Si (diamond)",
+  "template": null,
+  "pdos_files": 5
+ },
+ "meta": {
+  "formula": "Si",
+  "spacegroup": "Fd-3m",
+  "efermi": 6.57,
+  "nelect": 8.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.5,
+     0.5,
+     0.4999999999999999
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.7500000000000002,
+     0.7500000000000002,
+     0.75
+    ]
+   }
+  ],
+  "elements": [
+   "Si"
+  ],
+  "lattice": [
+   [
+    0.0,
+    2.7155,
+    2.7155
+   ],
+   [
+    2.7155,
+    0.0,
+    2.7155
+   ],
+   [
+    2.7155,
+    2.7155,
+    0.0
+   ]
+  ],
+  "nk": 151,
+  "nbands": 12,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 3.8402969286241393
+ },
+ "warnings": []
+}

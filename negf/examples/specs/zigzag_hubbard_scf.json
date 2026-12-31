@@ -1,0 +1,8 @@
+{
+ "name": "zigzag ribbon, edge magnetism (Hubbard U = |t|)",
+ "model": {"file": "negf/examples/models/graphene_pz_model.json"},
+ "transport_axis": 0, "length": 6, "cells": {"1": 8, "2": 1},
+ "calculation": "scf",
+ "energies": {"min": -1.0, "max": 1.0, "n": 101},
+ "electrostatics": {"temperature_K": 300, "mu": 0.0, "poisson": false, "hubbard": {"U": {"C": 2.7}}}
+}

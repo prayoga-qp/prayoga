@@ -1,0 +1,86 @@
+{
+  "id": "graphene-on-hbn",
+  "order": 4,
+  "name": "Graphene-on-hBN",
+  "material": "Graphene on hBN (BC₂N) - 2D bilayer",
+  "speciality": [
+    "Quantum ESPRESSO files",
+    "Three elements",
+    "Inequivalent C sites",
+    "Fit weights near E_F",
+    "Berry curvature of a 32 meV gap"
+  ],
+  "summary": "hBN makes graphene's two carbons different: a 32 meV gap with very tall, valley-contrasting Berry curvature.",
+  "code": "espresso",
+  "files": {
+    "qe_xml": "qe_bands.xml",
+    "qe_bands_in": "qe_bands.in",
+    "qe_scf": "qe_scf.out",
+    "qe_projwfc": "qe_projwfc_up"
+  },
+  "seed": "graphene_hbn",
+  "cfg": {
+    "orbital_config": {
+      "B": [
+        "pz"
+      ],
+      "N": [
+        "pz"
+      ],
+      "C": [
+        "pz"
+      ]
+    },
+    "magnetic_orbitals": {},
+    "n_bands_below": 2,
+    "n_bands_above": 2,
+    "n_neighbors": 3,
+    "symprec": 0.001,
+    "fit_eta": true,
+    "fixed_eta": 2.5,
+    "include_soc": false,
+    "non_orthogonal": true,
+    "model_states_only": true,
+    "tb_nelect": null
+  },
+  "opts": {
+    "method": "ls",
+    "n_starts": 8,
+    "refine_max_nfev": 300,
+    "seed": 0,
+    "add_weight_at_fermi_bands": true,
+    "fermi_weight": 10.0,
+    "fermi_window": 1.0,
+    "add_weight_at_symmetry_points": true,
+    "symmetry_weight": 10.0,
+    "symmetry_width": 2
+  },
+  "start_set": "harrison",
+  "properties_continue": {
+    "what": "the tall Berry curvature of the 32 meV gap along the path, Wilson loops around K and K′, valley Chern numbers",
+    "calculations": [
+      {
+        "calculator": "geometric.berry_curvature",
+        "inputs": {
+          "mode": "path",
+          "dk": 0.001
+        }
+      },
+      {
+        "calculator": "geometric.wilson"
+      },
+      {
+        "calculator": "geometric.chern",
+        "inputs": {
+          "nk": 200
+        }
+      }
+    ]
+  },
+  "steps": {
+    "dft": "The four Quantum ESPRESSO files are already chosen: press Read the DFT data.",
+    "setup": "pz on B, N and both C; the bands near E_F and at the high-symmetry points weigh 10 times more: press Run fit.",
+    "result": "About 4 meV near E_F; the gap at K is 33 meV (DFT 32). Next: properties.",
+    "properties": "Export the Wannier files for other codes (the band check runs on them); then Continue in Properties: the tall Berry curvature of the 32 meV gap along the path, Wilson loops around K and K′, valley Chern numbers."
+  }
+}

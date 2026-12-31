@@ -1,0 +1,123 @@
+{
+ "job_id": "1253d443f73f4125b378581046f533f6",
+ "seed": "d3_ref_mo",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 21.4681,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 9,
+  "bands": 14,
+  "electrons": 14.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 7.1,
+  "steps": {
+   "scf": {
+    "seconds": 3.0,
+    "returncode": 0,
+    "iterations": 8
+   },
+   "bands": {
+    "seconds": 2.0,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.0,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 8,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": true,
+  "vbm_point": 9,
+  "cbm_point": 1,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -1865.945659,
+  "recipe": "D-3 pilot: Mo reference (bcc)",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "d3_ref_mo"
+ },
+ "meta": {
+  "formula": "Mo",
+  "spacegroup": "Im-3m",
+  "efermi": 21.4681,
+  "nelect": 14.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Mo",
+    "Z": 42,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "elements": [
+   "Mo"
+  ],
+  "lattice": [
+   [
+    -1.5734999999999997,
+    1.5734999999999997,
+    1.5734999999999997
+   ],
+   [
+    1.5734999999999997,
+    -1.5734999999999997,
+    1.5734999999999997
+   ],
+   [
+    1.5734999999999997,
+    1.5734999999999997,
+    -1.5734999999999997
+   ]
+  ],
+  "nk": 9,
+  "nbands": 14,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.725381945709628,
+  "moments": null
+ },
+ "warnings": []
+}

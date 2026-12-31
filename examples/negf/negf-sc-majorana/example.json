@@ -1,0 +1,137 @@
+{
+ "id": "negf-sc-majorana",
+ "order": 12,
+ "name": "Majorana-Wire",
+ "material": "Rashba wire on a superconductor (Lutchyn–Oreg)",
+ "speciality": [
+  "Superconductivity",
+  "Topological",
+  "Majorana",
+  "Field sweep"
+ ],
+ "summary": "A wire with spin–orbit coupling on a superconductor in a magnetic field: above V_Z = Δ the wire is topological, its BdG gap closes and reopens and a zero-bias peak of exactly 2e²/h appears at the tunnel probe; with the field along the spin–orbit field it stays trivial.",
+ "seed": "rashba_wire",
+ "model": "rashba_wire_model.json",
+ "model_source": "1D chain t = −10 meV with Rashba coupling λ = 2.5 meV (prayoga_tb rashba modifier), written as a model file",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 60,
+   "cells": {
+    "1": 1,
+    "2": 1
+   },
+   "lead_cells": 1,
+   "supercell": null
+  },
+  "calc": "sc_map",
+  "form": {
+   "name": "Rashba wire, B along the wire"
+  },
+  "sc": {
+   "contacts": [
+    {
+     "name": "Al",
+     "delta_meV": 0.25
+    }
+   ],
+   "left": "normal",
+   "right": 0,
+   "regions": [
+    {
+     "cells": [
+      2,
+      60
+     ],
+     "contact": 0
+    }
+   ],
+   "gate": {
+    "cells": [
+     0,
+     2
+    ],
+    "V_meV": 30
+   },
+   "mu_meV": -20.0,
+   "g": 20.0,
+   "peierls": false,
+   "gap": true,
+   "bias": {
+    "min_mV": -0.4,
+    "max_mV": 0.4,
+    "n": 81
+   },
+   "sweep": {
+    "variable": "B",
+    "direction": "x",
+    "min": 0.0,
+    "max": 1.5,
+    "n": 16
+   }
+  }
+ },
+ "expect": "Topological above B = 2Δ / (g μB) = 0.43 T (μ at the k = 0 band edge): the wire's gap closes there and reopens, and a zero-bias peak of 1.000 × 2e²/h stays at V = 0; below, the zero-bias conductance is small.",
+ "steps": {
+  "model": "A Rashba chain (t = −10 meV, λ = 2.5 meV): the spin–orbit field points along y for a wire along x.",
+  "device": "60 cells: a barrier (cells 0–1) next to the normal probe, then the proximitized wire into a superconducting lead.",
+  "contacts": "Al-like Δ = 0.25 meV on cells 2–59 and in the right lead; g = 20; μ at the k = 0 band edge (−20 meV); no orbital effect.",
+  "calc": "G(V, X) map · SC over |B| along x, 0 … 1.5 T, with the wire's BdG gap."
+ },
+ "tries": [
+  {
+   "id": "along_so",
+   "title": "B along the spin–orbit field (y)",
+   "about": "No topological phase: the gap just closes (Zeeman) and no quantized zero-bias peak appears.",
+   "change": {
+    "memory": {
+     "sc": {
+      "sweep": {
+       "direction": "y"
+      }
+     },
+     "form": {
+      "name": "Rashba wire, B along y"
+     }
+    }
+   }
+  },
+  {
+   "id": "deep",
+   "title": "μ deep in the band",
+   "about": "μ 10 meV above the band bottom: the transition moves to V_Z = √(Δ² + μ²) - far beyond 1.5 T, the wire stays trivial.",
+   "change": {
+    "memory": {
+     "sc": {
+      "mu_meV": -10.6
+     },
+     "form": {
+      "name": "Rashba wire, μ in the band"
+     }
+    }
+   }
+  },
+  {
+   "id": "angle",
+   "title": "Rotate 1.2 T in the XY plane",
+   "about": "The zero-bias peak lives while B has a component across the spin–orbit field; it dies near θ = 90° (B ∥ y).",
+   "change": {
+    "memory": {
+     "sc": {
+      "sweep": {
+       "variable": "angle",
+       "plane": "XY",
+       "B_T": 1.2,
+       "min": 0,
+       "max": 180,
+       "n": 19
+      }
+     },
+     "form": {
+      "name": "Rashba wire, angle in XY"
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "id": "wannier-silicon-sp3",
+ "order": 2,
+ "name": "Silicon-sp3-Wannier",
+ "seed": "silicon",
+ "dft_example": "dft-si",
+ "material": "Silicon, diamond (2 atoms), valence and lowest conduction bands",
+ "speciality": [
+  "Wannier90",
+  "sp³ hybrids",
+  "Disentanglement",
+  "Semiconductor"
+ ],
+ "summary": "Eight sp³ hybrids of silicon from the valence and the lowest conduction bands: bond-directed functions, the classic test of Wannier90.",
+ "expect": "Ω = 17.35 Å² (eight sp³ functions, centres 0.37–0.79 Å from the atoms along the bonds); exact on the 6³ mesh, 75 meV largest (12 meV RMS) along the path in the frozen window up to E_F + 1 eV.",
+ "recipe": "recipe.json",
+ "dft": {
+  "recipe": "dft/recipe.json",
+  "run": "dft/summary.json",
+  "files": [
+   "dft/qe_bands.in",
+   "dft/qe_bands.xml.gz",
+   "dft/qe_density.zip",
+   "dft/qe_projwfc_up.gz",
+   "dft/qe_scf.out"
+  ]
+ },
+ "wannier": {
+  "summary": "wannier/wannier_summary.json",
+  "bands": "wannier/wannier_bands.json",
+  "files": [
+   "wannier/silicon.chk.gz",
+   "wannier/silicon.eig.gz",
+   "wannier/silicon.win",
+   "wannier/silicon.wout.gz",
+   "wannier/silicon_band.dat.gz",
+   "wannier/silicon_centres.xyz",
+   "wannier/silicon_hr.dat.gz",
+   "wannier/silicon_model.json.gz",
+   "wannier/silicon_tb.dat.gz",
+   "wannier/silicon_wsvec.dat.gz"
+  ]
+ },
+ "steps": {
+  "source": "The DFT run of this project: the recipe of the DFT illustrative project Si (diamond), with its charge density kept.",
+  "mesh": "6 × 6 × 6 (216 k-points). 8 × 8 × 8 interpolates better (try it).",
+  "projections": "Si: sp³ on both atoms - eight functions.",
+  "windows": "Outer −15 … 12 eV (12 bands), frozen up to E_F + 1 eV: the four valence bands and the bottom of the conduction band.",
+  "results": "Bands: valence exact, conduction close; Spreads: centres off the atoms, along the bonds; the warnings point at the coarse mesh."
+ },
+ "tries": [
+  {
+   "id": "mesh8",
+   "title": "A finer mesh: 8 × 8 × 8",
+   "about": "512 k-points (Advanced plan): smaller errors between mesh points and shorter hoppings at the supercell edge.",
+   "change": {
+    "recipe": {
+     "mesh": [
+      8,
+      8,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "id": "no-frozen",
+   "title": "No frozen window",
+   "about": "Only the outer window: Wannier90 then picks the smoothest subspace and the spread drops (to about 14.9 Å², eight equal functions) - but the bands are no longer kept, and the model misses them by eV. A smaller spread is not a better model.",
+   "change": {
+    "recipe": {
+     "windows": {
+      "outer": [
+       -15.0,
+       12.0
+      ],
+      "frozen": null
+     }
+    }
+   }
+  }
+ ],
+ "reference": "Made with tools/wannier_examples/make_examples.py: Quantum ESPRESSO 6.7 and Wannier90 3.1.0, SSSP pseudopotentials."
+}

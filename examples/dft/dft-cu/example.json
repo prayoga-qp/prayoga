@@ -1,0 +1,46 @@
+{
+ "id": "dft-cu",
+ "order": 6,
+ "name": "Cu - a metal",
+ "material": "Copper, fcc (1 atom)",
+ "speciality": [
+  "Metal",
+  "Smearing",
+  "Density of states"
+ ],
+ "summary": "A simple metal: bands crossing the Fermi level and a full d band below it.",
+ "seed": "g6_cu",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_dos.json.gz",
+  "provenance.json",
+  "qe_run.zip"
+ ],
+ "reference": "A non-magnetic metal; the d band lies about 2-5 eV below E_F.",
+ "check": "OK: a metal",
+ "tries": [
+  {
+   "id": "dos-fine",
+   "title": "A finer DOS mesh",
+   "about": "0.05 Å⁻¹ between k-points: a smoother DOS, a longer run.",
+   "change": {
+    "dos": {
+     "kspacing": 0.05
+    }
+   }
+  },
+  {
+   "id": "fast",
+   "title": "Fast protocol",
+   "about": "A coarse mesh and low cutoffs: what changes in the bands and the DOS of a metal?",
+   "change": {
+    "protocol": "fast"
+   }
+  }
+ ]
+}

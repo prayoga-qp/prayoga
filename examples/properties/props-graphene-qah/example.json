@@ -1,0 +1,203 @@
+{
+  "id": "props-graphene-qah",
+  "order": 4,
+  "name": "Graphene: quantum anomalous Hall",
+  "material": "p_z graphene with Rashba and exchange (textbook)",
+  "speciality": [
+    "Textbook model",
+    "Rashba + exchange",
+    "Chern number C = 2",
+    "AHC plateau 2 e²/h"
+  ],
+  "summary": "Rashba spin-orbit coupling and an exchange field together turn graphene into a quantum anomalous Hall insulator with C = 2; either alone does not.",
+  "seed": "graphene_qah",
+  "model": {
+    "textbook": "graphene",
+    "params": {
+      "t1": -2.7
+    }
+  },
+  "modifiers": [
+    {
+      "kind": "rashba",
+      "lam": 0.1,
+      "label": "Rashba"
+    },
+    {
+      "kind": "exchange",
+      "energy": 0.2,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "label": "exchange"
+    }
+  ],
+  "model_source": "Textbook p_z graphene (t1 = −2.7 eV) with Rashba λ_R = 0.1 eV and an exchange field of 0.2 eV out of plane (Qiao et al., PRB 82, 161414 (2010))",
+  "expect": "A 0.23 eV gap at K and K′; Berry curvature of the same sign in both valleys; C = +2 (each valley +1); σ_xy = −2 e²/h with E_F in the gap.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {
+        "weights": "spin",
+        "emin": -1.5,
+        "emax": 1.5
+      },
+      "note": "the exchange splits the spins, Rashba mixes them where they cross: a 0.23 eV gap at K and K′"
+    },
+    {
+      "calculator": "geometric.berry_curvature",
+      "inputs": {
+        "mode": "map",
+        "nk": 120
+      },
+      "note": "the same sign at K and K′ - unlike a sublattice mass"
+    },
+    {
+      "calculator": "geometric.chern",
+      "inputs": {
+        "nk": 90
+      },
+      "note": "C = +2: each valley carries +1"
+    },
+    {
+      "calculator": "geometric.ahc",
+      "inputs": {
+        "mesh": [
+          150,
+          150,
+          1
+        ],
+        "energies": {
+          "min": -0.6,
+          "max": 0.6,
+          "n": 61
+        },
+        "smearing": 0.002
+      },
+      "note": "a plateau σ_xy = −2 e²/h across the gap"
+    }
+  ],
+  "tries": [
+    {
+      "id": "reverse",
+      "title": "Exchange reversed",
+      "about": "The magnetisation turned over: C = −2, σ_xy = +2 e²/h.",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "rashba",
+            "lam": 0.1,
+            "label": "Rashba"
+          },
+          {
+            "kind": "exchange",
+            "energy": -0.2,
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "label": "exchange"
+          }
+        ],
+        "calculator": "geometric.chern"
+      }
+    },
+    {
+      "id": "inplane",
+      "title": "Exchange in the plane",
+      "about": "The same exchange along x: the gap stays but C = 0 and σ_xy = 0 - the quantum anomalous Hall effect needs the magnetisation out of the plane.",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "rashba",
+            "lam": 0.1,
+            "label": "Rashba"
+          },
+          {
+            "kind": "exchange",
+            "energy": 0.2,
+            "direction": [
+              1,
+              0,
+              0
+            ],
+            "label": "exchange"
+          }
+        ],
+        "calculator": "geometric.chern"
+      }
+    },
+    {
+      "id": "norashba",
+      "title": "No Rashba",
+      "about": "Exchange alone: the spin-up and spin-down cones just shift and cross - a metal with σ_xy = 0. Spin-orbit coupling is what turns the spin splitting into a Hall effect.",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "exchange",
+            "energy": 0.2,
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "label": "exchange"
+          }
+        ],
+        "calculator": "geometric.ahc",
+        "inputs": {
+          "geometric.ahc": {
+            "mesh": [
+              60,
+              60,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "noexchange",
+      "title": "No exchange",
+      "about": "Rashba alone: time reversal holds - no gap at K, σ_xy = 0.",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "rashba",
+            "lam": 0.1,
+            "label": "Rashba"
+          }
+        ],
+        "calculator": "electronic.bands"
+      }
+    },
+    {
+      "id": "rashba-strong",
+      "title": "λ_R = 0.2 eV, exchange 0.1 eV",
+      "about": "Still C = +2, a gap of 0.18 eV: the plateau is narrower around E_F = 0.",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "rashba",
+            "lam": 0.2,
+            "label": "Rashba"
+          },
+          {
+            "kind": "exchange",
+            "energy": 0.1,
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "label": "exchange"
+          }
+        ],
+        "calculator": "geometric.ahc"
+      }
+    }
+  ]
+}

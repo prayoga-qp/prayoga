@@ -1,0 +1,79 @@
+{
+  "id": "ceria-f",
+  "order": 8,
+  "name": "Ceria-f",
+  "material": "Cerium dioxide (CeO₂) - fluorite",
+  "speciality": [
+    "Quantum ESPRESSO files",
+    "f orbitals",
+    "Two elements (Ce d f, O p)",
+    "Empty 4f band in the gap",
+    "Default starting values (DFT band centres)"
+  ],
+  "summary": "An insulator with an empty, narrow 4f band between the O 2p valence band and the Ce 5d conduction band.",
+  "code": "espresso",
+  "files": {
+    "qe_xml": "qe_bands.xml",
+    "qe_bands_in": "qe_bands.in",
+    "qe_scf": "qe_scf.out",
+    "qe_projwfc": "qe_projwfc_up"
+  },
+  "seed": "ceo2",
+  "cfg": {
+    "orbital_config": {
+      "Ce": [
+        "d",
+        "f"
+      ],
+      "O": [
+        "p"
+      ]
+    },
+    "magnetic_orbitals": {},
+    "n_bands_below": 6,
+    "n_bands_above": 7,
+    "n_neighbors": 3,
+    "symprec": 0.001,
+    "fit_eta": false,
+    "fixed_eta": 2.5,
+    "include_soc": false,
+    "non_orthogonal": false,
+    "model_states_only": false,
+    "tb_nelect": null
+  },
+  "opts": {
+    "method": "ls",
+    "n_starts": 8,
+    "refine_max_nfev": 300,
+    "seed": 0
+  },
+  "start_set": "default",
+  "export_kmesh": [
+    8,
+    8,
+    8
+  ],
+  "properties_continue": {
+    "what": "bands with s / p / d / f weights and the projected DOS of the empty 4f band",
+    "calculations": [
+      {
+        "calculator": "electronic.bands",
+        "inputs": {
+          "weights": "l"
+        }
+      },
+      {
+        "calculator": "electronic.dos",
+        "inputs": {
+          "projections": "l"
+        }
+      }
+    ]
+  },
+  "steps": {
+    "dft": "The four Quantum ESPRESSO files are already chosen: press Read the DFT data, then colour the bands by element or orbital family.",
+    "setup": "Ce d, f and O p; the 6 O 2p bands and 7 bands above (the 4f band); starting values from the DFT band centres: press Run fit (a few minutes).",
+    "result": "About 125 meV; the flat 4f band in the gap is reproduced. Next: properties.",
+    "properties": "Export the Wannier files for other codes (the band check runs on them); then Continue in Properties: bands with s / p / d / f weights and the projected DOS of the empty 4f band."
+  }
+}

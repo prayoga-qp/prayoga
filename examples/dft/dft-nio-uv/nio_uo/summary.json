@@ -1,0 +1,231 @@
+{
+ "job_id": "206a9f9c742a4693bf110f4eb99b3108",
+ "seed": "nio_uo",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 14.6556,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 3.793182,
+  "kpoints_path": 151,
+  "bands": 38,
+  "electrons": 48.0,
+  "lsda": true,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 142.2,
+  "steps": {
+   "scf": {
+    "seconds": 121.4,
+    "returncode": 0,
+    "iterations": 17
+   },
+   "bands": {
+    "seconds": 17.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 3.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 24,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": false,
+  "vbm_point": 79,
+  "cbm_point": 128,
+  "total_magnetization": -0.0,
+  "absolute_magnetization": 3.74,
+  "site_moments": [
+   1.7443,
+   -1.7443,
+   0.0,
+   0.0
+  ],
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -10467.502493,
+  "surface": null,
+  "scf_from": null,
+  "spin_texture": null,
+  "recipe": "NiO (AFM-II), DFT+U: U(Ni 3d) 7.6, U(O 2p) 3.0 eV",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "nio_uo",
+  "hubbard_moments": {
+   "definition": "Tr[n(up)] - Tr[n(down)] of the atom's Hubbard occupation matrix, on the recipe's Hubbard projectors (ortho-atomic), as pw.x prints it (\"Atomic magnetic moment for atom\"). site_moments are pw.x's sphere-integrated moments (radius R); papers on DFT+U(+V) usually quote this projected one",
+   "projector": "ortho-atomic",
+   "atoms": [
+    {
+     "atom": 1,
+     "up": 4.9762,
+     "down": 3.19463,
+     "total": 8.17082,
+     "moment": 1.78157,
+     "label": "Ni1"
+    },
+    {
+     "atom": 2,
+     "up": 3.19463,
+     "down": 4.9762,
+     "total": 8.17082,
+     "moment": -1.78157,
+     "label": "Ni2"
+    },
+    {
+     "atom": 3,
+     "up": 2.41652,
+     "down": 2.41652,
+     "total": 4.83304,
+     "moment": 0.0,
+     "label": "O"
+    },
+    {
+     "atom": 4,
+     "up": 2.41652,
+     "down": 2.41652,
+     "total": 4.83304,
+     "moment": 0.0,
+     "label": "O"
+    }
+   ]
+  }
+ },
+ "meta": {
+  "formula": "NiO",
+  "spacegroup": "Fm-3m",
+  "efermi": 14.6556,
+  "nelect": 48.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Ni",
+    "Z": 28,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Ni",
+    "Z": 28,
+    "frac": [
+     0.5,
+     0.0,
+     0.5
+    ]
+   },
+   {
+    "symbol": "O",
+    "Z": 8,
+    "frac": [
+     0.25,
+     0.5,
+     0.25
+    ]
+   },
+   {
+    "symbol": "O",
+    "Z": 8,
+    "frac": [
+     0.75,
+     0.5,
+     0.75
+    ]
+   }
+  ],
+  "elements": [
+   "Ni",
+   "O"
+  ],
+  "lattice": [
+   [
+    -2.0885,
+    2.0885,
+    0.0
+   ],
+   [
+    0.0,
+    -2.0885,
+    2.0885
+   ],
+   [
+    2.0885,
+    2.0885,
+    4.177
+   ]
+  ],
+  "nk": 151,
+  "nbands": 38,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.9535850250162086,
+  "projected_shells": {
+   "Ni": [
+    "3D",
+    "3P",
+    "3S",
+    "4P",
+    "4S"
+   ],
+   "O": [
+    "2P",
+    "2S"
+   ]
+  },
+  "moments": [
+   1.7443,
+   -1.7443,
+   0.0,
+   0.0
+  ],
+  "jm_cols": null,
+  "magnetism": {
+   "magnetic": true,
+   "sites": [
+    0,
+    1
+   ],
+   "net": 0.0,
+   "min": 1.7443,
+   "max": 1.7443,
+   "elements": [
+    "Ni"
+   ],
+   "kind": "compensated",
+   "text": "compensated (site moments \u00b11.74 \u03bcB, net 0.00)"
+  }
+ },
+ "warnings": []
+}

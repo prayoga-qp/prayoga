@@ -1,0 +1,419 @@
+# The release of PRAYOGA (docs/RELEASING.md): the Python distributions on PyPI (prayoga-core, prayoga, prayoga-wb) by
+# trusted publishing, the container images on ghcr.io (prayoga-server, prayoga-qe-worker, prayoga-web) and the GitHub
+# release with its notes.
+#
+# * A tag vX.Y.Z pushed in prayoga-qp/prayoga is the real release. The files must already carry X.Y.Z
+#   (python tools/release/version.py set X.Y.Z, committed), docs/RELEASE_NOTES.md must have its dated section, the
+#   public pages no placeholder (PRAYOGA_RELEASE=1), the tag must be on main, and its code must have passed the
+#   Tests workflow (tests.yml: a successful run for the tagged commit, or the record of a pull request that tested the
+#   same tree) - this workflow does not run the full tests itself. PyPI publishing waits for the approval of the
+#   "pypi" environment (its required reviewers), after the smoke tests passed.
+# * "Run workflow" (any repository, any branch) is a dry run: the version given (e.g. 1.0.0rc1) is written into the
+#   files on the runner only, nothing is committed. publish = testpypi uploads to test.pypi.org (environments
+#   "testpypi-core", "testpypi-meta", "testpypi-wb": one per project); images = push pushes the images to ghcr.io/<owner>/ under that version only (never latest).
+#
+# Order: verify -> build (sdists + wheels, checked) -> smoke tests (fresh venvs, Linux and Windows, Python 3.11, 3.12
+# and 3.13) -> PyPI / TestPyPI -> install from the index and smoke-test again; images after the publishing; then the
+# GitHub release (real releases only).
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version of the dry run (PEP 440, e.g. 1.0.0rc1 or 1.0.0.dev3), written into the files on the runner only"
+        required: true
+      publish:
+        description: "Upload the distributions to test.pypi.org?"
+        type: choice
+        options: [none, testpypi]
+        default: none
+      images:
+        description: "Build the images only, or also push them to ghcr.io/<owner>/ (tagged with the version only)"
+        type: choice
+        options: [build, push]
+        default: build
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUTF8: "1"
+  MPLBACKEND: Agg
+  RELEASE_REPOSITORY: prayoga-qp/prayoga        # the only repository a real release runs in
+
+jobs:
+  verify:
+    name: version, notes, public pages, tested
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      actions: read                            # the Tests runs and their records of the tested code
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      real: ${{ steps.v.outputs.real }}
+      prerelease: ${{ steps.v.outputs.prerelease }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0                       # the tag must be on main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - id: v
+        name: The release's version
+        env:
+          EVENT: ${{ github.event_name }}
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          if [ "$EVENT" = push ]; then
+            if [ "$GITHUB_REPOSITORY" != "$RELEASE_REPOSITORY" ]; then
+              echo "::error::a tag releases only in $RELEASE_REPOSITORY (this is $GITHUB_REPOSITORY): use Run workflow for a dry run"; exit 1
+            fi
+            version=$(python tools/release/version.py --tag "$GITHUB_REF_NAME")
+            git merge-base --is-ancestor "$GITHUB_SHA" origin/main \
+              || { echo "::error::the tag $GITHUB_REF_NAME is not on main"; exit 1; }
+            real=true
+          else
+            version=$(python tools/release/version.py set "$INPUT_VERSION")
+            real=false
+          fi
+          case "$version" in *a*|*b*|*rc*|*dev*) pre=true ;; *) pre=false ;; esac
+          echo "version=$version" >> "$GITHUB_OUTPUT"; echo "real=$real" >> "$GITHUB_OUTPUT"
+          echo "prerelease=$pre" >> "$GITHUB_OUTPUT"
+          echo "### PRAYOGA $version ($([ $real = true ] && echo release || echo dry run)$([ $pre = true ] && echo ', pre-release'))" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Release notes
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          REAL: ${{ steps.v.outputs.real }}
+        run: |
+          if [ "$REAL" = true ]; then python tools/release/notes.py "$VERSION" --strict > notes.md
+          else python tools/release/notes.py "$VERSION" > notes.md; fi
+          cat notes.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Public pages without placeholders (PRAYOGA_RELEASE=1)
+        env:
+          REAL: ${{ steps.v.outputs.real }}
+          PRAYOGA_RELEASE: "1"
+        run: |
+          python -m pip install -q pytest
+          if ! python -m pytest -q tests/test_public_pages.py -k "placeholders_for_a_release"; then
+            if [ "$REAL" = true ]; then exit 1; fi
+            echo "::warning::the public pages still have placeholders (a real release stops here)"
+          fi
+
+      - name: The code passed the Tests workflow
+        # The full tests run in tests.yml (each pull request, each push to main), not here. A release goes out only
+        # for code they passed: a successful Tests run for this very commit (a run of main that found the tree
+        # already tested in its pull request skips its jobs and still succeeds), or the "tests-passed-<tree>"
+        # record of a pull request that tested the same tree. A dry run only warns.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REAL: ${{ steps.v.outputs.real }}
+        run: |
+          tree=$(git rev-parse 'HEAD^{tree}')
+          runs=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/tests.yml/runs?head_sha=$GITHUB_SHA&status=success&per_page=1" \
+                   --jq '.total_count' 2>/dev/null || echo 0)
+          records=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=tests-passed-$tree&per_page=20" \
+                      --jq '[.artifacts[] | select(.expired | not)] | length' 2>/dev/null || echo 0)
+          if [ "${runs:-0}" != "0" ] || [ "${records:-0}" != "0" ]; then
+            echo "Tested: commit \`$GITHUB_SHA\` (tree \`$tree\`): $runs successful Tests run(s), $records pull-request record(s)." >> "$GITHUB_STEP_SUMMARY"
+          else
+            msg="the Tests workflow has not passed for commit $GITHUB_SHA (tree $tree): wait for the Tests run of main (or start Tests on this commit with Run workflow), then re-run this workflow"
+            if [ "$REAL" = true ]; then echo "::error::$msg"; exit 1; fi
+            echo "::warning::$msg (a real release stops here)"
+          fi
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: release-notes
+          path: notes.md
+
+  build:
+    name: build and check the distributions
+    needs: verify
+    runs-on: ubuntu-22.04
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Version (a dry run writes it on the runner)
+        if: needs.verify.outputs.real != 'true'
+        run: python tools/release/version.py set "$VERSION"
+
+      - name: Build prayoga-core, prayoga and prayoga-wb (sdist + wheel each)
+        run: |
+          python -m pip install -q build twine
+          for d in . packaging/meta-prayoga wbdriver; do python -m build -o dist "$d"; done
+          ls -l dist
+
+      - name: Check them (twine; tools/release/check_dists.py - no git dependency, versions, licences, contents)
+        run: |
+          python -m twine check --strict dist/*
+          python tools/release/check_dists.py dist --version "$VERSION"
+          (cd dist && sha256sum * > ../SHA256SUMS) && cat SHA256SUMS
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: dists
+          path: dist/
+      - uses: actions/upload-artifact@v6
+        with:
+          name: sha256sums
+          path: SHA256SUMS
+
+  smoke:
+    name: smoke test (${{ matrix.os }}, Python ${{ matrix.python }})
+    needs: [verify, build]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+        python: ["3.11", "3.12", "3.13"]
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+    steps:
+      - uses: actions/checkout@v5             # tools/release and examples/ only: nothing is imported from here
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: dists
+          path: ${{ runner.temp }}/dist
+
+      # the release's wheels; every dependency, SKFitter included, from PyPI - never from git
+      - name: Install the release into a fresh virtual environment
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m venv venv
+          if [ -x venv/Scripts/python.exe ]; then PY="$PWD/venv/Scripts/python.exe"; else PY="$PWD/venv/bin/python"; fi
+          echo "PY=$PY" >> "$GITHUB_ENV"
+          "$PY" -m pip install -q --upgrade pip
+          "$PY" -m pip install --only-binary prayoga-core,prayoga,prayoga-wb --find-links dist \
+            "prayoga==$VERSION" "prayoga-wb==$VERSION"
+          "$PY" -m pip list
+
+      - name: Smoke test
+        working-directory: ${{ runner.temp }}
+        run: '"$PY" -I "$GITHUB_WORKSPACE/tools/release/smoke_test.py" --version "$VERSION" --repo "$GITHUB_WORKSPACE"'
+
+  publish-pypi:
+    name: publish to PyPI
+    needs: [verify, smoke]
+    # second guard, independent of verify: only a tag push in the release repository (verify already stops elsewhere)
+    if: >-
+      needs.verify.outputs.real == 'true' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+      && github.repository == 'prayoga-qp/prayoga'
+    runs-on: ubuntu-22.04
+    environment:
+      name: pypi
+      url: https://pypi.org/project/prayoga/${{ needs.verify.outputs.version }}/
+    permissions:
+      id-token: write                          # trusted publishing: no token is stored anywhere
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: dists
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+
+  # One environment per package: TestPyPI keeps at most one pending trusted publisher per (owner, repository,
+  # workflow, environment), so the three projects need three environments there. PyPI keeps one (pypi).
+  publish-testpypi:
+    name: publish ${{ matrix.project }} to TestPyPI (dry run)
+    needs: [verify, smoke]
+    if: needs.verify.outputs.real != 'true' && inputs.publish == 'testpypi'
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {project: prayoga-core, environment: testpypi-core, files: "prayoga_core-*"}
+          - {project: prayoga, environment: testpypi-meta, files: "prayoga-[0-9]*"}
+          - {project: prayoga-wb, environment: testpypi-wb, files: "prayoga_wb-*"}
+    environment:
+      name: ${{ matrix.environment }}
+      url: https://test.pypi.org/project/${{ matrix.project }}/${{ needs.verify.outputs.version }}/
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: dists
+          path: all
+      - name: This project's two files (sdist and wheel) only
+        env:
+          FILES: ${{ matrix.files }}
+        run: |
+          mkdir dist && cp all/$FILES dist/ && ls -l dist
+          [ "$(ls dist | wc -l)" = 2 ] || { echo "::error::want 2 files for ${{ matrix.project }}"; exit 1; }
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+          repository-url: https://test.pypi.org/legacy/
+
+  from-index:
+    name: install from the index and smoke-test (${{ matrix.os }})
+    needs: [verify, publish-pypi, publish-testpypi]
+    if: ${{ !cancelled() && (needs.publish-pypi.result == 'success' || needs.publish-testpypi.result == 'success') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest]
+    defaults:
+      run:
+        shell: bash
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      TESTPYPI: ${{ needs.publish-testpypi.result == 'success' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      # TestPyPI holds PRAYOGA's distributions only: the dependencies come from PyPI (--extra-index-url)
+      - name: Install prayoga and prayoga-wb from the index (retries while the index catches up)
+        working-directory: ${{ runner.temp }}
+        run: |
+          python -m venv venv
+          if [ -x venv/Scripts/python.exe ]; then PY="$PWD/venv/Scripts/python.exe"; else PY="$PWD/venv/bin/python"; fi
+          echo "PY=$PY" >> "$GITHUB_ENV"
+          idx=(); if [ "$TESTPYPI" = true ]; then idx=(--index-url https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/); fi
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            "$PY" -m pip install -q --no-cache-dir "${idx[@]}" "prayoga==$VERSION" "prayoga-wb==$VERSION" && break
+            [ $i = 10 ] && exit 1; echo "not on the index yet ($i): waiting 60 s"; sleep 60
+          done
+      - name: Smoke test
+        working-directory: ${{ runner.temp }}
+        run: '"$PY" -I "$GITHUB_WORKSPACE/tools/release/smoke_test.py" --version "$VERSION" --repo "$GITHUB_WORKSPACE"'
+
+  images:
+    name: image ${{ matrix.image }}
+    needs: [verify, smoke, publish-pypi, publish-testpypi]
+    if: >-
+      ${{ !cancelled() && needs.smoke.result == 'success' && needs.publish-testpypi.result != 'failure'
+      && (needs.verify.outputs.real != 'true' || needs.publish-pypi.result == 'success') }}
+    runs-on: ubuntu-22.04
+    timeout-minutes: 200                       # the QE worker compiles Quantum ESPRESSO, libxc and Wannier90
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {image: prayoga-server, file: server/Dockerfile, target: server}
+          - {image: prayoga-qe-worker, file: server/Dockerfile, target: qe-worker}
+          - {image: prayoga-web, file: web/Dockerfile, target: ""}
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      REAL: ${{ needs.verify.outputs.real }}
+      PRE: ${{ needs.verify.outputs.prerelease }}
+      PUSH: ${{ needs.verify.outputs.real == 'true' || inputs.images == 'push' }}
+      IMAGE: ${{ matrix.image }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Version (a dry run writes it on the runner)
+        if: needs.verify.outputs.real != 'true'
+        run: python3 tools/release/version.py set "$VERSION"
+
+      - name: Build
+        env:
+          FILE: ${{ matrix.file }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          owner=$(echo "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          [ "$REAL" = true ] && owner=prayoga-qp
+          ref="ghcr.io/$owner/$IMAGE"
+          echo "REF=$ref" >> "$GITHUB_ENV"
+          docker build -f "$FILE" ${TARGET:+--target "$TARGET"} -t "$IMAGE:release" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "org.opencontainers.image.created=$(date -u +%Y-%m-%dT%H:%M:%SZ)" .
+
+      - name: Check the image
+        run: |
+          case "$IMAGE" in
+            prayoga-server|prayoga-qe-worker)
+              docker run --rm "$IMAGE:release" pip freeze --all > image-freeze.txt
+              python3 tools/release/lock.py check image-freeze.txt
+              docker run --rm "$IMAGE:release" python -c "import importlib.metadata as m, prayoga_server as s; \
+                v = [m.version('prayoga-core'), m.version('prayoga-wb'), s.__version__]; print(v); assert set(v) == {'$VERSION'}, v"
+              docker run --rm "$IMAGE:release" python -c "from kwant.solvers import default; \
+                s = default.smodule.__name__; print('Kwant solver:', s); assert s.endswith('mumps'), s"
+              docker run --rm "$IMAGE:release" python -m prayoga_wb status
+              if [ "$IMAGE" = prayoga-qe-worker ]; then
+                docker run --rm "$IMAGE:release" sh -c "pw.x -h </dev/null >/dev/null 2>&1; ls /opt/qe/bin/pw.x /opt/qe/bin/wannier90.x /opt/qe/bin/postw90.x"
+              fi ;;
+            prayoga-web)
+              docker run --rm "$IMAGE:release" sh -c "ls /srv/web/index.html /usr/share/doc/prayoga/LICENSE && caddy version" ;;
+          esac
+          docker image inspect "$IMAGE:release" --format '{{json .Config.Labels}}'
+
+      - name: Log in to ghcr.io
+        if: env.PUSH == 'true'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push (X.Y.Z; a real release that is not a pre-release also X.Y and latest)
+        if: env.PUSH == 'true'
+        run: |
+          tags=("$VERSION")
+          if [ "$REAL" = true ] && [ "$PRE" != true ]; then tags+=("${VERSION%.*}" latest); fi
+          for t in "${tags[@]}"; do
+            docker tag "$IMAGE:release" "$REF:$t" && docker push "$REF:$t"
+            echo "pushed $REF:$t" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+
+  github-release:
+    name: GitHub release
+    needs: [verify, publish-pypi, from-index, images]
+    if: needs.verify.outputs.real == 'true'
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.verify.outputs.version }}
+      PRE: ${{ needs.verify.outputs.prerelease }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: release
+          merge-multiple: true
+      - name: Create the release (notes, distributions, SHA256SUMS); Zenodo archives it from here
+        run: |
+          ls -l release
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "PRAYOGA $VERSION" --notes-file release/notes.md $([ "$PRE" = true ] && echo --prerelease) \
+            release/*.whl release/*.tar.gz release/SHA256SUMS

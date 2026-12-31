@@ -1,0 +1,92 @@
+{
+ "id": "negf-zigzag-magnetism",
+ "order": 5,
+ "name": "Zigzag-Edge-Magnetism",
+ "material": "Zigzag graphene ribbon, 8 chains",
+ "speciality": [
+  "Hubbard U",
+  "Antiferromagnetic edges",
+  "Spin-resolved T"
+ ],
+ "summary": "Mean-field Hubbard U = |t| makes each zigzag edge ferromagnetic, the two edges opposite: moments of ±0.27 μB and a gap at E_F.",
+ "seed": "graphene_pz",
+ "model": "graphene_pz_model.json",
+ "model_source": "Textbook p_z graphene, t = −2.7 eV (not a fit)",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 6,
+   "cells": {
+    "1": 8,
+    "2": 1
+   },
+   "lead_cells": 1,
+   "supercell": null
+  },
+  "calc": "scf",
+  "form": {
+   "name": "U = 2.7 eV",
+   "energies": {
+    "min": -1,
+    "max": 1,
+    "n": 201
+   }
+  },
+  "electrostatics": {
+   "temperature_K": 300,
+   "mu": 0,
+   "poisson": false,
+   "hubbard": {
+    "enabled": true,
+    "U": {
+     "C": 2.7
+    },
+    "seed": "auto",
+    "lead_magnetism": true
+   }
+  }
+ },
+ "expect": "Edge moments ±0.27 μB, total 0; a gap in T(E) from −0.22 to 0.22 eV; T↑ = T↓.",
+ "steps": {
+  "gates": "Magnetism only: Hubbard U = 2.7 eV on C, automatic (staggered) start, magnetic leads; electrostatics off.",
+  "calc": "Self-consistent run: look at the moments map and T(E) per spin against the flat band."
+ },
+ "tries": [
+  {
+   "id": "smallU",
+   "title": "U = 1.35 eV",
+   "about": "Half the U: smaller moments (about 0.22 μB) and a smaller gap.",
+   "change": {
+    "memory": {
+     "electrostatics": {
+      "hubbard": {
+       "U": {
+        "C": 1.35
+       }
+      }
+     },
+     "form": {
+      "name": "U = 1.35 eV"
+     }
+    }
+   }
+  },
+  {
+   "id": "ferro",
+   "title": "Ferromagnetic start",
+   "about": "Parallel edges: another mean-field solution - a metal, with different T for the two spins.",
+   "change": {
+    "memory": {
+     "electrostatics": {
+      "hubbard": {
+       "seed": "ferro"
+      }
+     },
+     "form": {
+      "name": "U = 2.7 eV, ferromagnetic"
+     }
+    }
+   }
+  }
+ ]
+}

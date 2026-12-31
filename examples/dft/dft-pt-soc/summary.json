@@ -1,0 +1,106 @@
+{
+ "job_id": "06ac840b51974d85bb1c16b97d74044a",
+ "seed": "pt_soc",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 23.1863,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0,
+  "kpoints_path": 201,
+  "bands": 30,
+  "electrons": 18,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 148.8,
+  "steps": {
+   "scf": {
+    "seconds": 75.1,
+    "returncode": 0,
+    "iterations": 9
+   },
+   "bands": {
+    "seconds": 70.1,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 3.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": true,
+  "vbm_point": 121,
+  "cbm_point": 75,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "recipe": "Pt fcc, spin-orbit (paper)",
+  "template": null,
+  "pdos_files": 0
+ },
+ "meta": {
+  "formula": "Pt",
+  "spacegroup": "Fm-3m",
+  "efermi": 23.1863,
+  "nelect": 18,
+  "soc": true,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "elements": [
+   "Pt"
+  ],
+  "lattice": [
+   [
+    0,
+    1.971575,
+    1.971575
+   ],
+   [
+    1.971575,
+    0,
+    1.971575
+   ],
+   [
+    1.971575,
+    1.971575,
+    0
+   ]
+  ],
+  "nk": 201,
+  "nbands": 30,
+  "orbital_names": [
+   "s",
+   "p",
+   "d"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1
+   ],
+   "d": [
+    2
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.788228104235735
+ },
+ "warnings": []
+}

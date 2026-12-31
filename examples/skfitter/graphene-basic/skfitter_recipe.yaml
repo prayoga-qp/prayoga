@@ -1,0 +1,74 @@
+# examples/skfitter/graphene-basic: the illustrative project as an SKFitter recipe. Made by
+# tools/skfitter_examples/make_references.py recipes from example.json and reference_report.json - run
+# that again rather than editing this file.
+format: prayoga-skfitter-recipe
+version: 1
+name: Graphene-Basic
+description: 'The whole workflow on the simplest case: VASP bands of graphene fitted with one pz orbital per atom.'
+seed: graphene
+source:
+  code: vasp
+  files:
+    vasprun: vasprun.xml
+    kpoints: KPOINTS
+  sha256:
+    vasprun: 9fd1bc6c771c6fd278c95f2718b1978cbc9f250363b8f7c5ff08fa8b40fe5213
+    kpoints: 467a9aeb23dd61e03c6ffd69f10349a38879e0bb821abc714249931b8b92c4b2
+model:
+  orbitals:
+    C: [pz]
+  magnetic_orbitals: {}
+  bands_below: 1
+  bands_above: 1
+  neighbours: 3
+  hopping: decay
+  soc: false
+  overlap: true
+  electrons: null
+  fit_eta: true
+  eta: 2.5
+  symprec: 0.001
+  model_states_only: true
+fit:
+  method: ls
+  starts: 8
+  refine_max_nfev: 300
+  seed: 0
+start:
+  set: harrison
+checks:
+- quantity: errors_meV.rmse
+  value: 46.9
+  abs: 7.03
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: errors_meV.symmetry_points
+  value: 12.81
+  abs: 5.0
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: errors_meV.near_fermi
+  value: 5.04
+  abs: 5.0
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: errors_meV.near_fermi_1eV
+  value: 15.37
+  abs: 5.0
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: edges_eV.tb.gap
+  value: 0.0464
+  abs: 0.05
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)
+- quantity: edges_eV.dft.gap
+  value: 0.0465
+  abs: 0.001
+  kind: regression
+  source: the DFT data (reference_report.json)
+- quantity: n_params
+  value: 5.0
+  abs: 0.5
+  kind: regression
+  source: reference fit of the web's jobs (reference_report.json, SKFitter 1.1.3)

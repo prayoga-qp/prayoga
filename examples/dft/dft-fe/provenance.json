@@ -1,0 +1,333 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-05T10:14:22+00:00",
+ "job": {
+  "id": "08d9e3700de74ea898a8e9d032e6543c",
+  "kind": "dft.qe",
+  "project_id": "48a4dbcbf85d4a148b398216741435a7",
+  "created": "2026-10-05T10:11:29Z",
+  "started": "2026-10-05T10:11:29Z",
+  "seed": "g6_fe",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc",
+   "dos",
+   "dos_projwfc"
+  ],
+  "nprocs": 4,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "4"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "Fe (bcc, ferromagnetic)",
+  "description": "From G-6 pilot (experimental lattice): Fe, space group Im-3m (229), 1 atoms in the standard primitive cell.",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Fe",
+    "element": "Fe",
+    "mass": 55.845,
+    "pseudo": "Fe.pbe-spn-kjpaw_psl.0.2.1.UPF",
+    "starting_magnetization": 0.5,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      -1.43325,
+      1.43325,
+      1.43325
+     ],
+     [
+      1.43325,
+      -1.43325,
+      1.43325
+     ],
+     [
+      1.43325,
+      1.43325,
+      -1.43325
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Fe",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "spin": "collinear",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 90,
+   "ecutrho": 1080
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.01
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    16,
+    16,
+    16
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": null,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 32,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.5,
+       -0.5,
+       0.5
+      ],
+      "n": 23,
+      "label": "H"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.5
+      ],
+      "n": 23,
+      "label": "N"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 28,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.25,
+       0.25,
+       0.25
+      ],
+      "n": 28,
+      "label": "P"
+     },
+     {
+      "k": [
+       0.5,
+       -0.5,
+       0.5
+      ],
+      "n": 1,
+      "label": "H"
+     },
+     {
+      "k": [
+       0.25,
+       0.25,
+       0.25
+      ],
+      "n": 16,
+      "label": "P"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.5
+      ],
+      "n": 1,
+      "label": "N"
+     }
+    ]
+   },
+   "conv_thr": null,
+   "diago_full_acc": null
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": {
+   "kmesh": null,
+   "kspacing": 0.1,
+   "degauss": 0.01,
+   "deltae": 0.02
+  },
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Fe",
+   "element": "Fe",
+   "file": "Fe.pbe-spn-kjpaw_psl.0.2.1.UPF",
+   "md5": "e86618425769142926afa95317d90200",
+   "size": 1935534,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBX PBC",
+   "relativistic": "scalar",
+   "pseudo_type": "PAW"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 4,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "4"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 34.2,
+    "returncode": 0,
+    "iterations": 15
+   },
+   "bands": {
+    "seconds": 22.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 3.0,
+    "returncode": 0
+   },
+   "dos": {
+    "seconds": 107.9,
+    "returncode": 0
+   },
+   "dos_projwfc": {
+    "seconds": 5.0,
+    "returncode": 0
+   }
+  },
+  "seconds": 172.8,
+  "fermi_energy_eV": 17.4585,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 152,
+  "bands": 17,
+  "electrons": 16.0,
+  "lsda": true,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [],
+  "dos": {
+   "points": 6787,
+   "emin_eV": -71.012,
+   "emax_eV": 64.708,
+   "spin": true,
+   "projections": [
+    "Fe-s",
+    "Fe-p",
+    "Fe-d"
+   ],
+   "kmesh": [
+    31,
+    31,
+    31
+   ],
+   "degauss_Ry": 0.01
+  },
+  "gap_direct": false,
+  "total_magnetization": 2.25,
+  "absolute_magnetization": 2.37,
+  "site_moments": [
+   2.3009
+  ]
+ },
+ "files": {
+  "qe_bands.xml": "b82fe0a9d17e4c08b24e5dbde4468313",
+  "qe_bands.in": "09da2332bf9249aba20ea12f6f78faef",
+  "qe_scf.out": "ee474983b12a4613a1c1605610a84034",
+  "qe_projwfc_up": "6da67fadd0db4a23a5269e30b7583ee1",
+  "qe_projwfc_down": "b461b189b4e24bffaebc516c5065970f",
+  "qe_dos.json": "52599ff23d134b06a1b0211e9cf702cf"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

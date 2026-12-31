@@ -1,0 +1,145 @@
+{
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 9.1189,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.31602,
+  "kpoints_path": 61,
+  "bands": 174,
+  "electrons": 78.0,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 8023.0,
+  "steps": {
+   "scf": {
+    "seconds": 3330.9,
+    "returncode": 0,
+    "iterations": 10
+   },
+   "bands": {
+    "seconds": 4674.9,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 17.1,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands: pw.x reported 1 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": false,
+  "vbm_point": 33,
+  "cbm_point": 31,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "recipe": "Bi2Se3 (spin-orbit)",
+  "template": null,
+  "pdos_files": 0
+ },
+ "meta": {
+  "formula": "Bi2Se3",
+  "spacegroup": "R-3m",
+  "efermi": 9.1189,
+  "nelect": 78.0,
+  "soc": true,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Bi",
+    "Z": 83,
+    "frac": [
+     0.40080000000000016,
+     0.40080000000000016,
+     0.4008
+    ]
+   },
+   {
+    "symbol": "Bi",
+    "Z": 83,
+    "frac": [
+     0.5992000000000004,
+     0.5992000000000004,
+     0.5992
+    ]
+   },
+   {
+    "symbol": "Se",
+    "Z": 34,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Se",
+    "Z": 34,
+    "frac": [
+     0.21169999999999992,
+     0.2117,
+     0.21169999999999994
+    ]
+   },
+   {
+    "symbol": "Se",
+    "Z": 34,
+    "frac": [
+     0.7883000000000002,
+     0.7883000000000004,
+     0.7883
+    ]
+   }
+  ],
+  "elements": [
+   "Bi",
+   "Se"
+  ],
+  "lattice": [
+   [
+    9.619966690199998,
+    -2.0714999463,
+    0.0
+   ],
+   [
+    9.619966690199998,
+    2.0714999463,
+    0.0
+   ],
+   [
+    9.173903604299998,
+    0.0,
+    3.5601072746000004
+   ]
+  ],
+  "nk": 61,
+  "nbands": 174,
+  "orbital_names": [
+   "s",
+   "p",
+   "d"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1
+   ],
+   "d": [
+    2
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 9.840471083646273
+ },
+ "warnings": [
+  "Quantum ESPRESSO: bands: pw.x reported 1 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+ ]
+}

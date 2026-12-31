@@ -1,0 +1,38 @@
+&CONTROL
+  calculation = 'bands'
+  prefix = 's_pt111_o_ref_o'
+  outdir = './qe_scratch'
+  pseudo_dir = './qe_pseudo'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 2
+  ntyp = 1
+  nspin = 2
+  starting_magnetization(1) = 0.5
+  ecutwfc = 50.0
+  ecutrho = 400.0
+  nbnd = 12
+  occupations = 'smearing'
+  smearing = 'gaussian'
+  degauss = 0.005
+  tot_magnetization = 2.0
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.3
+/
+ATOMIC_SPECIES
+  O 15.999 O.pbe-n-kjpaw_psl.0.1.UPF
+CELL_PARAMETERS angstrom
+  12.000000000000 0.000000000000 0.000000000000
+  0.000000000000 12.300000000000 0.000000000000
+  0.000000000000 0.000000000000 12.600000000000
+ATOMIC_POSITIONS crystal
+  O 0.500000000000 0.500000000000 0.452083333300
+  O 0.500000000000 0.500000000000 0.547916666700
+K_POINTS crystal_b
+2
+  0.000000000000 0.000000000000 0.000000000000 2 ! G
+  0.500000000000 0.000000000000 0.000000000000 1 ! X

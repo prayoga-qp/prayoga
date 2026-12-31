@@ -1,0 +1,79 @@
+{
+ "id": "negf-zigzag-iv",
+ "order": 3,
+ "name": "Zigzag-IV-Parity",
+ "material": "Zigzag graphene ribbon, 6 chains",
+ "speciality": [
+  "I–V",
+  "Linear potential drop",
+  "Selection rule"
+ ],
+ "summary": "With the bias dropping across the device, an even-width zigzag ribbon carries a quarter of the rigid-band current: π and π* states of opposite parity cannot couple.",
+ "seed": "graphene_pz",
+ "model": "graphene_pz_model.json",
+ "model_source": "Textbook p_z graphene, t = −2.7 eV (not a fit)",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 6,
+   "cells": {
+    "1": 6,
+    "2": 1
+   },
+   "lead_cells": 1,
+   "supercell": null
+  },
+  "calc": "iv",
+  "form": {
+   "name": "6 chains, linear drop",
+   "iv": {
+    "bias_min": -1,
+    "bias_max": 1,
+    "n": 11,
+    "mu": 0,
+    "temperature_K": 300,
+    "mode": "linear",
+    "dE": 0.005
+   }
+  }
+ },
+ "expect": "6 chains, linear drop: I(1 V) ≈ 19 μA, against ≈ 77 μA rigid band; 5 chains: ≈ 70 μA (no blocking).",
+ "steps": {
+  "device": "6 zigzag chains: an even width.",
+  "calc": "I–V with a linear drop (about 20 s). Compare with the rigid-band and odd-width variations."
+ },
+ "tries": [
+  {
+   "id": "odd",
+   "title": "Odd width (5 chains)",
+   "about": "No mirror selection rule: the current follows the rigid-band value.",
+   "change": {
+    "memory": {
+     "device": {
+      "cells": {
+       "1": 5
+      }
+     },
+     "form": {
+      "name": "5 chains, linear drop"
+     }
+    }
+   }
+  },
+  {
+   "id": "rigid",
+   "title": "Rigid band",
+   "about": "The same 6-chain ribbon with the bias only in the leads' Fermi levels: no blocking.",
+   "change": {
+    "memory": {
+     "form": {
+      "name": "6 chains, rigid band",
+      "iv": {
+       "mode": "rigid"
+      }
+     }
+    }
+   }
+  }
+ ]
+}

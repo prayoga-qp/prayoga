@@ -1,0 +1,131 @@
+{
+ "job_id": "8ae62eab533a4597b70453a9979b304b",
+ "seed": "t_tmd_soc_mos2",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 0.0891,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 1.711722,
+  "kpoints_path": 151,
+  "bands": 40,
+  "electrons": 26.0,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 229.9,
+  "steps": {
+   "scf": {
+    "seconds": 28.2,
+    "returncode": 0,
+    "iterations": 13
+   },
+   "bands": {
+    "seconds": 193.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 8.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 24,
+  "dos": null,
+  "gap_direct": true,
+  "band_overlap": false,
+  "vbm_point": 88,
+  "cbm_point": 88,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -2515.523333,
+  "surface": null,
+  "recipe": "MoS2 monolayer with spin-orbit coupling",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "t_tmd_soc_mos2"
+ },
+ "meta": {
+  "formula": "MoS2",
+  "spacegroup": "P-6m2",
+  "efermi": 0.0891,
+  "nelect": 26.0,
+  "soc": true,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Mo",
+    "Z": 42,
+    "frac": [
+     0.6666666667,
+     0.33333333330000003,
+     0.4999999999999998
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.3333333333,
+     0.6666666667000001,
+     0.5793
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.3333333333,
+     0.6666666667000001,
+     0.4206999999999999
+    ]
+   }
+  ],
+  "elements": [
+   "Mo",
+   "S"
+  ],
+  "lattice": [
+   [
+    3.16,
+    0.0,
+    0.0
+   ],
+   [
+    -1.58,
+    2.7366402759999997,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    20.000000000000004
+   ]
+  ],
+  "nk": 151,
+  "nbands": 40,
+  "orbital_names": [
+   "s",
+   "p",
+   "d"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1
+   ],
+   "d": [
+    2
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 3.16,
+  "moments": null
+ },
+ "warnings": []
+}

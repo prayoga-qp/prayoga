@@ -1,0 +1,25 @@
+{
+ "seconds": {
+  "dft": 28.8,
+  "wannier": 55.4
+ },
+ "dft_files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_density.zip"
+ ],
+ "wannier_files": [
+  "copper.chk.gz",
+  "copper.eig.gz",
+  "copper.win",
+  "copper.wout.gz",
+  "copper_band.dat.gz",
+  "copper_centres.xyz",
+  "copper_hr.dat.gz",
+  "copper_model.json.gz",
+  "copper_tb.dat.gz",
+  "copper_wsvec.dat.gz"
+ ]
+}

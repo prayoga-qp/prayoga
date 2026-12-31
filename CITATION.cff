@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Indian Institute of Technology Bombay
+cff-version: 1.2.0
+message: "If you use PRAYOGA, please cite it as below, and also the codes it runs for you (Quantum ESPRESSO, Wannier90, SKFitter, Kwant, WannierBerri): the References page of the web app lists them."
+title: "PRAYOGA: Platform for Research and Academia: Yoga of Gyana and Application"
+abstract: "A web platform and Python package for research and teaching in quantum materials and devices: density-functional calculations (Quantum ESPRESSO), Wannier functions, Slater-Koster tight-binding fits (SKFitter), materials properties and quantum transport (NEGF)."
+type: software
+version: 1.0.0
+# the v1.0.0 version DOI on Zenodo (tools/release/set_doi.py)
+doi: 10.5281/zenodo.25827351
+date-released: 2026-12-31
+license: AGPL-3.0-or-later
+repository-code: "https://github.com/prayoga-qp/prayoga"
+url: "https://prayoga-qp.in"
+authors:
+  - family-names: Kapila
+    given-names: Sundeep
+    affiliation: "Indian Institute of Technology Bombay"
+  - family-names: Muralidharan
+    given-names: Bhaskaran
+    affiliation: "Indian Institute of Technology Bombay"
+keywords:
+  - quantum materials
+  - quantum devices
+  - density functional theory
+  - Wannier functions
+  - tight binding
+  - Berry curvature
+  - quantum transport
+  - NEGF

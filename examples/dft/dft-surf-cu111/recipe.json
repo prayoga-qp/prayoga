@@ -1,0 +1,431 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "Cu(111) slab",
+ "description": "The (1 1 1) surface of Cu (Fm-3m): 9 atomic layers (Cu on top, Cu at the bottom), 1x1 in the plane, 20 Angstrom of vacuum, made by the surface builder.",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     2.5561203033,
+     -0.0,
+     0.0
+    ],
+    [
+     -1.2780601517,
+     2.2136651178,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     36.6965079047
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Cu",
+    1.0,
+    0.5,
+    0.2713453178
+   ],
+   [
+    "Cu",
+    0.3333333333,
+    0.1666666667,
+    0.328052061
+   ],
+   [
+    "Cu",
+    0.6666666667,
+    0.8333333333,
+    0.3851724425
+   ],
+   [
+    "Cu",
+    1.0,
+    0.5,
+    0.4425010071
+   ],
+   [
+    "Cu",
+    0.3333333333,
+    0.1666666667,
+    0.5
+   ],
+   [
+    "Cu",
+    0.6666666667,
+    0.8333333333,
+    0.5574989929
+   ],
+   [
+    "Cu",
+    1.0,
+    0.5,
+    0.6148275575
+   ],
+   [
+    "Cu",
+    0.3333333333,
+    0.1666666667,
+    0.671947939
+   ],
+   [
+    "Cu",
+    0.6666666667,
+    0.8333333333,
+    0.7286546822
+   ]
+  ]
+ },
+ "species": {
+  "Cu": {
+   "pseudo": "Cu.paw.z_11.ld1.psl.v1.0.0-low.upf"
+  }
+ },
+ "spin": "none",
+ "cutoffs": {
+  "ecutwfc": 90,
+  "ecutrho": 720
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "scf": {
+  "kmesh": [
+   15,
+   15,
+   1
+  ]
+ },
+ "bands": {
+  "nbnd": 58,
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     15,
+     "G"
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     8,
+     "M"
+    ],
+    [
+     0.3333333333,
+     0.3333333333,
+     0.0,
+     17,
+     "K"
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1,
+     "G"
+    ]
+   ]
+  },
+  "conv_thr": 9.9e-08,
+  "diago_full_acc": false
+ },
+ "electrons": {
+  "conv_thr": 1e-09
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "SSSP 1.3.0 PBE efficiency"
+ },
+ "surface": {
+  "kind": "slab",
+  "label": "(111) 1x1",
+  "host": "Cu (Fm-3m)",
+  "miller": [
+   1,
+   1,
+   1
+  ],
+  "miller_primitive": [
+   1,
+   1,
+   1
+  ],
+  "termination": 0,
+  "shift": 0.5,
+  "symmetric": true,
+  "stoichiometric": true,
+  "polar": null,
+  "top": "Cu",
+  "bottom": "Cu",
+  "supercell": [
+   [
+    1,
+    0
+   ],
+   [
+    0,
+    1
+   ]
+  ],
+  "cells": 1,
+  "layers": 9,
+  "layer_z_A": [
+   10.0,
+   12.0871,
+   14.1741,
+   16.2612,
+   18.3483,
+   20.4353,
+   22.5224,
+   24.6094,
+   26.6965
+  ],
+  "layer_atoms": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ]
+  ],
+  "top_layer": [
+   9
+  ],
+  "bottom_layer": [
+   1
+  ],
+  "fixed_layers": [
+   5
+  ],
+  "fix": "middle",
+  "area_A2": 5.65839,
+  "vacuum_A": 20.0,
+  "thickness_A": 16.6965,
+  "slab_z": [
+   0.272505,
+   0.727495
+  ],
+  "dipole": null,
+  "units": 9,
+  "bulk_cell": {
+   "vectors": [
+    [
+     2.5561203,
+     -0.0,
+     0.0
+    ],
+    [
+     -1.27806015,
+     2.21366512,
+     0.0
+    ],
+    [
+     -1.27806015,
+     -0.73788837,
+     2.08706349
+    ]
+   ],
+   "atoms": [
+    [
+     "Cu",
+     0.0,
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "atoms_total": 9,
+  "adsorbates": [],
+  "host_recipe": {
+   "format": "prayog-qe-recipe",
+   "version": 1,
+   "name": "Cu (Fm-3m)",
+   "structure": {
+    "lattice": {
+     "ibrav": 0,
+     "vectors": [
+      [
+       0.0,
+       1.80745,
+       1.80745
+      ],
+      [
+       1.80745,
+       0.0,
+       1.80745
+      ],
+      [
+       1.80745,
+       1.80745,
+       0.0
+      ]
+     ]
+    },
+    "positions": "crystal",
+    "atoms": [
+     [
+      "Cu",
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "species": {
+    "Cu": {
+     "pseudo": "Cu.paw.z_11.ld1.psl.v1.0.0-low.upf"
+    }
+   },
+   "spin": "none",
+   "cutoffs": {
+    "ecutwfc": 90,
+    "ecutrho": 720
+   },
+   "occupations": {
+    "kind": "smearing",
+    "smearing": "mv",
+    "degauss": 0.01
+   },
+   "scf": {
+    "kmesh": [
+     16,
+     16,
+     16
+    ]
+   },
+   "bands": {
+    "nbnd": "auto",
+    "path": {
+     "units": "crystal_b",
+     "points": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       23,
+       "G"
+      ],
+      [
+       0.5,
+       0.0,
+       0.5,
+       12,
+       "X"
+      ],
+      [
+       0.5,
+       0.25,
+       0.75,
+       8,
+       "W"
+      ],
+      [
+       0.375,
+       0.375,
+       0.75,
+       25,
+       "K"
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       20,
+       "G"
+      ],
+      [
+       0.5,
+       0.5,
+       0.5,
+       14,
+       "L"
+      ],
+      [
+       0.625,
+       0.25,
+       0.625,
+       8,
+       "U"
+      ],
+      [
+       0.5,
+       0.25,
+       0.75,
+       17,
+       "W"
+      ],
+      [
+       0.5,
+       0.5,
+       0.5,
+       14,
+       "L"
+      ],
+      [
+       0.375,
+       0.375,
+       0.75,
+       1,
+       "K"
+      ],
+      [
+       0.625,
+       0.25,
+       0.625,
+       8,
+       "U"
+      ],
+      [
+       0.5,
+       0.0,
+       0.5,
+       1,
+       "X"
+      ]
+     ]
+    }
+   },
+   "electrons": {
+    "conv_thr": 1e-09
+   },
+   "protocol": {
+    "name": "balanced",
+    "library": "SSSP 1.3.0 PBE efficiency"
+   }
+  }
+ }
+}

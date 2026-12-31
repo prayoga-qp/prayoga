@@ -1,0 +1,30 @@
+{
+ "format": "prayog-wannier-recipe",
+ "version": 1,
+ "seed": "graphene",
+ "mesh": [
+  18,
+  18,
+  1
+ ],
+ "projections": {
+  "C": [
+   "pz"
+  ]
+ },
+ "num_bands": 12,
+ "windows": {
+  "outer": [
+   -25.0,
+   15.0
+  ],
+  "frozen": [
+   -2.5,
+   2.5
+  ]
+ },
+ "iterations": {
+  "disentangle": 4000,
+  "localise": 1000
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 9.3322,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.803079,
+  "kpoints_path": 150,
+  "bands": 38,
+  "electrons": 52.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 68.4,
+  "steps": {
+   "scf": {
+    "seconds": 29.2,
+    "returncode": 0,
+    "iterations": 11
+   },
+   "bands": {
+    "seconds": 35.6,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 3.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": true,
+  "band_overlap": false,
+  "vbm_point": 58,
+  "cbm_point": 58,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "recipe": "ZnO (wurtzite)",
+  "template": null,
+  "pdos_files": 0
+ },
+ "meta": {
+  "formula": "ZnO",
+  "spacegroup": "P6_3mc",
+  "efermi": 9.3322,
+  "nelect": 52.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Zn",
+    "Z": 30,
+    "frac": [
+     0.33333333330000003,
+     0.6666666667,
+     0.0
+    ]
+   },
+   {
+    "symbol": "Zn",
+    "Z": 30,
+    "frac": [
+     0.6666666667,
+     0.33333333330000003,
+     0.5
+    ]
+   },
+   {
+    "symbol": "O",
+    "Z": 8,
+    "frac": [
+     0.33333333330000003,
+     0.6666666667,
+     0.38190000000000013
+    ]
+   },
+   {
+    "symbol": "O",
+    "Z": 8,
+    "frac": [
+     0.6666666667,
+     0.33333333330000003,
+     0.8819000000000001
+    ]
+   }
+  ],
+  "elements": [
+   "Zn",
+   "O"
+  ],
+  "lattice": [
+   [
+    1.6247999671000002,
+    -2.8142360951,
+    0.0
+   ],
+   [
+    1.6247999671000002,
+    2.8142360951,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    5.2042
+   ]
+  ],
+  "nk": 150,
+  "nbands": 38,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 3.2495999341537196
+ },
+ "warnings": []
+}

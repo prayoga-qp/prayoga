@@ -1,0 +1,71 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: 'Graphene with SOC: spin Hall'
+source:
+  model: graphene_soc_model.json
+  model_sha256: 0dd511f30be5764384dfa39791ea2bca30fe08e3e1766a335a5424e5d494f934
+calculations:
+- calculator: electronic.bands
+  engine: native
+  inputs:
+    path: auto
+    dk: 0.02
+    weights: spin
+    emin: -6.0
+    emax: 6.0
+  note: Kramers-degenerate bands; the σ bands split at Γ
+- calculator: geometric.spin_berry
+  engine: native
+  inputs:
+    spin: z
+    spin_n: [1.0, 1.0, 1.0]
+    alpha: x
+    beta: y
+    mode: path
+    bands: all
+    path: auto
+    dk: 0.005
+    nk: 40
+    k3: 0.0
+    efermi: 0.0
+    smearing: 0.0
+    units: au
+    pair_degenerate: auto
+    degen_thresh: 0.0001
+  note: largest near Γ around −3.1 eV
+- calculator: geometric.shc
+  engine: native
+  inputs:
+    spin: z
+    spin_n: [1.0, 1.0, 1.0]
+    alpha: x
+    beta: y
+    mesh: [120, 120, 1]
+    mode: efermi
+    energies:
+      min: -4.0
+      max: 1.0
+      n: 251
+    smearing: 0.003
+    temperatures:
+    - 5.0
+    - 10.0
+    - 20.0
+    - 40.0
+    - 60.0
+    - 80.0
+    - 100.0
+    - 150.0
+    - 200.0
+    - 250.0
+    - 300.0
+    efermi: 0.0
+    n_shifts: 4
+    seed: 0
+    refine: true
+    refine_threshold: 1.0
+    refine_levels: 3
+    degen_thresh: 0.0001
+  note: a peak of about 60 (ħ/e) S/cm at −3.14 eV

@@ -1,0 +1,117 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "WSe2 monolayer with spin-orbit coupling",
+ "description": "From 2D examples (experimental structure): WSe2, space group P-6m2 (187), 3 atoms in the the cell of the file, 2D layer (vacuum along a3).",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     3.282,
+     0.0,
+     0.0
+    ],
+    [
+     -1.641,
+     2.8422953752,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     20.0
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "W",
+    0.6666666667,
+    0.3333333333,
+    0.5
+   ],
+   [
+    "Se",
+    0.3333333333,
+    0.6666666667,
+    0.5836
+   ],
+   [
+    "Se",
+    0.3333333333,
+    0.6666666667,
+    0.4164
+   ]
+  ]
+ },
+ "species": {
+  "W": {
+   "pseudo": "W.dojo04-pbe-fr.upf"
+  },
+  "Se": {
+   "pseudo": "Se.dojo04-pbe-fr.upf"
+  }
+ },
+ "spin": "soc",
+ "cutoffs": {
+  "ecutwfc": 86,
+  "ecutrho": 344
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "scf": {
+  "kmesh": [
+   12,
+   12,
+   1
+  ]
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     55,
+     "G"
+    ],
+    [
+     -0.5,
+     0.0,
+     0.0,
+     32,
+     "M"
+    ],
+    [
+     -0.6666666667,
+     0.3333333333,
+     0.0,
+     63,
+     "K"
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1,
+     "G"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-09
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "PseudoDojo 0.4 PBE SR standard"
+ }
+}

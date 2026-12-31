@@ -1,0 +1,94 @@
+{
+ "id": "dft-2d-tmd-soc",
+ "order": 14,
+ "name": "TMD monolayers: spin-orbit coupling and valleys",
+ "material": "MoS2, MoSe2, WS2 and WSe2 monolayers (3 atoms each) with spin-orbit coupling; WSe2 without it",
+ "speciality": [
+  "2D",
+  "Spin-orbit coupling",
+  "Valleys",
+  "Fully relativistic",
+  "Family trend"
+ ],
+ "summary": "The valence band at K splits by spin-orbit coupling - 0.15 eV in MoS2, three times more in WSe2: the spin-valley locking behind valleytronics, compared across the four classic TMD monolayers.",
+ "seed": "t_tmd_soc_wse2",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "provenance.json"
+ ],
+ "reference": "Experiment: the splitting of the A and B excitons (optical absorption and reflectance), about 0.15 eV (MoS2), 0.20 eV (MoSe2), 0.40 eV (WS2) and 0.43 eV (WSe2); all four monolayers have a direct gap at K (bright photoluminescence)",
+ "check": "OK: valence-band splitting at K MoS2 0.145, MoSe2 0.184, WS2 0.417, WSe2 0.457 eV against 0.15, 0.20, 0.40, 0.43 eV (A - B excitons)",
+ "tries": [
+  {
+   "id": "strain",
+   "title": "1 % larger (all lengths × 1.01)",
+   "about": "In PBE the conduction band minima at K and at Λ lie within a few tens of meV: does stretching move the minimum back to K and make the gap direct? (The cell's height and the vacuum grow too; only the in-plane change matters.)",
+   "change": {
+    "scale": 1.01
+   }
+  },
+  {
+   "id": "dos",
+   "title": "With the density of states",
+   "about": "The W d and Se p character of the split bands.",
+   "change": {
+    "dos": true
+   }
+  }
+ ],
+ "runs": [
+  {
+   "seed": "t_tmd_soc_mos2",
+   "title": "MoS2 with spin-orbit coupling",
+   "recipe": "mos2/recipe.json",
+   "run": "mos2/summary.json",
+   "files": [
+    "mos2/qe_bands.xml.gz",
+    "mos2/qe_bands.in",
+    "mos2/qe_scf.out",
+    "mos2/provenance.json"
+   ]
+  },
+  {
+   "seed": "t_tmd_soc_mose2",
+   "title": "MoSe2 with spin-orbit coupling",
+   "recipe": "mose2/recipe.json",
+   "run": "mose2/summary.json",
+   "files": [
+    "mose2/qe_bands.xml.gz",
+    "mose2/qe_bands.in",
+    "mose2/qe_scf.out",
+    "mose2/provenance.json"
+   ]
+  },
+  {
+   "seed": "t_tmd_soc_ws2",
+   "title": "WS2 with spin-orbit coupling",
+   "recipe": "ws2/recipe.json",
+   "run": "ws2/summary.json",
+   "files": [
+    "ws2/qe_bands.xml.gz",
+    "ws2/qe_bands.in",
+    "ws2/qe_scf.out",
+    "ws2/provenance.json"
+   ]
+  },
+  {
+   "seed": "t_tmd_soc_wse2_nosoc",
+   "title": "WSe2 without spin-orbit coupling",
+   "recipe": "wse2_nosoc/recipe.json",
+   "run": "wse2_nosoc/summary.json",
+   "files": [
+    "wse2_nosoc/qe_bands.xml.gz",
+    "wse2_nosoc/qe_bands.in",
+    "wse2_nosoc/qe_scf.out",
+    "wse2_nosoc/provenance.json"
+   ]
+  }
+ ]
+}

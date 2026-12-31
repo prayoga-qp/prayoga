@@ -1,0 +1,266 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-21T03:42:46+00:00",
+ "job": {
+  "id": "e71d2aa819424a67a06a06fa07001afc",
+  "kind": "dft.qe",
+  "project_id": "997fbff6b811422caf6c831dd14dd810",
+  "created": "2026-10-21T03:42:12Z",
+  "started": "2026-10-21T03:42:12Z",
+  "seed": "s_cu111_bulk",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "Cu (Fm-3m) (111) 1x1: oriented bulk (1 atoms)",
+  "description": "The bulk of Cu (Fm-3m) in the cell of its (1 1 1) slab: the reference of the surface energy, made by the surface builder.",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Cu",
+    "element": "Cu",
+    "mass": 63.546,
+    "pseudo": "Cu.paw.z_11.ld1.psl.v1.0.0-low.upf",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      2.5561203,
+      -0.0,
+      0.0
+     ],
+     [
+      -1.27806015,
+      2.21366512,
+      0.0
+     ],
+     [
+      -1.27806015,
+      -0.73788837,
+      2.08706349
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Cu",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 90,
+   "ecutrho": 720
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.01
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    15,
+    15,
+    16
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": 58,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0,
+       0,
+       0
+      ],
+      "n": 8,
+      "label": "G"
+     },
+     {
+      "k": [
+       0,
+       0,
+       0.5
+      ],
+      "n": 1,
+      "label": "Z"
+     }
+    ]
+   },
+   "conv_thr": 9.9e-08,
+   "diago_full_acc": false
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": null,
+  "defect": null,
+  "surface": {
+   "kind": "bulk",
+   "label": "(111) 1x1",
+   "host": "Cu (Fm-3m)",
+   "miller": [
+    1,
+    1,
+    1
+   ],
+   "supercell": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "cells": 1,
+   "area_A2": 5.65839,
+   "atoms_total": 1
+  },
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Cu",
+   "element": "Cu",
+   "file": "Cu.paw.z_11.ld1.psl.v1.0.0-low.upf",
+   "md5": "619f40885d92a09a85a8b37550532d0c",
+   "size": 1855080,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBX PBC",
+   "relativistic": "scalar",
+   "pseudo_type": "PAW"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 27.6,
+    "returncode": 0,
+    "iterations": 8
+   },
+   "bands": {
+    "seconds": 3.5,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.5,
+    "returncode": 0
+   }
+  },
+  "seconds": 33.8,
+  "fermi_energy_eV": 12.7261,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 4.792124,
+  "kpoints_path": 9,
+  "bands": 58,
+  "electrons": 11.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [],
+  "gap_direct": true
+ },
+ "files": {
+  "qe_bands.xml": "88d9b16bbbb948a7a1e6725ef798d338",
+  "qe_bands.in": "87532c40ad5748cdb14d20961b3d8fa9",
+  "qe_scf.out": "f2b0f872132447f0a8eda10d4eddb68f",
+  "qe_projwfc_up": "964db3653b63451595a36cdb5bcb7c46",
+  "qe_density.zip": "86325e8bdfd64eb084a81cfbdca6cea4"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

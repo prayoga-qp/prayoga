@@ -1,0 +1,102 @@
+{
+ "format": "prayog-sk-model",
+ "version": 1,
+ "lattice": [
+  [
+   2.46803021,
+   0.0,
+   0.0
+  ],
+  [
+   -1.23401511,
+   2.13737686,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   20.0
+  ]
+ ],
+ "species": [
+  "C",
+  "C"
+ ],
+ "frac_coords": [
+  [
+   0.66666667,
+   0.33333333,
+   0.5
+  ],
+  [
+   0.33333333,
+   0.66666667,
+   0.5
+  ]
+ ],
+ "site_orbitals": [
+  [
+   "pz"
+  ],
+  [
+   "pz"
+  ]
+ ],
+ "eq_site_map": [
+  0,
+  0
+ ],
+ "moment_signs": [
+  1,
+  1
+ ],
+ "parent_sites": [
+  0,
+  1
+ ],
+ "settings": {
+  "n_neighbors": 3,
+  "soc": false,
+  "is_magnetic": false,
+  "non_orthogonal": true,
+  "cutoff": 2.95,
+  "d0": 1.4249178905578332
+ },
+ "efermi": -2.75422246,
+ "params": {
+  "e_orbit0_C_pz": -2.3951787446146335,
+  "e_site0_C_pz": -2.3951787446146335,
+  "e_site1_C_pz": -2.3951787446146335,
+  "v_pz.pz.p_0": -3.1565556507007204,
+  "v_pz.pz.s_0": 1.0246762407092513,
+  "s_pz.pz.p_0": 0.2898955332566779,
+  "s_pz.pz.s_0": 0.014292900294222241,
+  "eta_pz.pz.p": 2.5,
+  "eta_s_pz.pz.p": 2.5,
+  "eta_pz.pz.s": 2.5,
+  "eta_s_pz.pz.s": 2.5
+ },
+ "source": {
+  "made_by": "tools/negf_examples/make_models.py",
+  "seed": "graphene_nonorth",
+  "fit_rmse_meV": 80.85,
+  "cfg": {
+   "orbital_config": {
+    "C": [
+     "pz"
+    ]
+   },
+   "magnetic_orbitals": {},
+   "n_bands_below": 1,
+   "n_bands_above": 1,
+   "n_neighbors": 3,
+   "symprec": 0.001,
+   "fit_eta": false,
+   "fixed_eta": 2.5,
+   "include_soc": false,
+   "non_orthogonal": true,
+   "model_states_only": true,
+   "tb_nelect": null
+  }
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "qe": {
+  "steps": {
+   "scf": {
+    "seconds": 18.3,
+    "returncode": 0,
+    "iterations": 10
+   },
+   "bands": {
+    "seconds": 31.5,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.3,
+    "returncode": 0
+   }
+  },
+  "nprocs": 2,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "2"
+  ],
+  "warnings": [],
+  "recipe": "AB bilayer graphene for Wannier90",
+  "qe_version": "6.7MaX",
+  "problems": [],
+  "kpoints_path": 57,
+  "bands": 24,
+  "electrons": 16.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "fermi_energy_eV": -0.4375,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "vbm_point": 33,
+  "cbm_point": 33,
+  "band_overlap": false,
+  "gap_direct": true,
+  "projected_states": 16,
+  "seconds": 52.4,
+  "density_prefix": "bilayer"
+ }
+}

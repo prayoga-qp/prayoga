@@ -1,0 +1,186 @@
+{
+ "job_id": "1bc8bf803b6a4c0d905548999a0fb404",
+ "seed": "d3_ref_s",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": -3.0306,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 3.480853,
+  "kpoints_path": 3,
+  "bands": 36,
+  "electrons": 48.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 66.0,
+  "steps": {
+   "scf": {
+    "seconds": 28.8,
+    "returncode": 0,
+    "iterations": 10
+   },
+   "bands": {
+    "seconds": 30.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 7.0,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 8,
+  "dos": null,
+  "gap_direct": true,
+  "band_overlap": false,
+  "vbm_point": 1,
+  "cbm_point": 3,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -2622.825292,
+  "recipe": "D-3 pilot: S reference (S8 molecule)",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "d3_ref_s"
+ },
+ "meta": {
+  "formula": "S",
+  "spacegroup": "Pmm2",
+  "efermi": -3.0306,
+  "nelect": 48.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.6954543126,
+     0.5000000000000002,
+     0.4607161997000002
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.6382070699000001,
+     0.6348361656999999,
+     0.5392838003000003
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.5,
+     0.6906871343000001,
+     0.4607161997000002
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.3617929301000001,
+     0.6348361656999999,
+     0.5392838003000003
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.3045456874,
+     0.5000000000000002,
+     0.4607161997000002
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.3617929301000001,
+     0.3651638343000001,
+     0.5392838003000003
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.5,
+     0.30931286570000005,
+     0.4607161997000002
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.6382070699000001,
+     0.3651638343000001,
+     0.5392838003000003
+    ]
+   }
+  ],
+  "elements": [
+   "S"
+  ],
+  "lattice": [
+   [
+    11.999999999999998,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    12.299999999999999,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    12.599999999999996
+   ]
+  ],
+  "nk": 3,
+  "nbands": 36,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 11.999999999999998,
+  "moments": null
+ },
+ "warnings": []
+}

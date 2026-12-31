@@ -1,0 +1,54 @@
+{
+ "id": "dft-ph-mgo",
+ "order": 37,
+ "name": "MgO phonons: LO-TO splitting, Born charges and ε∞",
+ "material": "Magnesium oxide, rock salt (2 atoms), experimental lattice, fixed occupations",
+ "speciality": [
+  "Phonons",
+  "DFPT",
+  "Polar crystal",
+  "LO-TO splitting",
+  "Born charges"
+ ],
+ "summary": "A polar crystal: the optical mode at Γ splits into a transverse (TO) and a longitudinal (LO) mode through the macroscopic field, which DFPT gets from ε∞ and the Born effective charges. Phonons on a 4 × 4 × 4 q-mesh against infrared and neutron data.",
+ "seed": "ph_mgo",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "provenance.json",
+  "qe_run.zip",
+  "qe_phonons.json",
+  "qe_ph_dyn.zip",
+  "matdyn.freq",
+  "matdyn.freq.gp",
+  "matdyn.phdos"
+ ],
+ "reference": "He et al. 2014 (TO 396 cm⁻¹); Sangster et al. 1970 (neutron LO 724.8 cm⁻¹ at (0.1, 0.1, 0.1) 2π/a, 554.0 at X; ε∞ 2.96); Z* 1.96 derived through the LO-TO relation, not measured.",
+ "check": "OK: TO 396.5 cm⁻¹ at Γ against 396 (He et al.); LO 696.0 at (0.1, 0.1, 0.1) 2π/a and 550.2 at X against Sangster's neutron 724.8 and 554.0 (within 8 %); ε∞ 3.12 against 2.96 ± 0.35; Z*(Mg) 1.96 against 1.96 ± 0.15 (derived, not measured); regression on the stack run",
+ "tries": [
+  {
+   "id": "no-dielectric",
+   "title": "Without ε∞ and the Born charges",
+   "about": "dielectric: false - no electric-field perturbation, so no non-analytic term: the LO mode at Γ falls onto the TO mode and the dispersion near Γ is wrong.",
+   "change": {
+    "set": {
+     "phonons.dielectric": false
+    }
+   }
+  },
+  {
+   "id": "loose-tr2",
+   "title": "The default threshold tr2_ph 1e-14",
+   "about": "A looser self-consistency threshold for the linear response than this project's 1e-16: faster, and here the frequencies move by less than a wavenumber.",
+   "change": {
+    "unset": [
+     "phonons.tr2_ph"
+    ]
+   }
+  }
+ ]
+}

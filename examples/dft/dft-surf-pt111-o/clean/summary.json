@@ -1,0 +1,392 @@
+{
+ "job_id": "1e65553ffbf846eb914dd88486894adf",
+ "seed": "s_pt111_o_clean",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 3.7826,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 41,
+  "bands": 148,
+  "electrons": 256.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 7683.8,
+  "steps": {
+   "relax": {
+    "seconds": 6265.0,
+    "returncode": 0,
+    "bfgs_steps": 8
+   },
+   "scf": {
+    "seconds": 926.5,
+    "returncode": 0,
+    "iterations": 29
+   },
+   "potential": {
+    "seconds": 7.0,
+    "returncode": 0
+   },
+   "bands": {
+    "seconds": 429.6,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 55.2,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands: pw.x reported 4 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 12,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": true,
+  "vbm_point": 1,
+  "cbm_point": 24,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": {
+   "converged": true,
+   "bfgs_steps": 8,
+   "scf_cycles": 9,
+   "energy_start_eV": -45861.78061,
+   "energy_final_eV": -45861.832674,
+   "energy_change_eV": -0.052064,
+   "total_force_Ry_bohr": 0.002037,
+   "forc_conv_thr": 0.001,
+   "atoms": 16,
+   "fixed_atoms": 8,
+   "max_displacement_A": 0.09214,
+   "displacements": [
+    {
+     "atom": 13,
+     "species": "Pt",
+     "d_A": 0.09214
+    },
+    {
+     "atom": 15,
+     "species": "Pt",
+     "d_A": 0.09214
+    },
+    {
+     "atom": 16,
+     "species": "Pt",
+     "d_A": 0.09214
+    },
+    {
+     "atom": 14,
+     "species": "Pt",
+     "d_A": 0.09214
+    },
+    {
+     "atom": 9,
+     "species": "Pt",
+     "d_A": 0.03009
+    },
+    {
+     "atom": 10,
+     "species": "Pt",
+     "d_A": 0.03009
+    },
+    {
+     "atom": 11,
+     "species": "Pt",
+     "d_A": 0.03009
+    },
+    {
+     "atom": 12,
+     "species": "Pt",
+     "d_A": 0.03009
+    },
+    {
+     "atom": 8,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 7,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 6,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 5,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 4,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 3,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 2,
+     "species": "Pt",
+     "d_A": 0.0
+    },
+    {
+     "atom": 1,
+     "species": "Pt",
+     "d_A": 0.0
+    }
+   ],
+   "all_displacements_A": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.03009,
+    0.03009,
+    0.03009,
+    0.03009,
+    0.09214,
+    0.09214,
+    0.09214,
+    0.09214
+   ]
+  },
+  "defect_states": null,
+  "total_energy_eV": -45861.832674,
+  "surface": {
+   "work_function_eV": 5.7187,
+   "work_function_top_eV": 5.7187,
+   "work_function_bottom_eV": 5.6962,
+   "vacuum_top_eV": 9.50132,
+   "vacuum_bottom_eV": 9.47881,
+   "fermi_eV": 3.7826,
+   "step_eV": 0.0225
+  },
+  "recipe": "Pt (Fm-3m) (111) 2x2: clean slab (16 atoms, the adsorbate run's settings)",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "s_pt111_o_clean"
+ },
+ "meta": {
+  "formula": "Pt",
+  "spacegroup": "P3m1",
+  "efermi": 3.7826,
+  "nelect": 256.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.2499999999999998,
+     0.25000000000000006,
+     0.32653013969999994
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.7499999999999998,
+     0.25000000000000006,
+     0.32653013969999994
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.24999999999999994,
+     0.75,
+     0.32653013969999994
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.7499999999999993,
+     0.75,
+     0.32653013969999994
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.08333333330000002,
+     0.0833333333,
+     0.41107860469999996
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.5833333332999999,
+     0.0833333333,
+     0.41107860469999996
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.08333333329999998,
+     0.5833333333,
+     0.41107860469999996
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.5833333332999999,
+     0.5833333333,
+     0.41107860469999996
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.41666667420000003,
+     0.4166666573,
+     0.4967500179
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.9166666706000003,
+     0.4166666724,
+     0.49675000319999985
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.41666667509999983,
+     0.9166666692,
+     0.49675000259999996
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.9166666664999998,
+     0.9166666525999999,
+     0.49674999720000007
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.24999999869999995,
+     0.2499999948,
+     0.5836139016999999
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.7500000323999998,
+     0.24999997190000003,
+     0.5836138893
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.24999998420000002,
+     0.7500000224999999,
+     0.5836138968
+    ]
+   },
+   {
+    "symbol": "Pt",
+    "Z": 78,
+    "frac": [
+     0.7500000138999996,
+     0.7500000152,
+     0.5836138933
+    ]
+   }
+  ],
+  "elements": [
+   "Pt"
+  ],
+  "lattice": [
+   [
+    5.549656861500001,
+    -0.0,
+    0.0
+   ],
+   [
+    2.7748284307,
+    4.8061438243,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    26.7969137791
+   ]
+  ],
+  "nk": 41,
+  "nbands": 148,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 5.5496568615,
+  "moments": null
+ },
+ "warnings": [
+  "Quantum ESPRESSO: bands: pw.x reported 4 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+ ]
+}

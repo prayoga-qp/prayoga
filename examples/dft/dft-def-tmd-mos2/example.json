@@ -1,0 +1,106 @@
+{
+ "id": "dft-def-tmd-mos2",
+ "order": 27,
+ "name": "MoS2: S vacancy or oxygen? Monolayer and bilayer",
+ "material": "MoS2, 5 x 5 supercells: monolayer S vacancy (74 atoms), O on an S site (75), bilayer S vacancy (149), with the host references",
+ "speciality": [
+  "Defect",
+  "2D",
+  "Defect levels",
+  "Oxygen",
+  "Bilayer",
+  "Photodetector traps"
+ ],
+ "summary": "The S vacancy puts an empty Mo-d level deep in the gap - a trap for electrons; O on the same site puts none, which is how STM tells them apart. In the bilayer the level stays put while the gap shrinks around it.",
+ "seed": "td_mos2_vs",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_defect_states.json",
+  "provenance.json"
+ ],
+ "reference": "Experiment: STM and nc-AFM (Barja et al. 2019): many chalcogen-site defects of TMD layers are O substitutions with no in-gap state, while true vacancies show deep in-gap states; S vacancies are the commonest point defect in STEM; PBE puts the vacancy's empty level about 0.5 eV below the conduction band",
+ "check": "OK: V_S - an empty Mo-d level 0.56 eV below the CBM (monolayer), 0.41 eV (bilayer); O_S - no level in the gap",
+ "tries": [
+  {
+   "id": "kmesh",
+   "title": "A denser k-mesh (4 × 4 × 1)",
+   "about": "Does the level move with a finer SCF mesh? (Hardly: a 5 × 5 supercell's bands are nearly flat.)",
+   "change": {
+    "set": {
+     "scf.kmesh": [
+      4,
+      4,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "dos",
+   "title": "With the density of states",
+   "about": "The vacancy's levels as peaks in the gap of the supercell's DOS.",
+   "change": {
+    "dos": true
+   }
+  }
+ ],
+ "runs": [
+  {
+   "seed": "td_mos2_host",
+   "title": "Monolayer host reference",
+   "recipe": "host/recipe.json",
+   "run": "host/summary.json",
+   "files": [
+    "host/qe_bands.xml.gz",
+    "host/qe_bands.in",
+    "host/qe_scf.out",
+    "host/qe_defect_states.json",
+    "host/provenance.json"
+   ]
+  },
+  {
+   "seed": "td_mos2_os",
+   "title": "O on an S site, monolayer",
+   "recipe": "o_s/recipe.json",
+   "run": "o_s/summary.json",
+   "files": [
+    "o_s/qe_bands.xml.gz",
+    "o_s/qe_bands.in",
+    "o_s/qe_scf.out",
+    "o_s/qe_defect_states.json",
+    "o_s/provenance.json"
+   ]
+  },
+  {
+   "seed": "td_mos2bi_vs",
+   "title": "S vacancy, bilayer (outer face)",
+   "recipe": "bilayer/recipe.json",
+   "run": "bilayer/summary.json",
+   "files": [
+    "bilayer/qe_bands.xml.gz",
+    "bilayer/qe_bands.in",
+    "bilayer/qe_scf.out",
+    "bilayer/qe_defect_states.json",
+    "bilayer/provenance.json"
+   ]
+  },
+  {
+   "seed": "td_mos2bi_host",
+   "title": "Bilayer host reference",
+   "recipe": "bilayer_host/recipe.json",
+   "run": "bilayer_host/summary.json",
+   "files": [
+    "bilayer_host/qe_bands.xml.gz",
+    "bilayer_host/qe_bands.in",
+    "bilayer_host/qe_scf.out",
+    "bilayer_host/qe_defect_states.json",
+    "bilayer_host/provenance.json"
+   ]
+  }
+ ]
+}

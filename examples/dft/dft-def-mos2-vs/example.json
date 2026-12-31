@@ -1,0 +1,67 @@
+{
+ "id": "dft-def-mos2-vs",
+ "order": 25,
+ "name": "Sulfur vacancy in MoS2",
+ "material": "MoS2 monolayer: 47 atoms (4 x 4 x 1 cells)",
+ "speciality": [
+  "Defect",
+  "Vacancy",
+  "2D",
+  "Chemical potentials",
+  "Defect levels"
+ ],
+ "summary": "The commonest defect of MoS2 layers (seen in electron microscopy): its formation energy from the Mo-rich to the S-rich limit, and its empty Mo-d levels in the gap.",
+ "seed": "d2_mos2_vs",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_defect_states.json",
+  "provenance.json"
+ ],
+ "reference": "Experiment: the most common point defect of MoS2 layers in STEM; published PBE: about 1.2 - 1.5 eV (Mo-rich) and 2.5 - 3.0 eV (S-rich)",
+ "check": "OK: E_f 1.32 eV (Mo-rich) to 2.68 eV (S-rich)",
+ "tries": [],
+ "runs": [
+  {
+   "seed": "d2_host_mos2",
+   "title": "Host reference",
+   "recipe": "d2_host_mos2/recipe.json",
+   "run": "d2_host_mos2/summary.json",
+   "files": [
+    "d2_host_mos2/qe_bands.xml.gz",
+    "d2_host_mos2/qe_bands.in",
+    "d2_host_mos2/qe_scf.out",
+    "d2_host_mos2/qe_defect_states.json",
+    "d2_host_mos2/provenance.json"
+   ]
+  },
+  {
+   "seed": "d3_ref_mo",
+   "title": "Mo reference",
+   "recipe": "d3_ref_mo/recipe.json",
+   "run": "d3_ref_mo/summary.json",
+   "files": [
+    "d3_ref_mo/qe_bands.xml",
+    "d3_ref_mo/qe_bands.in",
+    "d3_ref_mo/qe_scf.out",
+    "d3_ref_mo/provenance.json"
+   ]
+  },
+  {
+   "seed": "d3_ref_s",
+   "title": "S reference",
+   "recipe": "d3_ref_s/recipe.json",
+   "run": "d3_ref_s/summary.json",
+   "files": [
+    "d3_ref_s/qe_bands.xml",
+    "d3_ref_s/qe_bands.in",
+    "d3_ref_s/qe_scf.out",
+    "d3_ref_s/provenance.json"
+   ]
+  }
+ ]
+}

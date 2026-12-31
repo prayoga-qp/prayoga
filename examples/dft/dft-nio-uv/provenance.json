@@ -1,0 +1,443 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-12-11T04:19:46+00:00",
+ "job": {
+  "id": "4bd9aaed92f34e96b37e2e831c297395",
+  "kind": "dft.qe",
+  "project_id": "4047af3d0f764312aca886b7a4fd7dd3",
+  "created": "2026-12-11T04:12:16Z",
+  "started": "2026-12-11T04:17:05Z",
+  "seed": "nio_uv",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 24,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "24"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "NiO (AFM-II), DFT+U+V: U(Ni 3d) 7.65, U(O 2p) 2.52, V(Ni 3d-O 2p) 3.15 eV",
+  "description": "NiO, AFM-II order in the 4-atom rhombohedral cell of the experimental rock salt (a = 4.177 A); the Hubbard settings compared in the NiO U+V example.",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Ni1",
+    "element": "Ni",
+    "mass": 58.693,
+    "pseudo": "ni_pbe_v1.4.uspp.F.UPF",
+    "starting_magnetization": 0.5,
+    "angle1": null,
+    "angle2": null
+   },
+   {
+    "label": "Ni2",
+    "element": "Ni",
+    "mass": 58.693,
+    "pseudo": "ni_pbe_v1.4.uspp.F.UPF",
+    "starting_magnetization": -0.5,
+    "angle1": null,
+    "angle2": null
+   },
+   {
+    "label": "O",
+    "element": "O",
+    "mass": 15.999,
+    "pseudo": "O.pbe-n-kjpaw_psl.0.1.UPF",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      -2.0885,
+      2.0885,
+      0.0
+     ],
+     [
+      0.0,
+      -2.0885,
+      2.0885
+     ],
+     [
+      2.0885,
+      2.0885,
+      4.177
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Ni1",
+     "position": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "species": "Ni2",
+     "position": [
+      0.5,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "species": "O",
+     "position": [
+      0.25,
+      0.5,
+      0.25
+     ]
+    },
+    {
+     "species": "O",
+     "position": [
+      0.75,
+      0.5,
+      0.75
+     ]
+    }
+   ]
+  },
+  "spin": "collinear",
+  "hubbard": {
+   "projector": "ortho-atomic",
+   "u": {
+    "Ni1-3d": 7.65,
+    "Ni2-3d": 7.65,
+    "O-2p": 2.52
+   },
+   "v": [
+    {
+     "pair": [
+      "Ni1-3d",
+      "O-2p"
+     ],
+     "shell": 1,
+     "value": 3.15
+    },
+    {
+     "pair": [
+      "Ni2-3d",
+      "O-2p"
+     ],
+     "shell": 1,
+     "value": 3.15
+    }
+   ],
+   "source": "arXiv 2205.02972 (Quantum ESPRESSO, extended ACBN0), Table 1, NiO PBE+U+V: U Ni 3d 7.65, U O 2p 2.52, V Ni 3d - O 2p 3.15 eV (nearest neighbours); their files PseudoDojo norm-conserving, Loewdin-orthogonalised atomic projectors, a = 4.1704 A; their result 3.79 eV, 1.77 uB"
+  },
+  "cutoffs": {
+   "ecutwfc": 50,
+   "ecutrho": 400
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.01
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    13,
+    14,
+    7
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": null,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 23,
+      "label": "G"
+     },
+     {
+      "k": [
+       -0.5,
+       0.5,
+       -0.5
+      ],
+      "n": 12,
+      "label": "X"
+     },
+     {
+      "k": [
+       -0.5,
+       0.25,
+       -1.0
+      ],
+      "n": 8,
+      "label": "W"
+     },
+     {
+      "k": [
+       -0.375,
+       0.0,
+       -1.125
+      ],
+      "n": 25,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 20,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "n": 14,
+      "label": "L"
+     },
+     {
+      "k": [
+       -0.375,
+       0.375,
+       -0.875
+      ],
+      "n": 8,
+      "label": "U"
+     },
+     {
+      "k": [
+       -0.5,
+       0.25,
+       -1.0
+      ],
+      "n": 17,
+      "label": "W"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       -1.0
+      ],
+      "n": 14,
+      "label": "L"
+     },
+     {
+      "k": [
+       -0.375,
+       0.0,
+       -1.125
+      ],
+      "n": 1,
+      "label": "K"
+     },
+     {
+      "k": [
+       -0.375,
+       0.375,
+       -0.875
+      ],
+      "n": 8,
+      "label": "U"
+     },
+     {
+      "k": [
+       -0.5,
+       0.5,
+       -0.5
+      ],
+      "n": 1,
+      "label": "X"
+     }
+    ]
+   },
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "diagonalization": null
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "spin_texture": null,
+  "dos": null,
+  "relax": null,
+  "defect": null,
+  "surface": null,
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Ni1",
+   "element": "Ni",
+   "file": "ni_pbe_v1.4.uspp.F.UPF",
+   "md5": "1ee80287db30b12d2bc1f57a5b5d6409",
+   "size": 612014,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBX PBC PBE functional",
+   "relativistic": "scalar",
+   "pseudo_type": "US"
+  },
+  {
+   "species": "Ni2",
+   "element": "Ni",
+   "file": "ni_pbe_v1.4.uspp.F.UPF",
+   "md5": "1ee80287db30b12d2bc1f57a5b5d6409",
+   "size": 612014,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBX PBC PBE functional",
+   "relativistic": "scalar",
+   "pseudo_type": "US"
+  },
+  {
+   "species": "O",
+   "element": "O",
+   "file": "O.pbe-n-kjpaw_psl.0.1.UPF",
+   "md5": "0234752ac141de4415c5fc33072bef88",
+   "size": 930566,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBX PBC",
+   "relativistic": "scalar",
+   "pseudo_type": "PAW"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 24,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "24"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 138.9,
+    "returncode": 0,
+    "iterations": 17
+   },
+   "bands": {
+    "seconds": 18.8,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 3.5,
+    "returncode": 0
+   }
+  },
+  "seconds": 161.3,
+  "fermi_energy_eV": 12.9381,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 3.710235,
+  "kpoints_path": 151,
+  "bands": 38,
+  "electrons": 48.0,
+  "lsda": true,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [],
+  "gap_direct": false,
+  "total_magnetization": 0.0,
+  "absolute_magnetization": 3.54,
+  "site_moments": [
+   1.6179,
+   -1.6179,
+   -0.0,
+   -0.0
+  ]
+ },
+ "files": {
+  "qe_bands.xml": "4d0b65e70b0c489b8664bb84cd731087",
+  "qe_bands.in": "aa5f0d163a6f4e9d9d68c1b5657b933d",
+  "qe_scf.out": "4cfbc1f0690e468898657ff2fd02c9f2",
+  "qe_projwfc_up": "37198063dd084586a71e5b8af063cf9c",
+  "qe_projwfc_down": "fd11a32878414628b5086b21c8c9243c",
+  "qe_density.zip": "508a9742dc90457da3c835fe364cb78d"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

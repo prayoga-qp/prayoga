@@ -1,0 +1,107 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "AB bilayer graphene for Wannier90",
+ "structure": {
+  "lattice": {
+   "ibrav": 4,
+   "a": 2.46,
+   "c": 20.0
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "C",
+    0.3333333333333333,
+    0.6666666666666666,
+    0.41625
+   ],
+   [
+    "C",
+    0.6666666666666666,
+    0.3333333333333333,
+    0.41625
+   ],
+   [
+    "C",
+    0.6666666666666666,
+    0.3333333333333333,
+    0.58375
+   ],
+   [
+    "C",
+    0.0,
+    0.0,
+    0.58375
+   ]
+  ]
+ },
+ "species": {
+  "C": {
+   "mass": 12.011,
+   "pseudo": "C.pbe-n-kjpaw_psl.1.0.0.UPF"
+  }
+ },
+ "spin": "none",
+ "cutoffs": {
+  "ecutwfc": 45,
+  "ecutrho": 360
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "electrons": {
+  "conv_thr": 1e-09,
+  "mixing_beta": 0.3
+ },
+ "scf": {
+  "kmesh": [
+   12,
+   12,
+   1
+  ],
+  "nbnd": 24
+ },
+ "bands": {
+  "nbnd": 24,
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0,
+     0,
+     0,
+     20,
+     "G"
+    ],
+    [
+     0.5,
+     0,
+     0,
+     12,
+     "M"
+    ],
+    [
+     0.3333333333333333,
+     0.3333333333333333,
+     0,
+     24,
+     "K"
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     "G"
+    ]
+   ]
+  }
+ },
+ "projwfc": {
+  "deltae": 0.05,
+  "lsym": false
+ }
+}

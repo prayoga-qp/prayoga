@@ -1,0 +1,62 @@
+{
+ "id": "dft-si",
+ "order": 1,
+ "name": "Si - an indirect gap",
+ "material": "Silicon, diamond structure (2 atoms)",
+ "speciality": [
+  "Semiconductor",
+  "Indirect gap",
+  "Density of states"
+ ],
+ "summary": "The textbook semiconductor: an indirect gap from Γ to near X, which PBE makes about half as large as measured.",
+ "seed": "g6_si",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_dos.json.gz",
+  "provenance.json",
+  "qe_run.zip"
+ ],
+ "reference": "PBE about 0.6 eV, indirect (Γ → near X); Materials Project mp-149. Experiment 1.17 eV.",
+ "check": "OK: 0.575 eV against 0.61 ± 0.15",
+ "tries": [
+  {
+   "id": "precise",
+   "title": "Precise protocol",
+   "about": "SSSP precision files, higher cutoffs, a denser k-mesh (0.15 Å⁻¹): the gap should move by only a few meV - the balanced settings were enough.",
+   "change": {
+    "protocol": "precise"
+   }
+  },
+  {
+   "id": "fixed",
+   "title": "Fixed occupations",
+   "about": "No smearing, as for a true insulator: the same gap; pw.x then needs the exact number of occupied bands.",
+   "change": {
+    "set": {
+     "occupations": {
+      "kind": "fixed"
+     }
+    }
+   }
+  },
+  {
+   "id": "coarse",
+   "title": "A coarse 2 × 2 × 2 k-mesh",
+   "about": "Watch the checks warn about the coarse mesh; the SCF density and so the gap shift.",
+   "change": {
+    "set": {
+     "scf.kmesh": [
+      2,
+      2,
+      2
+     ]
+    }
+   }
+  }
+ ]
+}

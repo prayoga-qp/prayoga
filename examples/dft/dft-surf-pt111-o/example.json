@@ -1,0 +1,81 @@
+{
+ "id": "dft-surf-pt111-o",
+ "order": 33,
+ "name": "O on Pt(111): the adsorption site",
+ "material": "O on a Pt(111) p(2 x 2) slab (0.25 monolayer): 4 layers, the bottom two fixed, dipole correction",
+ "speciality": [
+  "Surface",
+  "Adsorption",
+  "Catalysis",
+  "Dipole correction"
+ ],
+ "summary": "Atomic oxygen on platinum, the start of every oxidation reaction there: the fcc and hcp hollows against the clean slab and 1/2 O2, and the change of the work function.",
+ "seed": "s_pt111_o_o_fcc",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_potential.json",
+  "qe_relaxed.yaml",
+  "provenance.json"
+ ],
+ "reference": "Experiment: O in the fcc hollow at 0.25 ML (LEED, STM); PBE: the fcc hollow below the hcp one by about 0.4 - 0.5 eV",
+ "check": "OK: O in the fcc hollow lowest (-1.11 eV), by 0.42 eV; O in the hcp hollow -0.69 eV",
+ "tries": [
+  {
+   "id": "no-dipole",
+   "title": "Without the dipole correction",
+   "about": "The slab's two faces differ: without the correction an artificial field crosses the vacuum and the two vacuum levels run into each other.",
+   "change": {
+    "unset": [
+     "extra"
+    ]
+   }
+  }
+ ],
+ "runs": [
+  {
+   "seed": "s_pt111_o_o_hcp",
+   "title": "O in the hcp hollow",
+   "recipe": "o_hcp/recipe.json",
+   "run": "o_hcp/summary.json",
+   "files": [
+    "o_hcp/qe_bands.xml.gz",
+    "o_hcp/qe_bands.in",
+    "o_hcp/qe_scf.out",
+    "o_hcp/qe_potential.json",
+    "o_hcp/qe_relaxed.yaml",
+    "o_hcp/provenance.json"
+   ]
+  },
+  {
+   "seed": "s_pt111_o_clean",
+   "title": "Clean slab (reference)",
+   "recipe": "clean/recipe.json",
+   "run": "clean/summary.json",
+   "files": [
+    "clean/qe_bands.xml.gz",
+    "clean/qe_bands.in",
+    "clean/qe_scf.out",
+    "clean/qe_potential.json",
+    "clean/qe_relaxed.yaml",
+    "clean/provenance.json"
+   ]
+  },
+  {
+   "seed": "s_pt111_o_ref_o",
+   "title": "O reference (O2)",
+   "recipe": "ref_o/recipe.json",
+   "run": "ref_o/summary.json",
+   "files": [
+    "ref_o/qe_bands.xml",
+    "ref_o/qe_bands.in",
+    "ref_o/qe_scf.out",
+    "ref_o/provenance.json"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Indian Institute of Technology Bombay
+# The local stack (docker-compose.local.yml) with the published images from ghcr.io/prayoga-qp instead of images built
+# on this computer (from v1.0.0; docs/guide/INSTALL.md, "Published images"). Use it as a second -f file, and pull
+# instead of building:
+#
+#   docker compose -f deploy/docker-compose.local.yml -f deploy/docker-compose.images.yml --profile qe pull
+#   docker compose -f deploy/docker-compose.local.yml -f deploy/docker-compose.images.yml --profile qe up -d --no-build
+#
+# PRAYOGA_IMAGE_TAG chooses the version (default 1.0: the newest 1.0.x; or 1.0.0, or latest). The QE worker image is
+# the published build (Quantum ESPRESSO with libxc, natx 256): the QE_LIBXC / QE_NATX / QE_BUILD_JOBS build settings
+# do not apply to it.
+
+x-server-image: &server-image
+  image: ghcr.io/prayoga-qp/prayoga-server:${PRAYOGA_IMAGE_TAG:-1.0}
+
+x-qe-image: &qe-image
+  image: ghcr.io/prayoga-qp/prayoga-qe-worker:${PRAYOGA_IMAGE_TAG:-1.0}
+
+services:
+  api: *server-image
+  worker: *server-image
+  beat: *server-image
+  web:
+    image: ghcr.io/prayoga-qp/prayoga-web:${PRAYOGA_IMAGE_TAG:-1.0}
+  worker-qe: *qe-image
+  worker-qe-small: *qe-image

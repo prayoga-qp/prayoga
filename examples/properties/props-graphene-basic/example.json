@@ -1,0 +1,90 @@
+{
+  "id": "props-graphene-basic",
+  "order": 11,
+  "name": "Graphene: bands, DOS and masses",
+  "material": "Graphene (C) - 2D honeycomb (fit)",
+  "speciality": [
+    "Slater-Koster fit (VASP)",
+    "Bands with weights",
+    "DOS",
+    "Effective masses"
+  ],
+  "summary": "The electronic family on a fitted model; a sublattice mass turns graphene into an hBN-like valley Hall insulator - the fit of the Graphene-Basic Tight Binding project.",
+  "seed": "graphene",
+  "model": "graphene_model.json",
+  "model_source": "Slater-Koster fit of Graphene-Basic (VASP): p_z, 3 shells, non-orthogonal, RMSE ≈ 47 meV",
+  "counterpart": "graphene-basic",
+  "expect": "Dirac cones at K and K′ (the DOS vanishes linearly at E_F); the Berry curvature is zero by symmetry until a mass breaks inversion.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {
+        "weights": "orbital"
+      },
+      "note": "π and π* touching at K"
+    },
+    {
+      "calculator": "electronic.dos",
+      "inputs": {
+        "mesh": [
+          60,
+          60,
+          1
+        ],
+        "energies": {
+          "min": -8,
+          "max": 6,
+          "n": 701
+        }
+      },
+      "note": "linear around E_F, van Hove peaks at M"
+    },
+    {
+      "calculator": "electronic.masses",
+      "inputs": {
+        "where": "point",
+        "k": [
+          0.5,
+          0.0,
+          0.0
+        ],
+        "band": 0
+      },
+      "note": "the saddle point at M: masses of opposite sign"
+    }
+  ],
+  "tries": [
+    {
+      "id": "mass",
+      "title": "Sublattice mass 0.2 eV",
+      "about": "Inversion broken: a 0.2 eV gap and valley Berry curvature of opposite sign at K and K′, as in hBN.",
+      "change": {
+        "modifiers": [
+          {
+            "kind": "onsite_shift",
+            "shift": 0.1,
+            "sites": [
+              0
+            ],
+            "label": "mass +"
+          },
+          {
+            "kind": "onsite_shift",
+            "shift": -0.1,
+            "sites": [
+              1
+            ],
+            "label": "mass -"
+          }
+        ],
+        "calculator": "geometric.berry_curvature",
+        "inputs": {
+          "geometric.berry_curvature": {
+            "mode": "map",
+            "nk": 100
+          }
+        }
+      }
+    }
+  ]
+}

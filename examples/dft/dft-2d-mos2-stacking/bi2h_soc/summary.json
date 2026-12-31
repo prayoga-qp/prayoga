@@ -1,0 +1,162 @@
+{
+ "job_id": "77405b8e8fa5444aa63d97382eb7ac03",
+ "seed": "t_mos2_stacking_bi2h_soc",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 2.3532,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 1.247147,
+  "kpoints_path": 151,
+  "bands": 76,
+  "electrons": 52.0,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 829.2,
+  "steps": {
+   "scf": {
+    "seconds": 93.4,
+    "returncode": 0,
+    "iterations": 14
+   },
+   "bands": {
+    "seconds": 706.7,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 29.1,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands: pw.x reported 13 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 24,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": false,
+  "vbm_point": 1,
+  "cbm_point": 118,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -5030.995009,
+  "surface": null,
+  "recipe": "MoS2 bilayer, 2H stacking, with spin-orbit coupling",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "t_mos2_stacking_bi2h_soc"
+ },
+ "meta": {
+  "formula": "MoS2",
+  "spacegroup": "P-3m1",
+  "efermi": 2.3532,
+  "nelect": 52.0,
+  "soc": true,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Mo",
+    "Z": 42,
+    "frac": [
+     0.6666666667,
+     0.33333333330000003,
+     0.3902321429000001
+    ]
+   },
+   {
+    "symbol": "Mo",
+    "Z": 42,
+    "frac": [
+     0.3333333333,
+     0.6666666667000001,
+     0.6097678571000001
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.3333333333,
+     0.6666666667000001,
+     0.33358928569999996
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.3333333333,
+     0.6666666667000001,
+     0.446875
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.6666666667,
+     0.33333333330000003,
+     0.553125
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.6666666667,
+     0.33333333330000003,
+     0.6664107143
+    ]
+   }
+  ],
+  "elements": [
+   "Mo",
+   "S"
+  ],
+  "lattice": [
+   [
+    3.16,
+    0.0,
+    0.0
+   ],
+   [
+    -1.58,
+    2.7366402759999997,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    27.999999999999996
+   ]
+  ],
+  "nk": 151,
+  "nbands": 76,
+  "orbital_names": [
+   "s",
+   "p",
+   "d"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1
+   ],
+   "d": [
+    2
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 3.16,
+  "moments": null
+ },
+ "warnings": [
+  "Quantum ESPRESSO: bands: pw.x reported 13 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+ ]
+}

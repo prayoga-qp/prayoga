@@ -1,0 +1,110 @@
+# Versions for the server image's pip steps (server/Dockerfile: pip install -c server/constraints.txt): a full lock of
+# the image's Python packages, so an image built today and one built at a release install the same versions. CI builds
+# the image and compares its pip freeze with the lock (tools/release/lock.py check; .github/workflows/tests.yml and
+# release.yml): an installed package that is not pinned, or pinned to another version, fails the build. Upgrade on
+# purpose: build the image without the lock section's pins (or with new ones), test it, then
+#     python tools/release/lock.py write <the image's pip freeze --all>
+# (docs/RELEASING.md, "The lock"). Not locked: PRAYOGA's own distributions, SKFitter (prayoga-core pins it), Kwant and
+# tinyarray (the kwant stage's wheels), pip / setuptools / wheel.
+# The lock section was written on 4 Dec 2026 from the Windows test stack's api image (pip freeze --all; its worker and
+# QE worker images give the same freeze): the versions PRAYOGA was tested with. One lock covers every Python image.
+# --- lock: the server image's packages (tools/release/lock.py write; do not edit by hand) ---
+alembic==1.20.1
+amqp==5.4.2
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+bibtexparser==1.4.4
+billiard==4.3.2
+boto3==1.44.13
+botocore==1.44.13
+celery==5.7.0
+certifi==2026.11.20
+cffi==2.1.1
+charset-normalizer==3.5.3
+click==8.5.1
+click-didyoumean==0.3.1
+click-plugins==1.1.1.2
+click-repl==0.4.1
+cloudpickle==3.1.3
+colorama==0.4.6
+contourpy==1.3.3
+cryptography==50.0.2
+cycler==0.12.1
+fastapi==0.165.0
+fonttools==4.69.1
+fortio==0.4
+h11==0.16.0
+h5py==3.16.0
+httpcore==1.0.9
+httpx==0.29.0
+idna==3.20
+jmespath==1.1.0
+joblib==1.6.0
+kiwisolver==1.5.1
+kombu==5.7.0
+llvmlite==0.50.0
+lxml==6.2.0
+Mako==1.4.3
+MarkupSafe==3.0.4
+matplotlib==3.11.2
+monty==2026.10.21
+mpmath==1.3.0
+narwhals==2.29.0
+networkx==3.6.1
+numba==0.68.1
+numpy==2.4.6
+opentelemetry-api==1.45.2
+opt_einsum==3.4.0
+orjson==3.13.0
+packaging==26.3
+palettable==3.3.3
+pandas==3.1.1
+phonopy==4.13.0
+phonors==0.9.1
+pillow==13.0.0
+plotly==7.2.0
+prompt_toolkit==3.0.53
+psycopg==3.3.9
+psycopg-binary==3.3.9
+pycparser==3.12
+pydantic==2.14.4
+pydantic_core==2.50.5
+pydantic-settings==2.16.3
+PyJWT==2.15.1
+pymatgen==2026.10.24
+pymatgen-core==2026.10.31
+pyparsing==3.3.3
+python-dateutil==2.9.0.post0
+python-dotenv==1.2.4
+python-multipart==0.0.34
+PyYAML==6.0.4
+redis==8.2.0
+requests==2.34.2
+ruamel.yaml==0.19.1
+s3transfer==0.19.3
+scipy==1.17.1
+six==1.17.0
+spglib==2.8.0
+SQLAlchemy==2.1.9
+starlette==1.10.0
+symfc==1.9.0
+sympy==1.14.0
+tabulate==0.10.0
+termcolor==3.3.0
+tqdm==4.70.1
+typing_extensions==4.16.0
+typing-inspection==0.4.5
+tzlocal==5.4.5
+uncertainties==3.2.3
+urllib3==2.8.0
+uvicorn==0.55.0
+vine==5.1.0
+wannier90io==0.1.0b1
+wannierberri==26.11
+wcwidth==0.9.5
+websockets==17.4
+# --- not in the image: pins kept for packages nothing installs now ---
+# tzdata: in the Windows stack's freeze of 4 Dec (an earlier image layer), not in the images rebuilt from the lock
+# (7 Dec: api and worker-qe); nothing in the image requires it on Linux.
+tzdata==2026.6

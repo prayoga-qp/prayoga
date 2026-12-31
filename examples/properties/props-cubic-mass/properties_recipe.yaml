@@ -1,0 +1,43 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: 'Simple cubic s band: effective mass'
+source:
+  textbook:
+    name: cubic_s
+    params:
+      t: 1.0
+      a: 3.0
+calculations:
+- calculator: electronic.bands
+  engine: native
+  inputs:
+    path: auto
+    dk: 0.02
+    weights: none
+    emin: -6.0
+    emax: 6.0
+  note: from −6t at Γ to +6t at R
+- calculator: electronic.masses
+  engine: native
+  inputs:
+    where: point
+    k: [0.0, 0.0, 0.0]
+    band: 0
+    n_occupied: 0
+    method: perturbation
+    step: 0.005
+  note: isotropic, 0.424 mₑ
+- calculator: electronic.dos
+  engine: native
+  inputs:
+    mesh: [40, 40, 40]
+    method: tetrahedron
+    sigma: 0.05
+    energies:
+      min: -7.0
+      max: 7.0
+      n: 701
+    projections: element
+  note: √E at the band edges, flat-topped in the middle

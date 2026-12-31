@@ -1,0 +1,69 @@
+{
+  "id": "props-graphene-on-hbn",
+  "order": 5,
+  "name": "Graphene on hBN: tall Berry curvature",
+  "material": "Graphene on hBN (BC₂N) - 2D bilayer (fit)",
+  "speciality": [
+    "Slater-Koster fit (Quantum ESPRESSO)",
+    "A 33 meV gap",
+    "Berry curvature along the path",
+    "Valley Chern numbers"
+  ],
+  "summary": "A small gap from the substrate: very tall and narrow Berry curvature at K and K′ - the fit of the Graphene-on-hBN Tight Binding project.",
+  "seed": "graphene_hbn",
+  "model": "graphene_hbn_model.json",
+  "model_source": "Slater-Koster fit of Graphene-on-hBN (Quantum ESPRESSO): C, B, N p_z, made by its SKFitter recipe (examples/skfitter/graphene-on-hbn/skfitter_recipe.yaml): RMSE ≈ 73 meV overall (≈ 3 meV near E_F)",
+  "counterpart": "graphene-on-hbn",
+  "expect": "A gap of 33 meV at K and K′; Ω of the occupied bands up to ~5.4×10⁴ Å² (needs a path spacing of 0.001 1/Å); C = 0, valley Chern ∓0.72.",
+  "calculations": [
+    {
+      "calculator": "geometric.berry_curvature",
+      "inputs": {
+        "mode": "path",
+        "dk": 0.001
+      },
+      "note": "very tall, very narrow peaks at K and K′"
+    },
+    {
+      "calculator": "geometric.wilson",
+      "inputs": {},
+      "note": "Berry phases near ∓π around K and K′"
+    },
+    {
+      "calculator": "geometric.chern",
+      "inputs": {
+        "nk": 200
+      },
+      "note": "C = 0; valley Chern ∓0.72 (a small gap: closer to ±½ per Dirac cone)"
+    }
+  ],
+  "tries": [
+    {
+      "id": "coarse",
+      "title": "Path spacing 0.01 1/Å",
+      "about": "Ten times coarser: the peaks are missed or cut - a narrow feature needs a fine path.",
+      "change": {
+        "inputs": {
+          "geometric.berry_curvature": {
+            "dk": 0.01
+          }
+        }
+      }
+    },
+    {
+      "id": "wannierberri",
+      "title": "WannierBerri cross-check",
+      "about": "The same path by WannierBerri: the same tall peaks.",
+      "change": {
+        "engines": {
+          "geometric.berry_curvature": "wannierberri"
+        },
+        "inputs": {
+          "geometric.berry_curvature": {
+            "dk": 0.002
+          }
+        }
+      }
+    }
+  ]
+}

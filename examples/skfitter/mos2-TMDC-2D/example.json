@@ -1,0 +1,112 @@
+{
+  "id": "mos2-TMDC-2D",
+  "order": 9,
+  "name": "MoS2-TMDC",
+  "material": "Molybdenum disulfide (2H-MoS₂) - layered TMDC",
+  "speciality": [
+    "VASP files (spin-orbit coupling)",
+    "Transition-metal dichalcogenide: trigonal-prismatic d orbitals (dz², e′, e″)",
+    "Spin-orbit splitting at K",
+    "SHC"
+  ],
+  "summary": "The layered semiconductor behind 2D MoS₂: Mo d split by the trigonal-prismatic crystal field, S p, spin-orbit coupling, and a spin Hall conductivity that switches on when holes reach the K valleys.",
+  "code": "vasp",
+  "files": {
+    "vasprun": "vasprun.xml.gz",
+    "kpoints": "KPOINTS"
+  },
+  "seed": "mos2",
+  "cfg": {
+    "orbital_config": {
+      "Mo": [
+        "dz2",
+        "d_e2",
+        "d_e1"
+      ],
+      "S": [
+        "pxy",
+        "pz"
+      ]
+    },
+    "magnetic_orbitals": {},
+    "n_bands_below": 4,
+    "n_bands_above": 2,
+    "n_neighbors": 5,
+    "symprec": 0.001,
+    "fit_eta": false,
+    "fixed_eta": 2.5,
+    "include_soc": true,
+    "non_orthogonal": false,
+    "model_states_only": false,
+    "tb_nelect": 28
+  },
+  "opts": {
+    "method": "ls",
+    "n_starts": 3,
+    "refine_max_nfev": 60,
+    "seed": 0
+  },
+  "start_set": "harrison",
+  "overrides": {
+    "e_orbit0_Mo_dz2": [
+      -1.0,
+      -2.5,
+      0.5
+    ],
+    "e_orbit0_Mo_d_e2": [
+      0.5,
+      -1.0,
+      2.5
+    ],
+    "e_orbit0_Mo_d_e1": [
+      3.0,
+      1.5,
+      6.0
+    ],
+    "lambda_Mo_d": [
+      0.075,
+      0.0,
+      0.3
+    ],
+    "lambda_S_p": [
+      0.05,
+      0.0,
+      0.12
+    ]
+  },
+  "properties_continue": {
+    "what": "bands with ⟨σz⟩ (spin-orbit splitting at K), the spin Berry curvature and the spin Hall conductivity",
+    "calculations": [
+      {
+        "calculator": "electronic.bands",
+        "inputs": {
+          "weights": "spin"
+        }
+      },
+      {
+        "calculator": "geometric.spin_berry"
+      },
+      {
+        "calculator": "geometric.shc",
+        "inputs": {
+          "mesh": [
+            40,
+            40,
+            10
+          ],
+          "energies": {
+            "min": -2,
+            "max": 1,
+            "n": 151
+          }
+        }
+      }
+    ]
+  },
+  "steps": {
+    "dft": "The two VASP files (bulk 2H-MoS₂ with spin-orbit coupling) are chosen: press Read the DFT data.",
+    "setup": "Mo dz², e′ (dxy, dx²-y²), e″ (dxz, dyz); S pxy, pz; 4 band pairs below and 2 above E_F; 28 TB electrons: press Run fit (one to three minutes).",
+    "result": "About 115 meV over the window, about 105 meV near E_F; λ(Mo, d) near 0.12 eV; indirect gap 0.91 eV (DFT 0.97). Next: properties.",
+    "properties": "Export the Wannier files for other codes (the band check runs on them); then Continue in Properties: bands with ⟨σz⟩ (spin-orbit splitting at K), the spin Berry curvature and the spin Hall conductivity."
+  }
+}

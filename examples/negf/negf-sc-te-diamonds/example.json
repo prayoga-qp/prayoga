@@ -1,0 +1,148 @@
+{
+ "id": "negf-sc-te-diamonds",
+ "order": 14,
+ "name": "Te-Wire-Coulomb-Diamonds",
+ "material": "Te nanowire, 65 nm, 300 nm between the contacts (continuum hole band)",
+ "speciality": [
+  "Continuum model",
+  "Coulomb blockade",
+  "Rate equations",
+  "Experiment"
+ ],
+ "summary": "The gate map of the Te/PdₓTe measurements at B_z = 2 T: the wire, weakly coupled at both ends, charges one hole at a time - zero-conductance diamonds whose height is the addition energy (charging energy plus level spacing). The wire is a continuum hole band on a 10 nm grid, its levels from the model.",
+ "seed": "te_hole_wire",
+ "model": "te_hole_wire_model.json",
+ "model_source": "Continuum (k·p) hole band of Te: masses 0.11, 0.11, 0.26 mₑ, radial spin–orbit 20 meV nm (a starting point - fit it to the Te Wannier model at H), 65 nm circle on a 10 nm grid",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 30,
+   "cells": {
+    "1": 1,
+    "2": 1
+   },
+   "lead_cells": 1,
+   "supercell": null
+  },
+  "calc": "cb_map",
+  "form": {
+   "name": "Te wire, B_z = 2 T, gate map"
+  },
+  "sc": {
+   "contacts": [
+    {
+     "name": "PdTe",
+     "delta_meV": 0.3,
+     "Tc_K": 4.5,
+     "Bc_T": [
+      0.9,
+      0.9,
+      1.4
+     ]
+    }
+   ],
+   "left": 0,
+   "right": 0,
+   "B_T": [
+    0,
+    0,
+    2.0
+   ],
+   "g": 2.0,
+   "peierls": false,
+   "mu_meV": -2.6,
+   "temperature_K": 0.05,
+   "charging_energy_meV": 0.3,
+   "bias": {
+    "min_mV": -1.0,
+    "max_mV": 1.0,
+    "n": 81
+   },
+   "cb": {
+    "levels": "model",
+    "n_levels": 6,
+    "lever_arm": 0.05,
+    "n0": 0.0,
+    "gate_mV": {
+     "min": -20.0,
+     "max": 20.0,
+     "n": 161
+    },
+    "gamma_L_ueV": 1.0,
+    "gamma_R_ueV": 1.0,
+    "rates": "constant",
+    "dynes_meV": 0.01
+   }
+  }
+ },
+ "expect": "Coulomb diamonds: zero conductance inside, closing at zero bias at the charge degeneracies; heights = the addition energies (0.3 meV plus the level spacing). At 2 T the PdₓTe contacts are normal (B_z > 1.4 T), so the diamonds touch at zero bias.",
+ "steps": {
+  "model": "A continuum hole band (Model step, Continuum wire): 65 nm circle, 10 nm grid - 37 grid points per slice.",
+  "device": "30 slices = 300 nm between the contacts.",
+  "contacts": "PdₓTe contacts (Δ 0.3 meV, critical fields 0.9, 0.9, 1.4 T) as both leads; B = 2 T along z; E_C = 0.3 meV.",
+  "calc": "Coulomb diamonds: 6 levels of the wire nearest μ, lever arm 0.05, V_g −20 … 20 mV × V −1 … 1 mV."
+ },
+ "tries": [
+  {
+   "id": "zero_field",
+   "title": "At zero field",
+   "about": "The contacts are superconducting: the diamonds open by 2Δ per contact (a gap of ±1.2 mV in bias around each degeneracy) - Coulomb blockade inside the superconducting gap.",
+   "change": {
+    "memory": {
+     "sc": {
+      "B_T": [
+       0,
+       0,
+       0
+      ],
+      "bias": {
+       "min_mV": -2.0,
+       "max_mV": 2.0,
+       "n": 81
+      }
+     },
+     "form": {
+      "name": "Te wire, B = 0"
+     }
+    }
+   }
+  },
+  {
+   "id": "big_ec",
+   "title": "A larger charging energy (1 meV)",
+   "about": "A shorter or thinner wire, or less screening: bigger diamonds.",
+   "change": {
+    "memory": {
+     "sc": {
+      "charging_energy_meV": 1.0,
+      "bias": {
+       "min_mV": -2.0,
+       "max_mV": 2.0,
+       "n": 81
+      }
+     },
+     "form": {
+      "name": "Te wire, E_C = 1 meV"
+     }
+    }
+   }
+  },
+  {
+   "id": "wavefunction",
+   "title": "Rates from the wavefunctions",
+   "about": "Each level couples to the contacts by its weight at the wire's ends: lines of different strength.",
+   "change": {
+    "memory": {
+     "sc": {
+      "cb": {
+       "rates": "wavefunction"
+      }
+     },
+     "form": {
+      "name": "Te wire, rates from the wavefunctions"
+     }
+    }
+   }
+  }
+ ]
+}

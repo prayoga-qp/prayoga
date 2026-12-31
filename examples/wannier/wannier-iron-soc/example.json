@@ -1,0 +1,85 @@
+{
+ "id": "wannier-iron-soc",
+ "order": 7,
+ "name": "Iron-spin-orbit-Wannier",
+ "seed": "fe_soc",
+ "dft_example": "dft-fe-soc",
+ "material": "Iron, bcc (1 atom), ferromagnetic with spin-orbit coupling, moment along z - spinor Wannier functions",
+ "speciality": [
+  "Wannier90",
+  "Spin-orbit coupling",
+  "Spinors",
+  "Ferromagnet"
+ ],
+ "summary": "Eighteen s, p, d spinor functions of bcc iron with spin-orbit coupling, with their spin matrices σ(R): the model for Zeeman and exchange fields and for the anomalous Hall effect in Properties.",
+ "expect": "Ω = 16.04 Å² (eighteen spinors: d about 0.45 Å² on the atom, s and p 1.4-1.5 Å² about 1.3 Å from it); exact on the 8³ mesh; 7.8 meV RMS (75 meV largest) along the path in the frozen window up to E_F + 6 eV; spin matrices σ(R) kept. The shipped run reports the disentanglement as not converged only because the tolerance 1e-9 was written to the .win as 0 (issue 39, fixed); Ω_I had stopped changing.",
+ "recipe": "recipe.json",
+ "dft": {
+  "recipe": "dft/recipe.json",
+  "run": "dft/summary.json",
+  "files": [
+   "dft/qe_bands.in",
+   "dft/qe_bands.xml.gz",
+   "dft/qe_density.zip",
+   "dft/qe_projwfc_up.gz",
+   "dft/qe_scf.out"
+  ]
+ },
+ "wannier": {
+  "summary": "wannier/wannier_summary.json",
+  "bands": "wannier/wannier_bands.json",
+  "files": [
+   "wannier/fe_soc.eig.gz",
+   "wannier/fe_soc.win",
+   "wannier/fe_soc.wout.gz",
+   "wannier/fe_soc_band.dat.gz",
+   "wannier/fe_soc_centres.xyz",
+   "wannier/fe_soc_hr.dat.gz",
+   "wannier/fe_soc_model.json.gz",
+   "wannier/fe_soc_wsvec.dat.gz"
+  ]
+ },
+ "steps": {
+  "source": "The DFT run of this project: the recipe of the DFT illustrative project Fe with spin-orbit coupling (PseudoDojo fully relativistic), with its charge density kept - its spin (spin-orbit) gives spinor functions.",
+  "mesh": "8 × 8 × 8 (512 k-points, Advanced plan).",
+  "projections": "Fe: s, p, d - eighteen spinor functions (num_wann counted × 2).",
+  "windows": "exclude_bands 1-8 (3s, 3p semicore, as spinors), outer −10 … 32 eV, frozen up to E_F + 6 eV.",
+  "results": "Bands: the spin-orbit gaps at band crossings, the exchange splitting; the spin-degeneracy check stays off - a ferromagnet has no Kramers pairs; the run's spin matrices σ(R) (Results → files)."
+ },
+ "tries": [
+  {
+   "id": "mesh10",
+   "title": "A finer mesh: 10 × 10 × 10",
+   "about": "1000 k-points: the hoppings at the edge of the Wigner-Seitz supercell (2.2 meV on 8³) shrink; most of the time goes to wannier90.x.",
+   "change": {
+    "recipe": {
+     "mesh": [
+      10,
+      10,
+      10
+     ]
+    }
+   }
+  },
+  {
+   "id": "frozen4",
+   "title": "Frozen window up to E_F + 4 eV",
+   "about": "Fewer s-p states kept exactly: compare the band error and the spreads of the s and p functions.",
+   "change": {
+    "recipe": {
+     "windows": {
+      "outer": [
+       -10.0,
+       32.0
+      ],
+      "frozen": [
+       -10.0,
+       4.0
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "reference": "Made on PRAYOGA's own docker stack (Quantum ESPRESSO 7.5 compiled from source and Wannier90 3.1.0 in the QE worker; PSL and PseudoDojo pseudopotentials as in the DFT illustrative project): the DFT run on 12 processes (10 Oct 2026), the Wannier run again from that DFT run on 24 processes (29 Nov 2026, issue 37: the run Properties and the paper's Fig. 3 use). To keep the project small its .chk is not included: \"more iterations\" needs a run of your own (a \"try this\" or a new run); the model file holds the position and spin matrices, and \"the model again\" keeps them."
+}

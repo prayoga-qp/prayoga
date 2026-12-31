@@ -1,0 +1,112 @@
+Wannier90 3.1.0, MPI build: on the nodes other than root, overlap_read and dis_main / dis_extract pass
+unallocated root-only arrays (m_matrix_orig, m_matrix, ceamp, cham) to comms_scatterv / comms_gatherv, whose
+dummies are assumed-shape. Undefined behaviour that works at -O0 and segfaults at -O1 and above with gfortran 13
+(PRAYOGA CI, Oct 2026: silicon route A on 2 processes, exit 139). Fix: 1-element placeholders on those nodes,
+deallocated with the others. Results equal the serial build's (silicon: Omega 14.153905683 A^2 both).
+
+--- a/src/overlap.F90
++++ b/src/overlap.F90
+@@ -64,6 +64,11 @@
+       if (on_root) then
+         allocate (m_matrix_orig(num_bands, num_bands, nntot, num_kpts), stat=ierr)
+         if (ierr /= 0) call io_error('Error in allocating m_matrix_orig in overlap_read')
++      else
++        ! PRAYOGA: a placeholder on the other nodes - comms_scatterv takes it as an assumed-shape argument, and an
++        ! unallocated actual argument segfaults in optimised builds (gfortran 13, -O1 and above)
++        allocate (m_matrix_orig(1, 1, 1, 1), stat=ierr)
++        if (ierr /= 0) call io_error('Error in allocating m_matrix_orig in overlap_read')
+       endif
+       allocate (m_matrix_orig_local(num_bands, num_bands, nntot, counts(my_node_id)), stat=ierr)
+       if (ierr /= 0) call io_error('Error in allocating m_matrix_orig_local in overlap_read')
+@@ -76,6 +81,9 @@
+         allocate (m_matrix(num_wann, num_wann, nntot, num_kpts), stat=ierr)
+         if (ierr /= 0) call io_error('Error in allocating m_matrix in overlap_read')
+         m_matrix = cmplx_0
++      else
++        allocate (m_matrix(1, 1, 1, 1), stat=ierr)   ! PRAYOGA: placeholder, as m_matrix_orig above
++        if (ierr /= 0) call io_error('Error in allocating m_matrix in overlap_read')
+       endif
+       allocate (m_matrix_local(num_wann, num_wann, nntot, counts(my_node_id)), stat=ierr)
+       if (ierr /= 0) call io_error('Error in allocating m_matrix_local in overlap_read')
+@@ -563,12 +571,10 @@
+       deallocate (a_matrix, stat=ierr)
+       if (ierr /= 0) call io_error('Error deallocating a_matrix in overlap_dealloc')
+     end if
+-    if (on_root) then
+     if (allocated(m_matrix_orig)) then
+       deallocate (m_matrix_orig, stat=ierr)
+       if (ierr /= 0) call io_error('Error deallocating m_matrix_orig in overlap_dealloc')
+     endif
+-    endif
+     if (allocated(m_matrix_orig_local)) then
+       deallocate (m_matrix_orig_local, stat=ierr)
+       if (ierr /= 0) call io_error('Error deallocating m_matrix_orig_local in overlap_dealloc')
+@@ -588,11 +594,9 @@
+ !    if (ierr/=0) call io_error('Error deallocating m_matrix_local in overlap_dealloc')
+ !    deallocate ( u_matrix, stat=ierr )
+ !    if (ierr/=0) call io_error('Error deallocating u_matrix in overlap_dealloc')
+-    if (on_root) then
+-      if (allocated(m_matrix)) then
+-        deallocate (m_matrix, stat=ierr)
+-        if (ierr /= 0) call io_error('Error deallocating m_matrix in overlap_dealloc')
+-      endif
++    if (allocated(m_matrix)) then
++      deallocate (m_matrix, stat=ierr)
++      if (ierr /= 0) call io_error('Error deallocating m_matrix in overlap_dealloc')
+     endif
+     if (allocated(m_matrix_local)) then
+       deallocate (m_matrix_local, stat=ierr)
+--- a/src/disentangle.F90
++++ b/src/disentangle.F90
+@@ -187,6 +187,11 @@
+       if (on_root) then
+         allocate (m_matrix(num_wann, num_wann, nntot, num_kpts), stat=ierr)
+         if (ierr /= 0) call io_error('Error in allocating m_matrix in dis_main')
++      elseif (.not. allocated(m_matrix)) then
++        ! PRAYOGA: a placeholder on the other nodes for comms_gatherv's assumed-shape argument (an unallocated
++        ! actual argument segfaults in optimised builds)
++        allocate (m_matrix(1, 1, 1, 1), stat=ierr)
++        if (ierr /= 0) call io_error('Error in allocating m_matrix in dis_main')
+       endif
+       allocate (m_matrix_local(num_wann, num_wann, nntot, counts(my_node_id)), stat=ierr)
+       if (ierr /= 0) call io_error('Error in allocating m_matrix_local in dis_main')
+@@ -204,6 +209,11 @@
+       if (on_root) then
+         allocate (m_matrix(num_wann, num_wann, nntot, num_kpts), stat=ierr)
+         if (ierr /= 0) call io_error('Error in allocating m_matrix in dis_main')
++      elseif (.not. allocated(m_matrix)) then
++        ! PRAYOGA: a placeholder on the other nodes for comms_gatherv's assumed-shape argument (an unallocated
++        ! actual argument segfaults in optimised builds)
++        allocate (m_matrix(1, 1, 1, 1), stat=ierr)
++        if (ierr /= 0) call io_error('Error in allocating m_matrix in dis_main')
+       endif
+       allocate (m_matrix_local(num_wann, num_wann, nntot, counts(my_node_id)), stat=ierr)
+       if (ierr /= 0) call io_error('Error in allocating m_matrix_local in dis_main')
+@@ -2036,6 +2046,9 @@
+       if (ierr /= 0) call io_error('Error allocating ceamp in dis_extract')
+       allocate (cham(num_bands, num_bands, num_kpts), stat=ierr)
+       if (ierr /= 0) call io_error('Error allocating cham in dis_extract')
++    else
++      allocate (ceamp(1, 1, 1), cham(1, 1, 1), stat=ierr)   ! PRAYOGA: placeholders, as m_matrix in dis_main
++      if (ierr /= 0) call io_error('Error allocating ceamp in dis_extract')
+     endif
+ 
+     if (.not. dis_converged) then
+@@ -2221,7 +2234,7 @@
+     deallocate (history, stat=ierr)
+     if (ierr /= 0) call io_error('Error deallocating history in dis_extract')
+ 
+-    if (on_root) then
++    if (allocated(cham)) then
+       deallocate (cham, stat=ierr)
+       if (ierr /= 0) call io_error('Error deallocating cham in dis_extract')
+     endif
+@@ -2233,7 +2246,7 @@
+       deallocate (camp_loc, stat=ierr)
+       if (ierr /= 0) call io_error('Error deallocating camp_loc in dis_extract')
+     endif
+-    if (on_root) then
++    if (allocated(ceamp)) then
+       deallocate (ceamp, stat=ierr)
+       if (ierr /= 0) call io_error('Error deallocating ceamp in dis_extract')
+     endif

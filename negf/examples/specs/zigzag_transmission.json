@@ -1,0 +1,7 @@
+{
+  "name": "Zigzag graphene ribbon, 8 chains",
+  "model": {"file": "negf/examples/models/graphene_pz_model.json"},
+  "transport_axis": 0, "length": 6, "cells": {"1": 8, "2": 1},
+  "calculation": "transmission",
+  "energies": {"min": -3.0, "max": 3.0, "n": 301}
+}

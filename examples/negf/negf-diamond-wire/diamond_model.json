@@ -1,0 +1,125 @@
+{
+ "format": "prayog-sk-model",
+ "version": 1,
+ "lattice": [
+  [
+   0.0,
+   1.7834999999999999,
+   1.7834999999999999
+  ],
+  [
+   1.7834999999999999,
+   0.0,
+   1.7834999999999999
+  ],
+  [
+   1.7834999999999999,
+   1.7834999999999999,
+   0.0
+  ]
+ ],
+ "species": [
+  "C",
+  "C"
+ ],
+ "frac_coords": [
+  [
+   0.5,
+   0.5,
+   0.5
+  ],
+  [
+   0.7500000000000001,
+   0.7500000000000001,
+   0.7500000000000001
+  ]
+ ],
+ "site_orbitals": [
+  [
+   "s",
+   "p",
+   "d"
+  ],
+  [
+   "s",
+   "p",
+   "d"
+  ]
+ ],
+ "eq_site_map": [
+  0,
+  0
+ ],
+ "moment_signs": [
+  1,
+  1
+ ],
+ "parent_sites": [
+  0,
+  1
+ ],
+ "settings": {
+  "n_neighbors": 2,
+  "soc": false,
+  "is_magnetic": false,
+  "non_orthogonal": false,
+  "cutoff": 2.622,
+  "d0": 1.5445563076495459
+ },
+ "efermi": 16.1368,
+ "params": {
+  "e_orbit0_C_s": 9.0564531858357,
+  "e_orbit0_C_p": 4.182509989348559,
+  "e_orbit0_C_d": 14.999808950703517,
+  "e_site0_C_s": 9.0564531858357,
+  "e_site0_C_p": 4.182509989348559,
+  "e_site0_C_d": 14.999808950703517,
+  "e_site1_C_s": 9.0564531858357,
+  "e_site1_C_p": 4.182509989348559,
+  "e_site1_C_d": 14.999808950703517,
+  "v_ddd_0": 1.7531291453888165,
+  "v_ddp_0": -0.12598965397416248,
+  "v_dds_0": -1.4749070156008444,
+  "v_pdp_0": 2.8879153553621393,
+  "v_pds_0": -5.463981669422041,
+  "v_ppp_0": -1.45073199484243,
+  "v_pps_0": 7.2873683945828,
+  "v_sds_0": -6.8387809874941095,
+  "v_sps_0": 4.613162965433725,
+  "v_sss_0": -4.51973419317976,
+  "eta_ddd": 2.5,
+  "eta_ddp": 2.5,
+  "eta_dds": 2.5,
+  "eta_pdp": 2.5,
+  "eta_pds": 2.5,
+  "eta_ppp": 2.5,
+  "eta_pps": 2.5,
+  "eta_sds": 2.5,
+  "eta_sps": 2.5,
+  "eta_sss": 2.5
+ },
+ "source": {
+  "made_by": "tools/negf_examples/make_models.py",
+  "seed": "diamond",
+  "fit_rmse_meV": 810.35,
+  "cfg": {
+   "orbital_config": {
+    "C": [
+     "s",
+     "p",
+     "d"
+    ]
+   },
+   "magnetic_orbitals": {},
+   "n_bands_below": 4,
+   "n_bands_above": 4,
+   "n_neighbors": 2,
+   "symprec": 0.001,
+   "fit_eta": false,
+   "fixed_eta": 2.5,
+   "include_soc": false,
+   "non_orthogonal": false,
+   "tb_nelect": null
+  }
+ }
+}

@@ -1,0 +1,524 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "Pt (Fm-3m) (111) 2x2: CO@fcc (18 atoms)",
+ "description": "CO@fcc on the (111) 2x2 surface of Pt (Fm-3m) (1 on 4 top-layer atoms: 0.25 monolayer), made by the surface builder.",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     5.5496568615,
+     -0.0,
+     0.0
+    ],
+    [
+     2.7748284307,
+     4.8061438243,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     26.7969137791
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Pt",
+    0.25,
+    0.25,
+    0.3265301397
+   ],
+   [
+    "Pt",
+    0.75,
+    0.25,
+    0.3265301397
+   ],
+   [
+    "Pt",
+    0.25,
+    0.75,
+    0.3265301397
+   ],
+   [
+    "Pt",
+    0.75,
+    0.75,
+    0.3265301397
+   ],
+   [
+    "Pt",
+    0.0833333333,
+    0.0833333333,
+    0.4110786047
+   ],
+   [
+    "Pt",
+    0.5833333333,
+    0.0833333333,
+    0.4110786047
+   ],
+   [
+    "Pt",
+    0.0833333333,
+    0.5833333333,
+    0.4110786047
+   ],
+   [
+    "Pt",
+    0.5833333333,
+    0.5833333333,
+    0.4110786047
+   ],
+   [
+    "Pt",
+    0.4166666693,
+    0.4166664173,
+    0.4985129889
+   ],
+   [
+    "Pt",
+    0.9174622906,
+    0.4150752043,
+    0.4969833223
+   ],
+   [
+    "Pt",
+    0.4150754251,
+    0.917462082,
+    0.4969833225
+   ],
+   [
+    "Pt",
+    0.9174622738,
+    0.9174620786,
+    0.4969833247
+   ],
+   [
+    "Pt",
+    0.2522800994,
+    0.2522795273,
+    0.5876203141
+   ],
+   [
+    "Pt",
+    0.7454398071,
+    0.2522795257,
+    0.5876202823
+   ],
+   [
+    "Pt",
+    0.2522800883,
+    0.745439254,
+    0.5876202503
+   ],
+   [
+    "Pt",
+    0.7499999942,
+    0.749999408,
+    0.5818555416
+   ],
+   [
+    "C",
+    0.0833333256,
+    0.083332767,
+    0.6380127995
+   ],
+   [
+    "O",
+    0.0833333273,
+    0.0833323184,
+    0.6823241418
+   ]
+  ]
+ },
+ "species": {
+  "Pt": {
+   "pseudo": "pt_pbe_v1.4.uspp.F.UPF"
+  },
+  "C": {
+   "pseudo": "C.pbe-n-kjpaw_psl.1.0.0.sssp.UPF"
+  },
+  "O": {
+   "pseudo": "O.pbe-n-kjpaw_psl.0.1.UPF"
+  }
+ },
+ "spin": "none",
+ "cutoffs": {
+  "ecutwfc": 50.0,
+  "ecutrho": 400.0
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "scf": {
+  "kmesh": [
+   7,
+   7,
+   1
+  ]
+ },
+ "bands": {
+  "nbnd": 153,
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     15,
+     "G"
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     8,
+     "M"
+    ],
+    [
+     0.6666666667,
+     0.3333333333,
+     0.0,
+     17,
+     "K"
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1,
+     "G"
+    ]
+   ]
+  },
+  "conv_thr": 2.7e-07,
+  "diago_full_acc": false
+ },
+ "electrons": {
+  "conv_thr": 1e-09
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "SSSP 1.3.0 PBE efficiency"
+ },
+ "extra": {
+  "control": {
+   "tefield": true,
+   "dipfield": true
+  },
+  "system": {
+   "edir": 3,
+   "emaxpos": 0.925365,
+   "eopreg": 0.055977,
+   "eamp": 0.0
+  }
+ },
+ "surface": {
+  "kind": "adsorbate",
+  "label": "(111) 2x2",
+  "host": "Pt (Fm-3m)",
+  "miller": [
+   1,
+   1,
+   1
+  ],
+  "miller_primitive": [
+   1,
+   1,
+   1
+  ],
+  "termination": 0,
+  "shift": 0.5,
+  "symmetric": true,
+  "stoichiometric": true,
+  "polar": null,
+  "top": "Pt",
+  "bottom": "Pt",
+  "supercell": [
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    2
+   ]
+  ],
+  "cells": 4,
+  "layers": 4,
+  "layer_z_A": [
+   8.75,
+   11.0156,
+   13.2813,
+   15.5469
+  ],
+  "layer_atoms": [
+   [
+    1,
+    2,
+    3,
+    4
+   ],
+   [
+    5,
+    6,
+    7,
+    8
+   ],
+   [
+    9,
+    10,
+    11,
+    12
+   ],
+   [
+    13,
+    14,
+    15,
+    16
+   ]
+  ],
+  "top_layer": [
+   13,
+   14,
+   15,
+   16
+  ],
+  "bottom_layer": [
+   1,
+   2,
+   3,
+   4
+  ],
+  "fixed_layers": [
+   1,
+   2
+  ],
+  "fix": "bottom",
+  "area_A2": 26.67245,
+  "vacuum_A": 20.0,
+  "thickness_A": 6.7969,
+  "slab_z": [
+   0.32653,
+   0.580176
+  ],
+  "dipole": {
+   "tefield": true,
+   "dipfield": true,
+   "edir": 3,
+   "emaxpos": 0.925365,
+   "eopreg": 0.055977,
+   "eamp": 0.0
+  },
+  "units": 4,
+  "atoms_total": 18,
+  "adsorbates": [
+   {
+    "species": "CO",
+    "site": "fcc-1",
+    "kind": "fcc",
+    "height_A": 1.342,
+    "atoms": [
+     17,
+     18
+    ],
+    "xy_A": [
+     0.6937,
+     0.4005
+    ]
+   }
+  ],
+  "host_recipe": {
+   "format": "prayog-qe-recipe",
+   "version": 1,
+   "name": "Pt (Fm-3m)",
+   "structure": {
+    "lattice": {
+     "ibrav": 0,
+     "vectors": [
+      [
+       0.0,
+       1.9621,
+       1.9621
+      ],
+      [
+       1.9621,
+       0.0,
+       1.9621
+      ],
+      [
+       1.9621,
+       1.9621,
+       0.0
+      ]
+     ]
+    },
+    "positions": "crystal",
+    "atoms": [
+     [
+      "Pt",
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "species": {
+    "Pt": {
+     "pseudo": "pt_pbe_v1.4.uspp.F.UPF"
+    }
+   },
+   "spin": "none",
+   "cutoffs": {
+    "ecutwfc": 35,
+    "ecutrho": 280
+   },
+   "occupations": {
+    "kind": "smearing",
+    "smearing": "mv",
+    "degauss": 0.01
+   },
+   "scf": {
+    "kmesh": [
+     14,
+     14,
+     14
+    ]
+   },
+   "bands": {
+    "nbnd": "auto",
+    "path": {
+     "units": "crystal_b",
+     "points": [
+      [
+       0.0,
+       0.0,
+       0.0,
+       23,
+       "G"
+      ],
+      [
+       0.5,
+       0.0,
+       0.5,
+       12,
+       "X"
+      ],
+      [
+       0.5,
+       0.25,
+       0.75,
+       8,
+       "W"
+      ],
+      [
+       0.375,
+       0.375,
+       0.75,
+       25,
+       "K"
+      ],
+      [
+       0.0,
+       0.0,
+       0.0,
+       20,
+       "G"
+      ],
+      [
+       0.5,
+       0.5,
+       0.5,
+       14,
+       "L"
+      ],
+      [
+       0.625,
+       0.25,
+       0.625,
+       8,
+       "U"
+      ],
+      [
+       0.5,
+       0.25,
+       0.75,
+       17,
+       "W"
+      ],
+      [
+       0.5,
+       0.5,
+       0.5,
+       14,
+       "L"
+      ],
+      [
+       0.375,
+       0.375,
+       0.75,
+       1,
+       "K"
+      ],
+      [
+       0.625,
+       0.25,
+       0.625,
+       8,
+       "U"
+      ],
+      [
+       0.5,
+       0.0,
+       0.5,
+       1,
+       "X"
+      ]
+     ]
+    }
+   },
+   "electrons": {
+    "conv_thr": 1e-09
+   },
+   "protocol": {
+    "name": "balanced",
+    "library": "SSSP 1.3.0 PBE efficiency"
+   }
+  },
+  "coverage_ML": 0.25,
+  "adsorbate_label": "CO@fcc",
+  "clean": {
+   "label": "(111) 2x2",
+   "host": "Pt (Fm-3m)",
+   "miller": [
+    1,
+    1,
+    1
+   ],
+   "supercell": [
+    [
+     2,
+     0
+    ],
+    [
+     0,
+     2
+    ]
+   ],
+   "cells": 4,
+   "layers": 4,
+   "termination": 0,
+   "area_A2": 26.67245,
+   "atoms_total": 16
+  },
+  "slab_atoms": 16
+ }
+}

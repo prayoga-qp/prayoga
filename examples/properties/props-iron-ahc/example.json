@@ -1,0 +1,80 @@
+{
+  "id": "props-iron-ahc",
+  "order": 9,
+  "name": "Iron: anomalous Hall conductivity",
+  "material": "Iron (Fe) - BCC (fit)",
+  "speciality": [
+    "Slater-Koster fit (VASP)",
+    "Magnetic + spin-orbit",
+    "AHC",
+    "WannierBerri cross-check"
+  ],
+  "summary": "The anomalous Hall conductivity of a ferromagnetic metal from the Berry curvature of all occupied states - the fit of the Iron-Magnetic Tight Binding project.",
+  "seed": "fe",
+  "model": "fe_model.json",
+  "model_source": "Slater-Koster fit of Iron-Magnetic (VASP, spin-polarised): Fe s p d, exchange splitting, λ added by hand, RMSE ≈ 143 meV",
+  "counterpart": "iron-magnetic",
+  "expect": "DFT spin polarization (reported as 'magnetization') along +z → σ_xy(E_F) ≈ −608 S/cm (the Wannier model wannier-iron-soc: ≈ −700 S/cm). Wannier90 tutorial 18 uses −z (starting_magnetization(1) = -1) → +757 S/cm. First principles (Yao et al.) 751 S/cm and measured about 1030 S/cm, in size; the largest |σ_xy| ≈ 1100 S/cm about 1.1 eV below E_F.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {
+        "weights": "spin"
+      },
+      "note": "majority and minority d bands shifted apart by δ(Fe, d) ≈ 2.2 eV"
+    },
+    {
+      "calculator": "geometric.ahc",
+      "inputs": {
+        "mesh": [
+          40,
+          40,
+          40
+        ],
+        "energies": {
+          "min": -2,
+          "max": 2,
+          "n": 201
+        }
+      },
+      "note": "σ_xy(E_F) ≈ −608 S/cm (DFT spin polarization (reported as 'magnetization') along +z; Wannier90 tutorial 18 uses −z → +757 S/cm); the Fermi-sea sum converges slowly: the refinement samples the spikes of Ω near avoided crossings"
+    }
+  ],
+  "tries": [
+    {
+      "id": "norefine",
+      "title": "No adaptive refinement",
+      "about": "The same 40³ mesh without refining the hot spots: a different, less converged value - the spikes need it.",
+      "change": {
+        "calculator": "geometric.ahc",
+        "inputs": {
+          "geometric.ahc": {
+            "refine": false
+          }
+        }
+      }
+    },
+    {
+      "id": "wannierberri",
+      "title": "WannierBerri cross-check",
+      "about": "The AHC by WannierBerri on the same mesh (kT = 0, no refinement), against native with the same settings.",
+      "change": {
+        "calculator": "geometric.ahc",
+        "engines": {
+          "geometric.ahc": "wannierberri"
+        },
+        "inputs": {
+          "geometric.ahc": {
+            "mesh": [
+              24,
+              24,
+              24
+            ],
+            "smearing": 0,
+            "refine": false
+          }
+        }
+      }
+    }
+  ]
+}

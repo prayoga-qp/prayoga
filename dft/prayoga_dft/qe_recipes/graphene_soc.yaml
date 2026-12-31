@@ -1,0 +1,33 @@
+# Graphene with spin-orbit coupling (from tools/qe_2d/run_qe_2d.sh graphene_soc; illustrative project "graphene-soc").
+format: prayog-qe-recipe
+version: 1
+name: Graphene with spin-orbit coupling
+description: >-
+  Monolayer graphene (a = 2.467 A, PBE) with 20 A of vacuum, fully relativistic PAW, noncollinear spins with
+  spin-orbit coupling. Tight convergence for the micro-eV spin-orbit gap at K. About 10-30 min on 4 cores.
+structure:
+  lattice: {ibrav: 4, a: 2.467, c: 20.0}          # hexagonal; lengths in Angstrom
+  positions: crystal
+  atoms:
+    - [C, 0.333333333333, 0.666666666667, 0.0]
+    - [C, 0.666666666667, 0.333333333333, 0.0]
+species:
+  C: {mass: 12.011, pseudo: C.rel-pbe-n-kjpaw_psl.1.0.0.UPF}
+spin: soc
+cutoffs: {ecutwfc: 50, ecutrho: 400}             # Ry
+occupations: {kind: smearing, smearing: mv, degauss: 0.005}
+electrons: {conv_thr: 1.0e-10, mixing_beta: 0.3, diago_full_acc: true}
+scf:
+  kmesh: [24, 24, 1]                             # a multiple of 3: K is on the grid
+  nbnd: 16
+bands:
+  nbnd: 24
+  conv_thr: 1.0e-13                              # the spin-orbit gap at K is only micro-eV
+  path:
+    units: crystal_b
+    points:
+      - [0.0, 0.0, 0.0, 40, G]
+      - [0.5, 0.0, 0.0, 24, M]
+      - [0.333333333333, 0.333333333333, 0.0, 48, K]
+      - [0.0, 0.0, 0.0, 1, G]
+projwfc: {deltae: 0.05, lsym: false}

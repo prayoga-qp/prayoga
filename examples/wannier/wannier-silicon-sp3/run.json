@@ -1,0 +1,25 @@
+{
+ "seconds": {
+  "dft": 29.8,
+  "wannier": 57.0
+ },
+ "dft_files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_density.zip"
+ ],
+ "wannier_files": [
+  "silicon.chk.gz",
+  "silicon.eig.gz",
+  "silicon.win",
+  "silicon.wout.gz",
+  "silicon_band.dat.gz",
+  "silicon_centres.xyz",
+  "silicon_hr.dat.gz",
+  "silicon_model.json.gz",
+  "silicon_tb.dat.gz",
+  "silicon_wsvec.dat.gz"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "seconds": {
+  "dft": 52.6,
+  "wannier": 248.9
+ },
+ "dft_files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "qe_density.zip"
+ ],
+ "wannier_files": [
+  "bilayer.chk.gz",
+  "bilayer.eig.gz",
+  "bilayer.win",
+  "bilayer.wout.gz",
+  "bilayer_band.dat.gz",
+  "bilayer_centres.xyz",
+  "bilayer_hr.dat.gz",
+  "bilayer_model.json.gz",
+  "bilayer_tb.dat.gz",
+  "bilayer_wsvec.dat.gz"
+ ]
+}

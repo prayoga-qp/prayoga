@@ -1,0 +1,216 @@
+{
+ "seed": "ph_mgo",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 5.6309,
+  "fermi_source": "highest occupied level",
+  "gap_eV": 4.722777,
+  "kpoints_path": 151,
+  "bands": 12,
+  "electrons": 8.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 153.6,
+  "steps": {
+   "scf": {
+    "seconds": 3.0,
+    "returncode": 0,
+    "iterations": 27
+   },
+   "phonons": {
+    "seconds": 129.3,
+    "returncode": 0
+   },
+   "q2r": {
+    "seconds": 1.5,
+    "returncode": 0
+   },
+   "matdyn": {
+    "seconds": 1.5,
+    "returncode": 0
+   },
+   "matdyn_dos": {
+    "seconds": 8.5,
+    "returncode": 0
+   },
+   "bands": {
+    "seconds": 7.6,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.0,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands: pw.x reported 5 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": true,
+  "band_overlap": false,
+  "vbm_point": 1,
+  "cbm_point": 1,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -1027.730245,
+  "surface": null,
+  "scf_from": null,
+  "spin_texture": null,
+  "phonons": {
+   "q_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "part": null,
+   "qmesh": [
+    4,
+    4,
+    4
+   ],
+   "q_irreducible": 8,
+   "max_cm1": 701.1,
+   "min_cm1": 0.0,
+   "gamma_cm1": [
+    0.0,
+    0.0,
+    0.0,
+    396.54,
+    396.54,
+    701.1
+   ],
+   "gamma_raw_cm1": [
+    4.44,
+    4.44,
+    4.44,
+    396.54,
+    396.54,
+    396.54
+   ],
+   "imaginary": null,
+   "epsilon_inf": 3.1223
+  },
+  "recipe": "MgO (rock salt) phonons, DFPT",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "ph_mgo"
+ },
+ "meta": {
+  "formula": "MgO",
+  "spacegroup": "Fm-3m",
+  "efermi": 5.6309,
+  "nelect": 8.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Mg",
+    "Z": 12,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "symbol": "O",
+    "Z": 8,
+    "frac": [
+     0.5,
+     0.5,
+     0.5
+    ]
+   }
+  ],
+  "elements": [
+   "Mg",
+   "O"
+  ],
+  "lattice": [
+   [
+    0.0,
+    2.106,
+    2.106
+   ],
+   [
+    2.106,
+    0.0,
+    2.106
+   ],
+   [
+    2.106,
+    2.106,
+    0.0
+   ]
+  ],
+  "nk": 151,
+  "nbands": 12,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.978333762357738,
+  "projected_shells": {
+   "Mg": [
+    "3P",
+    "3S"
+   ],
+   "O": [
+    "2P",
+    "2S"
+   ]
+  },
+  "moments": null,
+  "jm_cols": null,
+  "magnetism": {
+   "magnetic": false,
+   "sites": [],
+   "net": 0.0,
+   "min": null,
+   "max": null,
+   "elements": null,
+   "kind": "non-magnetic",
+   "text": "no"
+  }
+ },
+ "warnings": [
+  "Quantum ESPRESSO: bands: pw.x reported 5 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+ ],
+ "phonon_part": null
+}

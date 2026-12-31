@@ -1,0 +1,119 @@
+{
+ "system": "AB bilayer graphene, d = 3.35 \u00c5, p_z Wannier functions (18x18x1)",
+ "fields": [
+  {
+   "E_V_per_A": 0.0,
+   "bare": {
+    "gap_K": 2.0294665947773183e-10,
+    "gap_min": 2.0294665947773183e-10
+   },
+   "model": {
+    "gap_K": 2.949498284499086e-12,
+    "gap_min": 2.949498284499086e-12,
+    "max_band_diff_vs_bare": 0.03568177924421567,
+    "max_shift_diff_vs_bare": 0.0
+   },
+   "centres_only": {
+    "gap_K": 2.949498284499086e-12,
+    "gap_min": 2.949498284499086e-12,
+    "max_band_diff_vs_bare": 0.03568177924421567,
+    "max_shift_diff_vs_bare": 0.0
+   }
+  },
+  {
+   "E_V_per_A": 0.05,
+   "bare": {
+    "gap_K": 0.16655821054991687,
+    "gap_min": 0.14205638302033052
+   },
+   "model": {
+    "gap_K": 0.1665696916131652,
+    "gap_min": 0.14224080088595453,
+    "max_band_diff_vs_bare": 0.035170508788445076,
+    "max_shift_diff_vs_bare": 0.0005112912721763063
+   },
+   "centres_only": {
+    "gap_K": 0.1682904999980865,
+    "gap_min": 0.14329882838686553,
+    "max_band_diff_vs_bare": 0.035075399741911095,
+    "max_shift_diff_vs_bare": 0.0008970870321766411
+   },
+   "screened": {
+    "gap_K": 0.0199331381368289,
+    "gap_min": 0.0199331381368289
+   }
+  },
+  {
+   "E_V_per_A": 0.1,
+   "bare": {
+    "gap_K": 0.33311532790806675,
+    "gap_min": 0.216021388498004
+   },
+   "model": {
+    "gap_K": 0.33313938185869996,
+    "gap_min": 0.21594042529656354,
+    "max_band_diff_vs_bare": 0.033849500654613784,
+    "max_shift_diff_vs_bare": 0.0018322785896018878
+   },
+   "centres_only": {
+    "gap_K": 0.3365809999962054,
+    "gap_min": 0.21736387791324463,
+    "max_band_diff_vs_bare": 0.033494617477829,
+    "max_shift_diff_vs_bare": 0.0021871617663866694
+   },
+   "screened": {
+    "gap_K": 0.08087182102582569,
+    "gap_min": 0.07485539502536342
+   }
+  },
+  {
+   "E_V_per_A": 0.2,
+   "bare": {
+    "gap_K": 0.6662218825105948,
+    "gap_min": 0.2653494869626689
+   },
+   "model": {
+    "gap_K": 0.6662787517683117,
+    "gap_min": 0.26428147565352356,
+    "max_band_diff_vs_bare": 0.030406042747248563,
+    "max_shift_diff_vs_bare": 0.0052757364969671094
+   },
+   "centres_only": {
+    "gap_K": 0.6731619999923151,
+    "gap_min": 0.2656015235077689,
+    "max_band_diff_vs_bare": 0.029269698192935234,
+    "max_shift_diff_vs_bare": 0.006412081051280438
+   },
+   "screened": {
+    "gap_K": 0.20636584758401977,
+    "gap_min": 0.16177398315446173
+   }
+  },
+  {
+   "E_V_per_A": 0.3,
+   "bare": {
+    "gap_K": 0.9993107240437974,
+    "gap_min": 0.2748346691232111
+   },
+   "model": {
+    "gap_K": 0.999418096891725,
+    "gap_min": 0.27230019982573794,
+    "max_band_diff_vs_bare": 0.027382227634322742,
+    "max_shift_diff_vs_bare": 0.00829955160989293
+   },
+   "centres_only": {
+    "gap_K": 1.0097429999882286,
+    "gap_min": 0.2732442160589764,
+    "max_band_diff_vs_bare": 0.025362254107988313,
+    "max_shift_diff_vs_bare": 0.010319525136227359
+   },
+   "screened": {
+    "gap_K": 0.32801252251654556,
+    "gap_min": 0.21385818964525033
+   }
+  }
+ ],
+ "efermi_eV": -0.4375,
+ "path": "M' - K - \u0393' (a quarter of each side)",
+ "iK": 30
+}

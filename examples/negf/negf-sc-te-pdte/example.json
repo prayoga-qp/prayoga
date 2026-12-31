@@ -1,0 +1,201 @@
+{
+ "id": "negf-sc-te-pdte",
+ "order": 13,
+ "name": "Te-PdTe-Tunnel",
+ "material": "Te nanowire with two PdₓTe contacts (effective 1D model)",
+ "speciality": [
+  "Superconductivity",
+  "Tunnel spectroscopy",
+  "Field and angle sweeps",
+  "Experiment"
+ ],
+ "summary": "The regime of the Te/PdₓTe measurements: two superconducting contacts (Δ ≈ 0.3 meV each) weakly coupled to the wire, so dI/dV shows a gap edge at Δ₁ + Δ₂ ≈ 0.6 mV; anisotropic critical fields close it near 1.4 T along the wire and 0.9 T across it, with a 180° period in angle.",
+ "seed": "te_effective_chain",
+ "model": "te_effective_chain_model.json",
+ "model_source": "Effective 1D chain (t = −10 meV) standing in for the Te wire's lowest band; replace it with the Te Wannier model for an atomistic wire",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 10,
+   "cells": {
+    "1": 1,
+    "2": 1
+   },
+   "lead_cells": 1,
+   "supercell": null
+  },
+  "calc": "sc_map",
+  "form": {
+   "name": "Te/PdxTe, B along the wire (z)"
+  },
+  "sc": {
+   "contacts": [
+    {
+     "name": "PdTe (probe)",
+     "delta_meV": 0.3,
+     "Tc_K": 4.5,
+     "Bc_T": [
+      0.9,
+      0.9,
+      1.4
+     ]
+    },
+    {
+     "name": "PdTe",
+     "delta_meV": 0.3,
+     "Tc_K": 4.5,
+     "Bc_T": [
+      0.9,
+      0.9,
+      1.4
+     ]
+    }
+   ],
+   "left": 1,
+   "right": 1,
+   "regions": [
+    {
+     "cells": [
+      0,
+      10
+     ],
+     "contact": 1
+    }
+   ],
+   "mu_meV": -10,
+   "g": 2.0,
+   "peierls": false,
+   "method": "tunnel",
+   "temperature_K": 0.05,
+   "tunnel": {
+    "probe_contact": 0,
+    "gamma_meV": 0.01,
+    "G_N": 0.25,
+    "wire": "bdg",
+    "cells": [
+     0,
+     1
+    ],
+    "dE_meV": 0.02
+   },
+   "bias": {
+    "min_mV": -1.0,
+    "max_mV": 1.0,
+    "n": 201
+   },
+   "sweep": {
+    "variable": "B",
+    "direction": "z",
+    "min": 0.0,
+    "max": 2.0,
+    "n": 21
+   }
+  }
+ },
+ "expect": "At B = 0 the gap edge is at ±0.6 mV (Δ₁ + Δ₂) with G ≈ 0 inside; along z it closes near 1.4 T, after which G ≈ G_N = 0.25 × 2e²/h at all biases. Along x or y it closes near 0.9 T.",
+ "steps": {
+  "model": "An effective chain for the wire (the Te Wannier model gives an atomistic wire instead).",
+  "device": "10 cells, both leads superconducting (the second PdₓTe contact proximitizes the wire).",
+  "contacts": "Two PdₓTe contacts: Δ = 0.3 meV, Tc = 4.5 K, critical fields 0.9, 0.9, 1.4 T; tunnel spectroscopy with G_N = 0.25 × 2e²/h.",
+  "calc": "G(V, X) map · SC over |B| along z, then try x, y and the angle planes; open the measured map under Compare with measurement."
+ },
+ "tries": [
+  {
+   "id": "bx",
+   "title": "B along x",
+   "about": "Across the wire: the gap closes near 0.9 T.",
+   "change": {
+    "memory": {
+     "sc": {
+      "sweep": {
+       "direction": "x",
+       "max": 1.2,
+       "n": 13
+      }
+     },
+     "form": {
+      "name": "Te/PdxTe, B along x"
+     }
+    }
+   }
+  },
+  {
+   "id": "by",
+   "title": "B along y",
+   "about": "The other direction across the wire: the same as x for these critical fields.",
+   "change": {
+    "memory": {
+     "sc": {
+      "sweep": {
+       "direction": "y",
+       "max": 1.2,
+       "n": 13
+      }
+     },
+     "form": {
+      "name": "Te/PdxTe, B along y"
+     }
+    }
+   }
+  },
+  {
+   "id": "xz",
+   "title": "0.9 T rotated in the XZ plane",
+   "about": "From Z (φ = 0) to X (φ = 90°) and back: the gap is modulated with a 180° period.",
+   "change": {
+    "memory": {
+     "sc": {
+      "sweep": {
+       "variable": "angle",
+       "plane": "XZ",
+       "B_T": 0.9,
+       "min": 0,
+       "max": 180,
+       "n": 19
+      }
+     },
+     "form": {
+      "name": "Te/PdxTe, 0.9 T in XZ"
+     }
+    }
+   }
+  },
+  {
+   "id": "xy",
+   "title": "0.9 T rotated in the XY plane",
+   "about": "Across the wire only: with equal x and y critical fields nothing changes with θ.",
+   "change": {
+    "memory": {
+     "sc": {
+      "sweep": {
+       "variable": "angle",
+       "plane": "XY",
+       "B_T": 0.9,
+       "min": 0,
+       "max": 180,
+       "n": 19
+      }
+     },
+     "form": {
+      "name": "Te/PdxTe, 0.9 T in XY"
+     }
+    }
+   }
+  },
+  {
+   "id": "warm",
+   "title": "At 1.5 K",
+   "about": "Δ(T) shrinks (Tc = 4.5 K) and the edge broadens.",
+   "change": {
+    "memory": {
+     "sc": {
+      "temperature_K": 1.5
+     },
+     "form": {
+      "name": "Te/PdxTe at 1.5 K"
+     }
+    }
+   }
+  }
+ ]
+}

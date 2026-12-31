@@ -1,0 +1,40 @@
+# Ceria, CeO2 fluorite (from tools/qe_f_material/run_qe_f.sh ceo2; illustrative project "ceria-f").
+format: prayog-qe-recipe
+version: 1
+name: Ceria (CeO2, empty 4f band)
+description: >-
+  CeO2 fluorite, a = 5.411 A, 3 atoms, an insulator with an empty, narrow Ce 4f band in the O 2p - Ce 5d gap.
+  About 10-30 min on 4-8 cores.
+structure:
+  lattice: {ibrav: 2, celldm: {1: 10.225}}
+  positions: alat
+  atoms:
+    - [Ce, 0.0, 0.0, 0.0]
+    - [O, 0.25, 0.25, 0.25]
+    - [O, -0.25, -0.25, -0.25]
+species:
+  Ce: {mass: 140.116, pseudo: Ce.paw.pbe.z_12.atompaw.wentzcovitch.v1.0.legacy.upf}
+  O: {mass: 15.999, pseudo: O.paw.pbe.z_6.ld1.psl.v0.1.upf}
+spin: none
+cutoffs: {ecutwfc: 50, ecutrho: 400}
+occupations: {kind: smearing, smearing: gaussian, degauss: 0.005}
+electrons: {conv_thr: 1.0e-9, mixing_beta: 0.3}
+scf:
+  kmesh: [8, 8, 8]
+  nbnd: 30
+bands:
+  nbnd: 34
+  path:
+    units: tpiba_b
+    points:
+      - [0.0, 0.0, 0.0, 30, G]
+      - [1.0, 0.0, 0.0, 15, X]
+      - [1.0, 0.5, 0.0, 10, W]
+      - [0.75, 0.75, 0.0, 30, K]
+      - [0.0, 0.0, 0.0, 25, G]
+      - [0.5, 0.5, 0.5, 20, L]
+      - [1.0, 0.25, 0.25, 10, U]
+      - [1.0, 0.5, 0.0, 20, W]
+      - [0.5, 0.5, 0.5, 20, L]
+      - [0.75, 0.75, 0.0, 1, K]
+projwfc: {deltae: 0.05, lsym: false}

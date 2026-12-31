@@ -1,0 +1,37 @@
+{
+ "format": "prayog-wannier-recipe",
+ "version": 1,
+ "seed": "fe_soc",
+ "mesh": [
+  8,
+  8,
+  8
+ ],
+ "spin": "spinor",
+ "projections": {
+  "Fe": [
+   "s",
+   "p",
+   "d"
+  ]
+ },
+ "exclude_bands": "1-8",
+ "num_bands": 32,
+ "windows": {
+  "outer": [
+   -10.0,
+   32.0
+  ],
+  "frozen": [
+   -10.0,
+   6.0
+  ]
+ },
+ "iterations": {
+  "disentangle": 6000,
+  "localise": 3000
+ },
+ "extra": {
+  "dis_conv_tol": 1e-09
+ }
+}

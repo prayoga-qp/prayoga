@@ -1,0 +1,211 @@
+{
+ "seed": "ph_si",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 6.2024,
+  "fermi_source": "highest occupied level",
+  "gap_eV": 0.574794,
+  "kpoints_path": 151,
+  "bands": 12,
+  "electrons": 8.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 142.7,
+  "steps": {
+   "scf": {
+    "seconds": 2.5,
+    "returncode": 0,
+    "iterations": 14
+   },
+   "phonons": {
+    "seconds": 122.3,
+    "returncode": 0
+   },
+   "q2r": {
+    "seconds": 1.5,
+    "returncode": 0
+   },
+   "matdyn": {
+    "seconds": 1.5,
+    "returncode": 0
+   },
+   "matdyn_dos": {
+    "seconds": 6.5,
+    "returncode": 0
+   },
+   "bands": {
+    "seconds": 6.1,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.0,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands: pw.x reported 4 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": false,
+  "vbm_point": 1,
+  "cbm_point": 20,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -310.744844,
+  "surface": null,
+  "scf_from": null,
+  "spin_texture": null,
+  "phonons": {
+   "q_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "part": null,
+   "qmesh": [
+    4,
+    4,
+    4
+   ],
+   "q_irreducible": 8,
+   "max_cm1": 514.11,
+   "min_cm1": 0.0,
+   "gamma_cm1": [
+    0.0,
+    0.0,
+    0.0,
+    514.11,
+    514.11,
+    514.11
+   ],
+   "gamma_raw_cm1": [
+    -14.43,
+    -14.43,
+    -14.43,
+    514.11,
+    514.11,
+    514.11
+   ],
+   "imaginary": null,
+   "epsilon_inf": 14.0272
+  },
+  "recipe": "Si (diamond) phonons, DFPT",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "ph_si"
+ },
+ "meta": {
+  "formula": "Si",
+  "spacegroup": "Fd-3m",
+  "efermi": 6.2024,
+  "nelect": 8.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.5,
+     0.5,
+     0.4999999999999999
+    ]
+   },
+   {
+    "symbol": "Si",
+    "Z": 14,
+    "frac": [
+     0.7500000000000002,
+     0.7500000000000002,
+     0.75
+    ]
+   }
+  ],
+  "elements": [
+   "Si"
+  ],
+  "lattice": [
+   [
+    0.0,
+    2.7155,
+    2.7155
+   ],
+   [
+    2.7155,
+    0.0,
+    2.7155
+   ],
+   [
+    2.7155,
+    2.7155,
+    0.0
+   ]
+  ],
+  "nk": 151,
+  "nbands": 12,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 3.8402969286241393,
+  "projected_shells": {
+   "Si": [
+    "3P",
+    "3S"
+   ]
+  },
+  "moments": null,
+  "jm_cols": null,
+  "magnetism": {
+   "magnetic": false,
+   "sites": [],
+   "net": 0.0,
+   "min": null,
+   "max": null,
+   "elements": null,
+   "kind": "non-magnetic",
+   "text": "no"
+  }
+ },
+ "warnings": [
+  "Quantum ESPRESSO: bands: pw.x reported 4 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+ ],
+ "phonon_part": null
+}

@@ -1,0 +1,160 @@
+format: prayog-qe-recipe
+version: 1
+name: 'Pt (Fm-3m) (111) 2x2: clean slab (16 atoms, the adsorbate run''s settings)'
+description: 'The clean (111) 2x2 slab of Pt (Fm-3m) with the settings of Pt (Fm-3m) (111) 2x2: CO@ontop (18 atoms): the reference
+  of the adsorption energy.'
+structure:
+  lattice:
+    ibrav: 0
+    vectors:
+    - [5.5496568615, -0.0, 0.0]
+    - [2.7748284307, 4.8061438243, 0.0]
+    - [0.0, 0.0, 26.7969137791]
+  positions: crystal
+  atoms:
+  - [Pt, 0.25, 0.25, 0.3265301397]
+  - [Pt, 0.75, 0.25, 0.3265301397]
+  - [Pt, 0.25, 0.75, 0.3265301397]
+  - [Pt, 0.75, 0.75, 0.3265301397]
+  - [Pt, 0.0833333333, 0.0833333333, 0.4110786047]
+  - [Pt, 0.5833333333, 0.0833333333, 0.4110786047]
+  - [Pt, 0.0833333333, 0.5833333333, 0.4110786047]
+  - [Pt, 0.5833333333, 0.5833333333, 0.4110786047]
+  - [Pt, 0.4166666745, 0.4166666677, 0.496749937]
+  - [Pt, 0.9166666704, 0.4166666706, 0.4967499119]
+  - [Pt, 0.4166666614, 0.9166666619, 0.4967499105]
+  - [Pt, 0.9166666874, 0.916666656, 0.496749922]
+  - [Pt, 0.2499999982, 0.2499999904, 0.5836137767]
+  - [Pt, 0.7500000346, 0.2499999799, 0.5836137724]
+  - [Pt, 0.2499999924, 0.7500000219, 0.5836137798]
+  - [Pt, 0.7500000101, 0.7500000109, 0.5836137718]
+species:
+  Pt:
+    pseudo: pt_pbe_v1.4.uspp.F.UPF
+spin: none
+cutoffs:
+  ecutwfc: 50.0
+  ecutrho: 400.0
+occupations:
+  kind: smearing
+  smearing: mv
+  degauss: 0.01
+scf:
+  kmesh: [7, 7, 1]
+bands:
+  nbnd: 148
+  path:
+    units: crystal_b
+    points:
+    - [0.0, 0.0, 0.0, 15, G]
+    - [0.5, 0.0, 0.0, 8, M]
+    - [0.6666666667, 0.3333333333, 0.0, 17, K]
+    - [0.0, 0.0, 0.0, 1, G]
+  conv_thr: 2.6e-07
+  diago_full_acc: false
+electrons:
+  conv_thr: 1.0e-09
+protocol:
+  name: balanced
+  library: SSSP 1.3.0 PBE efficiency
+extra:
+  control:
+    tefield: true
+    dipfield: true
+  system:
+    edir: 3
+    emaxpos: 0.925365
+    eopreg: 0.055977
+    eamp: 0.0
+surface:
+  kind: slab
+  label: (111) 2x2
+  host: Pt (Fm-3m)
+  miller: [1, 1, 1]
+  miller_primitive: [1, 1, 1]
+  termination: 0
+  shift: 0.5
+  symmetric: true
+  stoichiometric: true
+  polar: null
+  top: Pt
+  bottom: Pt
+  supercell:
+  - [2, 0]
+  - [0, 2]
+  cells: 4
+  layers: 4
+  layer_z_A: [8.75, 11.0156, 13.2813, 15.5469]
+  layer_atoms:
+  - [1, 2, 3, 4]
+  - [5, 6, 7, 8]
+  - [9, 10, 11, 12]
+  - [13, 14, 15, 16]
+  top_layer: [13, 14, 15, 16]
+  bottom_layer: [1, 2, 3, 4]
+  fixed_layers: [1, 2]
+  fix: bottom
+  area_A2: 26.67245
+  vacuum_A: 20.0
+  thickness_A: 6.7969
+  slab_z: [0.32653, 0.580176]
+  dipole:
+    tefield: true
+    dipfield: true
+    edir: 3
+    emaxpos: 0.925365
+    eopreg: 0.055977
+    eamp: 0.0
+  units: 4
+  atoms_total: 16
+  host_recipe:
+    format: prayog-qe-recipe
+    version: 1
+    name: Pt (Fm-3m)
+    structure:
+      lattice:
+        ibrav: 0
+        vectors:
+        - [0.0, 1.9621, 1.9621]
+        - [1.9621, 0.0, 1.9621]
+        - [1.9621, 1.9621, 0.0]
+      positions: crystal
+      atoms:
+      - [Pt, 0.0, 0.0, 0.0]
+    species:
+      Pt:
+        pseudo: pt_pbe_v1.4.uspp.F.UPF
+    spin: none
+    cutoffs:
+      ecutwfc: 35
+      ecutrho: 280
+    occupations:
+      kind: smearing
+      smearing: mv
+      degauss: 0.01
+    scf:
+      kmesh: [14, 14, 14]
+    bands:
+      nbnd: auto
+      path:
+        units: crystal_b
+        points:
+        - [0.0, 0.0, 0.0, 23, G]
+        - [0.5, 0.0, 0.5, 12, X]
+        - [0.5, 0.25, 0.75, 8, W]
+        - [0.375, 0.375, 0.75, 25, K]
+        - [0.0, 0.0, 0.0, 20, G]
+        - [0.5, 0.5, 0.5, 14, L]
+        - [0.625, 0.25, 0.625, 8, U]
+        - [0.5, 0.25, 0.75, 17, W]
+        - [0.5, 0.5, 0.5, 14, L]
+        - [0.375, 0.375, 0.75, 1, K]
+        - [0.625, 0.25, 0.625, 8, U]
+        - [0.5, 0.0, 0.5, 1, X]
+    electrons:
+      conv_thr: 1.0e-09
+    protocol:
+      name: balanced
+      library: SSSP 1.3.0 PBE efficiency
+  reference: true
+  adsorbates: []

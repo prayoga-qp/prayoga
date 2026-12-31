@@ -1,0 +1,189 @@
+# Builds the Kwant and tinyarray wheels NEGF Transport needs - only when you ask for it.
+#
+#   GitHub -> Actions -> "Build NEGF wheels (Kwant + MUMPS)" -> Run workflow -> tick the systems -> Run workflow
+#
+# PyPI has only source releases of Kwant 1.5.0 and tinyarray 1.2.5, so without these wheels every install needs a
+# C compiler (and Kwant's shipped C code does not compile against NumPy 2). The wheels here are built with
+# cibuildwheel for each ticked system and Python version, Kwant linked against MUMPS (conda-forge's mumps-seq,
+# bundled into the wheel), and each one is installed and checked (packaging/negf_wheels/smoke_test.py).
+# Download them from the run's page, or tick a release tag to publish them as a GitHub Release.
+# Guide: negf/README.md, "Installing Kwant 1.5.0"; publishing: docs/RELEASING.md, "NEGF wheels".
+# (The same file is kept as packaging/github-workflow-negf-wheels.yml.)
+name: Build NEGF wheels (Kwant + MUMPS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      os_windows:
+        description: "Windows (x64)"
+        type: boolean
+        default: true
+      os_linux:
+        description: "Linux (x64, manylinux)"
+        type: boolean
+        default: true
+      os_macos_arm:
+        description: "macOS Apple Silicon (arm64)"
+        type: boolean
+        default: true
+      os_macos_intel:
+        description: "macOS Intel (x86-64)"
+        type: boolean
+        default: true
+      pythons:
+        description: "Python versions (cibuildwheel identifiers)"
+        type: string
+        default: "cp311 cp312 cp313"
+      require_mumps:
+        description: "Fail if MUMPS cannot be linked (untick: fall back to SciPy's solver on that system)"
+        type: boolean
+        default: true
+      keep_days:
+        description: "Keep the downloads on GitHub for this many days (1-90)"
+        type: string
+        default: "14"
+      release_tag:
+        description: "Also publish a GitHub Release with this tag (e.g. negf-wheels-kwant1.5.0-1); empty = none"
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    name: What to build
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      build: ${{ steps.plan.outputs.build }}
+    steps:
+      - id: plan
+        env:
+          OS_WINDOWS: ${{ inputs.os_windows }}
+          OS_LINUX: ${{ inputs.os_linux }}
+          OS_MACOS_ARM: ${{ inputs.os_macos_arm }}
+          OS_MACOS_INTEL: ${{ inputs.os_macos_intel }}
+          PYTHONS: ${{ inputs.pythons }}
+        shell: python
+        run: |
+          import json, os
+          systems = [("OS_WINDOWS", "windows-latest", "windows-x64"), ("OS_LINUX", "ubuntu-22.04", "linux-x64"),
+                     ("OS_MACOS_ARM", "macos-15", "macos-arm64"), ("OS_MACOS_INTEL", "macos-15-intel", "macos-x64")]
+          inc = [{"runner": r, "label": l} for v, r, l in systems if os.environ[v] == "true"]
+          if not inc:
+              raise SystemExit("Nothing to build: tick at least one system.")
+          build = " ".join(f"{p.strip()}-*" for p in os.environ["PYTHONS"].split() if p.strip())
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"matrix={json.dumps({'include': inc})}\nbuild={build}\n")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as fh:
+              fh.write("| System | GitHub machine |\n|---|---|\n" + "".join(f"| {i['label']} | {i['runner']} |\n" for i in inc))
+              fh.write(f"\nPython builds: `{build}`\n")
+
+  wheels:
+    name: wheels ${{ matrix.label }}
+    needs: plan
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      CIBW_BUILD: ${{ needs.plan.outputs.build }}
+      CIBW_SKIP: "*-musllinux_*"
+      CIBW_ARCHS_LINUX: x86_64
+      CIBW_ARCHS_WINDOWS: AMD64
+      CIBW_ARCHS_MACOS: native
+      CIBW_BUILD_VERBOSITY: 1
+      MACOSX_DEPLOYMENT_TARGET: "11.0"        # conda-forge's MUMPS libraries need macOS 11 or newer
+      KWANT_SRC: build/negf-src/kwant-1.5.0
+      TINYARRAY_SRC: build/negf-src/tinyarray-1.2.5
+      TINY_WHEELS: build/negf-src/tinyarray-wheels
+      # (GitHub's `a && b || c` returns c when b is '', so the condition is negated here)
+      MUMPS_FLAG: ${{ !inputs.require_mumps && '--optional' || '' }}
+      SMOKE_FLAG: ${{ inputs.require_mumps && '--require-mumps' || '' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: cibuildwheel
+        run: python -m pip install "cibuildwheel>=2.22,<4"
+
+      - name: Sources (Kwant 1.5.0 patched to run Cython; tinyarray 1.2.5)
+        run: python packaging/negf_wheels/prepare_sources.py
+
+      - name: tinyarray wheels
+        env:
+          CIBW_TEST_COMMAND: python -c "import tinyarray as ta; assert ta.array([1, 2])[1] == 2"
+        run: python -m cibuildwheel ${{ env.TINYARRAY_SRC }} --output-dir ${{ env.TINY_WHEELS }}
+
+      - name: MUMPS from conda-forge (macOS, Windows; Linux does this inside the build container)
+        if: runner.os != 'Linux'
+        run: python packaging/negf_wheels/mumps_env.py --prefix "${{ runner.temp }}/mumps" --kwant-src ${{ env.KWANT_SRC }} ${{ env.MUMPS_FLAG }}
+
+      - name: What MUMPS brought (shared libraries next to it)
+        if: runner.os != 'Linux'
+        shell: bash
+        run: |
+          cat ${{ env.KWANT_SRC }}/build.conf || echo 'no build.conf: Kwant is built without MUMPS'
+          ls "$MUMPS_BINDIR" 2>/dev/null | grep -i -E 'mumps|metis|scotch|blas|lapack|fortran|flang|omp|pord' || true
+
+      - name: Kwant wheels
+        env:
+          # Linux: the build runs in a manylinux container that sees the repository as /project
+          CIBW_BEFORE_ALL_LINUX: >-
+            /opt/python/cp312-cp312/bin/python /project/packaging/negf_wheels/mumps_env.py
+            --prefix /opt/mumps --kwant-src /project/${{ env.KWANT_SRC }} ${{ env.MUMPS_FLAG }}
+          CIBW_ENVIRONMENT_LINUX: PIP_FIND_LINKS=/project/${{ env.TINY_WHEELS }}
+          CIBW_REPAIR_WHEEL_COMMAND_LINUX: >-
+            LD_LIBRARY_PATH=/opt/mumps/lib:$LD_LIBRARY_PATH auditwheel repair -w {dest_dir} {wheel}
+          # macOS and Windows build on the runner itself, so plain environment variables reach pip
+          PIP_FIND_LINKS: ${{ github.workspace }}/${{ env.TINY_WHEELS }}
+          CIBW_REPAIR_WHEEL_COMMAND_MACOS: >-
+            DYLD_LIBRARY_PATH=${{ runner.temp }}/mumps/lib delocate-wheel --require-archs {delocate_archs}
+            -w {dest_dir} -v {wheel}
+          CIBW_BEFORE_BUILD_WINDOWS: pip install delvewheel
+          # delvewheel + the DLLs conda-forge's libblas/liblapack forward to (see packaging/negf_wheels/pe_tools.py)
+          CIBW_REPAIR_WHEEL_COMMAND_WINDOWS: python {project}/packaging/negf_wheels/repair_windows.py {wheel} {dest_dir}
+          CIBW_TEST_COMMAND: python {project}/packaging/negf_wheels/smoke_test.py ${{ env.SMOKE_FLAG }}
+        run: python -m cibuildwheel ${{ env.KWANT_SRC }} --output-dir wheelhouse
+
+      - name: Collect
+        shell: bash
+        run: |
+          cp ${{ env.TINY_WHEELS }}/*.whl wheelhouse/
+          ls -l wheelhouse
+          { echo "### ${{ matrix.label }}"; echo; echo '```'; ls wheelhouse; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: negf-wheels-${{ matrix.label }}
+          path: wheelhouse/*.whl
+          if-no-files-found: error
+          retention-days: ${{ fromJSON(inputs.keep_days) }}
+
+  release:
+    name: GitHub Release ${{ inputs.release_tag }}
+    if: inputs.release_tag != ''
+    needs: wheels
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: negf-wheels-*
+          path: out
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release_tag }}
+          target_commitish: ${{ github.sha }}
+          name: NEGF wheels ${{ inputs.release_tag }} (Kwant 1.5.0 + MUMPS, tinyarray 1.2.5)
+          body: |
+            Wheels for PRAYOGA NEGF Transport. Install with
+            `pip install kwant --find-links https://github.com/${{ github.repository }}/releases/expanded_assets/${{ inputs.release_tag }}`
+            (public repositories) or download the file for your system and Python and `pip install` it.
+            Kwant is BSD-2-Clause; the wheels bundle MUMPS (CeCILL-C), METIS, SCOTCH, OpenBLAS and the
+            gfortran runtime from conda-forge, each under its own licence.
+          files: out/*.whl

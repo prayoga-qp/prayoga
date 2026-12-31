@@ -1,0 +1,9 @@
+{
+ "name": "zigzag ribbon, self-consistent I-V",
+ "model": {"file": "negf/examples/models/graphene_pz_model.json"},
+ "transport_axis": 0, "length": 8, "cells": {"1": 5, "2": 1},
+ "calculation": "scf_iv",
+ "iv": {"bias_min": -0.3, "bias_max": 0.3, "n": 7, "dE": 0.002},
+ "electrostatics": {"temperature_K": 300, "mu": 0.3, "vacuum": 6,
+  "gates": [{"name": "back gate", "side": "below", "distance": 5, "voltage": 0.5, "eps_r": 3.9}]}
+}

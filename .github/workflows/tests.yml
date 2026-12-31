@@ -1,0 +1,151 @@
+# The fast checks, on every push to any branch (a pull request shows them for its head commit) and by hand from the
+# Actions tab: the root tests (Ubuntu), the web platform tests (PostgreSQL; migrations), the web front end (tsc,
+# vitest, build). The slow ones - Windows, the server and web images, the QE worker image - are in slow.yml and
+# qe-image.yml (pull requests to main, nightly, by hand).
+#
+# Changed paths decide what runs (job "plan", .github/scripts/ci_plan.py): web-only changes run only the front end;
+# documentation-only changes only the root tests (they check the guides and public pages); anything else the jobs it
+# can affect. A push to main runs everything - unless its code (git tree) already passed all three jobs on a branch:
+# then the plan job skips them (the run's summary says so). A run in which all three jobs ran and passed records the
+# tested tree as an artifact "tests-passed-<tree>" (release.yml looks for it).
+#
+# The tests run in parallel (pytest-xdist, -n auto); the web platform's long tests (marked slow: whole examples) are in
+# slow.yml. A newer push to the same branch stops the run still going for the older one (concurrency).
+name: Tests
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read          # the plan job looks up the artifacts of earlier runs
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plan:
+    name: what to test
+    runs-on: ubuntu-22.04
+    outputs:
+      tree: ${{ steps.plan.outputs.tree }}
+      root: ${{ steps.plan.outputs.root }}
+      server: ${{ steps.plan.outputs.server }}
+      web: ${{ steps.plan.outputs.web }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0     # the changed paths: against the push's previous head, or main for a new branch
+
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BEFORE: ${{ github.event.before }}
+          REPO: ${{ github.repository }}
+        run: python3 .github/scripts/ci_plan.py >> "$GITHUB_OUTPUT"
+
+  test:
+    name: tests (ubuntu-22.04)
+    needs: plan
+    if: needs.plan.outputs.root == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            pyproject.toml
+            wbdriver/pyproject.toml
+
+      - name: Install prayoga-core with the test extra
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[test]" ./wbdriver
+
+      - name: Run tests
+        env:
+          MPLBACKEND: Agg
+        run: python -m pytest -q -n auto --durations=25
+
+  server:
+    name: web platform (PostgreSQL)
+    needs: plan
+    if: needs.plan.outputs.server == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env: {POSTGRES_USER: prayoga, POSTGRES_PASSWORD: prayoga, POSTGRES_DB: prayoga_test}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U prayoga" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PRAYOGA_TEST_DATABASE_URL: postgresql+psycopg://prayoga:prayoga@localhost:5432/prayoga_test
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: ./.github/actions/server-setup        # Python, packages, MUMPS / Wannier90, Kwant (kept)
+
+      - name: Database migrations apply cleanly and match the models
+        working-directory: server
+        env:
+          PRAYOGA_DATABASE_URL: postgresql+psycopg://prayoga:prayoga@localhost:5432/prayoga_test
+        run: |
+          alembic upgrade head
+          alembic check
+          alembic downgrade base
+
+      # in parallel (one process per CPU, each with its own database); the long tests (whole examples, marked slow)
+      # run in slow.yml
+      - name: Run the web platform tests
+        run: python -m pytest -q -n auto -m "not slow" --durations=25 server/tests
+
+  web:
+    name: web front end
+    needs: plan
+    if: needs.plan.outputs.web == 'true'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: web/.nvmrc          # Node 22 LTS, as web/package.json engines and web/Dockerfile
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+
+  # all three jobs ran and passed: remember the tested code (main's run skips the same tree; release.yml checks it)
+  tested:
+    name: record the tested code
+    needs: [plan, test, server, web]
+    if: >-
+      needs.plan.outputs.root == 'true' && needs.plan.outputs.server == 'true' && needs.plan.outputs.web == 'true'
+      && needs.test.result == 'success' && needs.server.result == 'success' && needs.web.result == 'success'
+    runs-on: ubuntu-22.04
+    steps:
+      - run: echo "${{ needs.plan.outputs.tree }} ${{ github.sha }} ${{ github.ref }}" > tested.txt
+      - uses: actions/upload-artifact@v6
+        with:
+          name: tests-passed-${{ needs.plan.outputs.tree }}
+          path: tested.txt
+          retention-days: 30
+          overwrite: true

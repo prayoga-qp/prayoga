@@ -1,0 +1,1997 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-27T22:25:23+00:00",
+ "job": {
+  "id": "58501adfa8f8407c84e33400ecc6b323",
+  "kind": "dft.qe",
+  "project_id": "db4ca01f44bd4c029e2d941f1c5e6188",
+  "created": "2026-10-27T21:23:10Z",
+  "started": "2026-10-27T21:23:10Z",
+  "seed": "ex_si_v216_host",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 24,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "24"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "Vacancy in silicon: host reference (216 atoms)",
+  "description": "The perfect 108-fold supercell of Si (Fd-3m) (216 atoms): the reference for defects in the same supercell, made by the defect builder.",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Si",
+    "element": "Si",
+    "mass": 28.085,
+    "pseudo": "Si.pbe-n-rrkjus_psl.1.0.0.UPF",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      16.293,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      16.293,
+      -0.0
+     ],
+     [
+      -0.0,
+      -0.0,
+      16.293
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.0833333333,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.0833333333,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.1666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.25,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.3333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.4166666667,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.0,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.0833333333,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.1666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.0,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.0833333333,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.0833333333,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.1666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.25,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.3333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.4166666667,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.5833333333,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.6666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.75,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.0,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.0833333333,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.1666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.3333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.4166666667,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.5,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.5833333333,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.0,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.0833333333,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.1666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.25,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.3333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.4166666667,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.0833333333,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.1666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.25,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.0,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.0833333333,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.1666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.25,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.3333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.4166666667,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.5833333333,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.6666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.75,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.8333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.9166666667,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.0,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.0833333333,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.1666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.3333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.4166666667,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.5,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.5833333333,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.6666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.75,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.8333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.9166666667,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.0,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.0833333333,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.1666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.25,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.3333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.4166666667,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.5,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.5833333333,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.6666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.75,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.0833333333,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.1666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.25,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.3333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.4166666667,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.5833333333,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.0,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.0833333333,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.1666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.25,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.3333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.4166666667,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.0,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.0833333333,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.1666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.25,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.5833333333,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.6666666667,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.75,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.8333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.9166666667,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.3333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.4166666667,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.5,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.5833333333,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.6666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.75,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.8333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.9166666667,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.1666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.25,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.3333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.4166666667,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.5,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.5833333333,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.6666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.75,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.8333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.9166666667,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.0833333333,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.1666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.25,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.3333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.4166666667,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.5833333333,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.6666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.75,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.8333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.9166666667,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.0,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.0833333333,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.1666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.25,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.3333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.4166666667,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.5,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.5833333333,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.6666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.0,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.0833333333,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.1666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.25,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.3333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.4166666667,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.5,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.5833333333,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.8333333333,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.9166666667,
+      0.0833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.6666666667,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.75,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.8333333333,
+      0.1666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.9166666667,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.5,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.5833333333,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.6666666667,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.75,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.8333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.9166666667,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.3333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.4166666667,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.5833333333,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.6666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.75,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.8333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.9166666667,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.1666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.25,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.3333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.4166666667,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.5,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.5833333333,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.6666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.8333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.9166666667,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.0,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.0833333333,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.1666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.25,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.3333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.4166666667,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.5,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.5833333333,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.6666666667,
+      0.6666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.75,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.8333333333,
+      0.8333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.9166666667,
+      0.9166666667,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.8333333333,
+      0.3333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.9166666667,
+      0.4166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.6666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.75,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.8333333333,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.9166666667,
+      0.5833333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.5,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.5833333333,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.6666666667,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.8333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.9166666667,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.3333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.4166666667,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.5,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.5833333333,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.3333333333,
+      0.6666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.4166666667,
+      0.75,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.8333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5833333333,
+      0.9166666667,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.8333333333,
+      0.6666666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.9166666667,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.6666666667,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0833333333,
+      0.75,
+      0.9166666667
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.1666666667,
+      0.8333333333,
+      0.8333333333
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.9166666667,
+      0.9166666667
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 30,
+   "ecutrho": 240
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.002
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.2,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    2,
+    2,
+    2
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": 497,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 3,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.0,
+       3.0,
+       0.0
+      ],
+      "n": 1,
+      "label": "X"
+     }
+    ]
+   },
+   "conv_thr": 8.6e-07,
+   "diago_full_acc": false
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": null,
+  "defect": {
+   "label": "host",
+   "reference": true,
+   "host": "Si (Fd-3m)",
+   "host_atoms": 2,
+   "supercell": [
+    [
+     -3,
+     3,
+     3
+    ],
+    [
+     3,
+     -3,
+     3
+    ],
+    [
+     3,
+     3,
+     -3
+    ]
+   ],
+   "cells": 108,
+   "image_distance_A": 16.293,
+   "operations": [],
+   "center": null,
+   "atoms": [],
+   "vacancies": [],
+   "atoms_total": 216,
+   "shells": []
+  },
+  "surface": null,
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {
+    "electron_maxstep": 200
+   }
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Si",
+   "element": "Si",
+   "file": "Si.pbe-n-rrkjus_psl.1.0.0.UPF",
+   "md5": "0b0bb1205258b0d07b9f9672cf965d36",
+   "size": 1299382,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "PBE",
+   "relativistic": "scalar",
+   "pseudo_type": "USPP"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 24,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "24"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 2003.4,
+    "returncode": 0,
+    "iterations": 15
+   },
+   "bands": {
+    "seconds": 1441.9,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 286.0,
+    "returncode": 0
+   }
+  },
+  "seconds": 3732.1,
+  "fermi_energy_eV": 6.4484,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.713244,
+  "kpoints_path": 4,
+  "bands": 497,
+  "electrons": 864.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [],
+  "gap_direct": true
+ },
+ "files": {
+  "qe_bands.xml": "4b98ff0888b84955b87445757614798c",
+  "qe_bands.in": "d5db0518ecce4ae9b2645f553b096559",
+  "qe_scf.out": "efb82878172847b2820215e543e31574",
+  "qe_projwfc_up": "34fc1a721cc34126ab8a3d4df0f28139",
+  "qe_defect_states.json": "d93fb89351d945bab920f87c32424490",
+  "qe_density.zip": "de9f2e8abd8a4aea8c926ab18982d53f"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

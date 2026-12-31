@@ -1,0 +1,47 @@
+{
+ "qe": {
+  "steps": {
+   "scf": {
+    "seconds": 4.5,
+    "returncode": 0,
+    "iterations": 8
+   },
+   "bands": {
+    "seconds": 9.0,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 1.0,
+    "returncode": 0
+   }
+  },
+  "nprocs": 2,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "2"
+  ],
+  "warnings": [
+   "bands: pw.x reported 1 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "recipe": "Graphene for Wannier90",
+  "qe_version": "6.7MaX",
+  "problems": [],
+  "kpoints_path": 57,
+  "bands": 12,
+  "electrons": 8.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "fermi_energy_eV": -1.703,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "vbm_point": 33,
+  "cbm_point": 33,
+  "band_overlap": false,
+  "gap_direct": true,
+  "projected_states": 8,
+  "seconds": 14.6,
+  "density_prefix": "graphene"
+ }
+}

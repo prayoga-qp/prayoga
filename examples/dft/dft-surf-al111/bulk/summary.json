@@ -1,0 +1,124 @@
+{
+ "job_id": "2df38e1d7c8a4826bd513b422b97d574",
+ "seed": "s_al111_bulk",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 7.8403,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 9,
+  "bands": 22,
+  "electrons": 3.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 9.2,
+  "steps": {
+   "scf": {
+    "seconds": 4.5,
+    "returncode": 0,
+    "iterations": 5
+   },
+   "bands": {
+    "seconds": 2.5,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.0,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 12,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": true,
+  "vbm_point": 1,
+  "cbm_point": 6,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -537.460543,
+  "surface": null,
+  "recipe": "Al (Fm-3m) (111) 1x1: oriented bulk (1 atoms)",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "s_al111_bulk"
+ },
+ "meta": {
+  "formula": "Al",
+  "spacegroup": "Fm-3m",
+  "efermi": 7.8403,
+  "nelect": 3.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Al",
+    "Z": 13,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "elements": [
+   "Al"
+  ],
+  "lattice": [
+   [
+    2.86342891,
+    -0.0,
+    0.0
+   ],
+   [
+    1.43171446,
+    2.47980218,
+    0.0
+   ],
+   [
+    -1.43171446,
+    -0.8266007300000001,
+    2.33797992
+   ]
+  ],
+  "nk": 9,
+  "nbands": 22,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.86342891,
+  "moments": null
+ },
+ "warnings": []
+}

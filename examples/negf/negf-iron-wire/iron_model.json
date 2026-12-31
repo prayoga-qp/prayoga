@@ -1,0 +1,101 @@
+{
+ "format": "prayog-sk-model",
+ "version": 1,
+ "lattice": [
+  [
+   -1.43325,
+   1.43325,
+   1.43325
+  ],
+  [
+   1.43325,
+   -1.43325,
+   1.43325
+  ],
+  [
+   1.43325,
+   1.43325,
+   -1.43325
+  ]
+ ],
+ "species": [
+  "Fe"
+ ],
+ "frac_coords": [
+  [
+   0.0,
+   0.0,
+   0.0
+  ]
+ ],
+ "site_orbitals": [
+  [
+   "s",
+   "d"
+  ]
+ ],
+ "eq_site_map": [
+  0
+ ],
+ "moment_signs": [
+  1
+ ],
+ "parent_sites": [
+  0
+ ],
+ "settings": {
+  "n_neighbors": 2,
+  "soc": false,
+  "is_magnetic": true,
+  "non_orthogonal": false,
+  "cutoff": 2.966,
+  "d0": 2.4824618199480932
+ },
+ "efermi": 17.4585,
+ "params": {
+  "e_orbit0_Fe_s": -2.2042937681271044,
+  "e_orbit0_Fe_d": -1.0771035785941974,
+  "delta_spin_Fe_d": 2.0673625820174735,
+  "delta_spin_Fe_s": -4.967094215447646,
+  "e_site0_Fe_s": -2.2042937681271044,
+  "e_site0_Fe_d": -1.0771035785941974,
+  "v_ddd_0": -0.26156337656138084,
+  "v_ddp_0": 0.5426434030701243,
+  "v_dds_0": -0.4023027238963484,
+  "v_sds_0": -0.659281142352798,
+  "v_sss_0": -2.125716320200888,
+  "eta_ddd": 2.5,
+  "eta_ddp": 2.5,
+  "eta_dds": 2.5,
+  "eta_sds": 2.5,
+  "eta_sss": 2.5
+ },
+ "source": {
+  "made_by": "tools/negf_examples/make_models.py",
+  "seed": "iron",
+  "fit_rmse_meV": 344.15,
+  "cfg": {
+   "orbital_config": {
+    "Fe": [
+     "s",
+     "d"
+    ]
+   },
+   "magnetic_orbitals": {
+    "Fe": [
+     "s",
+     "d"
+    ]
+   },
+   "n_bands_below": 5,
+   "n_bands_above": 1,
+   "n_neighbors": 2,
+   "symprec": 0.001,
+   "fit_eta": false,
+   "fixed_eta": 2.5,
+   "include_soc": false,
+   "non_orthogonal": false,
+   "tb_nelect": null
+  }
+ }
+}

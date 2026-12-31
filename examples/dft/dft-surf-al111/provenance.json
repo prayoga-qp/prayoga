@@ -1,0 +1,628 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-21T03:09:44+00:00",
+ "job": {
+  "id": "dd4b78c9c33449d78853ed9c0ef57162",
+  "kind": "dft.qe",
+  "project_id": "997fbff6b811422caf6c831dd14dd810",
+  "created": "2026-10-21T03:07:37Z",
+  "started": "2026-10-21T03:07:37Z",
+  "seed": "s_al111_slab",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "relax",
+   "scf",
+   "potential",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "Al(111) slab",
+  "description": "The (1 1 1) surface of Al (Fm-3m): 9 atomic layers (Al on top, Al at the bottom), 1x1 in the plane, 20 Angstrom of vacuum, made by the surface builder.",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Al",
+    "element": "Al",
+    "mass": 26.982,
+    "pseudo": "Al.pbe-n-kjpaw_psl.1.0.0.UPF",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      2.8634289104,
+      -0.0,
+      0.0
+     ],
+     [
+      1.4317144552,
+      2.4798021784,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      38.7038393207
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.5,
+      0.2583723004
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.1666666667,
+      0.3187792253
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.8333333333,
+      0.3791861502
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.5,
+      0.4395930751
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.1666666667,
+      0.5
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.8333333333,
+      0.5604069249
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.5,
+      0.5,
+      0.6208138498
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.1666666667,
+      0.1666666667,
+      0.6812207747
+     ]
+    },
+    {
+     "species": "Al",
+     "position": [
+      0.8333333333,
+      0.8333333333,
+      0.7416276996
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 30,
+   "ecutrho": 240
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.01
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    13,
+    13,
+    1
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": 22,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 15,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.5,
+       0.0,
+       0.0
+      ],
+      "n": 8,
+      "label": "M"
+     },
+     {
+      "k": [
+       0.6666666667,
+       0.3333333333,
+       0.0
+      ],
+      "n": 17,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 1,
+      "label": "G"
+     }
+    ]
+   },
+   "conv_thr": 2.7e-08,
+   "diago_full_acc": false
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": {
+   "forc_conv_thr": 0.001,
+   "etot_conv_thr": 0.0001,
+   "nstep": 50,
+   "fixed": [
+    5
+   ],
+   "free_radius": null,
+   "center": null
+  },
+  "defect": null,
+  "surface": {
+   "kind": "slab",
+   "label": "(111) 1x1",
+   "host": "Al (Fm-3m)",
+   "miller": [
+    1,
+    1,
+    1
+   ],
+   "miller_primitive": [
+    1,
+    1,
+    1
+   ],
+   "termination": 0,
+   "shift": 0.5,
+   "symmetric": true,
+   "stoichiometric": true,
+   "polar": null,
+   "top": "Al",
+   "bottom": "Al",
+   "supercell": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "cells": 1,
+   "layers": 9,
+   "layer_z_A": [
+    10.0,
+    12.338,
+    14.676,
+    17.0139,
+    19.3519,
+    21.6899,
+    24.0279,
+    26.3659,
+    28.7038
+   ],
+   "layer_atoms": [
+    [
+     1
+    ],
+    [
+     2
+    ],
+    [
+     3
+    ],
+    [
+     4
+    ],
+    [
+     5
+    ],
+    [
+     6
+    ],
+    [
+     7
+    ],
+    [
+     8
+    ],
+    [
+     9
+    ]
+   ],
+   "top_layer": [
+    9
+   ],
+   "bottom_layer": [
+    1
+   ],
+   "fixed_layers": [
+    5
+   ],
+   "fix": "middle",
+   "area_A2": 7.10074,
+   "vacuum_A": 20.0,
+   "thickness_A": 18.7038,
+   "slab_z": [
+    0.258372,
+    0.741628
+   ],
+   "dipole": null,
+   "units": 9,
+   "bulk_cell": {
+    "vectors": [
+     [
+      2.86342891,
+      -0.0,
+      0.0
+     ],
+     [
+      1.43171446,
+      2.47980218,
+      0.0
+     ],
+     [
+      -1.43171446,
+      -0.82660073,
+      2.33797992
+     ]
+    ],
+    "atoms": [
+     [
+      "Al",
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   },
+   "atoms_total": 9,
+   "adsorbates": [],
+   "host_recipe": {
+    "format": "prayog-qe-recipe",
+    "version": 1,
+    "name": "Al (Fm-3m)",
+    "structure": {
+     "lattice": {
+      "ibrav": 0,
+      "vectors": [
+       [
+        0.0,
+        2.02475,
+        2.02475
+       ],
+       [
+        2.02475,
+        0.0,
+        2.02475
+       ],
+       [
+        2.02475,
+        2.02475,
+        0.0
+       ]
+      ]
+     },
+     "positions": "crystal",
+     "atoms": [
+      [
+       "Al",
+       0.0,
+       0.0,
+       0.0
+      ]
+     ]
+    },
+    "species": {
+     "Al": {
+      "pseudo": "Al.pbe-n-kjpaw_psl.1.0.0.UPF"
+     }
+    },
+    "spin": "none",
+    "cutoffs": {
+     "ecutwfc": 30,
+     "ecutrho": 240
+    },
+    "occupations": {
+     "kind": "smearing",
+     "smearing": "mv",
+     "degauss": 0.01
+    },
+    "scf": {
+     "kmesh": [
+      14,
+      14,
+      14
+     ]
+    },
+    "bands": {
+     "nbnd": "auto",
+     "path": {
+      "units": "crystal_b",
+      "points": [
+       [
+        0.0,
+        0.0,
+        0.0,
+        23,
+        "G"
+       ],
+       [
+        0.5,
+        0.0,
+        0.5,
+        12,
+        "X"
+       ],
+       [
+        0.5,
+        0.25,
+        0.75,
+        8,
+        "W"
+       ],
+       [
+        0.375,
+        0.375,
+        0.75,
+        25,
+        "K"
+       ],
+       [
+        0.0,
+        0.0,
+        0.0,
+        20,
+        "G"
+       ],
+       [
+        0.5,
+        0.5,
+        0.5,
+        14,
+        "L"
+       ],
+       [
+        0.625,
+        0.25,
+        0.625,
+        8,
+        "U"
+       ],
+       [
+        0.5,
+        0.25,
+        0.75,
+        17,
+        "W"
+       ],
+       [
+        0.5,
+        0.5,
+        0.5,
+        14,
+        "L"
+       ],
+       [
+        0.375,
+        0.375,
+        0.75,
+        1,
+        "K"
+       ],
+       [
+        0.625,
+        0.25,
+        0.625,
+        8,
+        "U"
+       ],
+       [
+        0.5,
+        0.0,
+        0.5,
+        1,
+        "X"
+       ]
+      ]
+     }
+    },
+    "electrons": {
+     "conv_thr": 1e-09
+    },
+    "protocol": {
+     "name": "balanced",
+     "library": "SSSP 1.3.0 PBE efficiency"
+    }
+   }
+  },
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Al",
+   "element": "Al",
+   "file": "Al.pbe-n-kjpaw_psl.1.0.0.UPF",
+   "md5": "cfc449ca30b5f3223ec38ddd88ac046d",
+   "size": 1762723,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBX PBC",
+   "relativistic": "scalar",
+   "pseudo_type": "PAW"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ],
+  "steps": {
+   "relax": {
+    "seconds": 71.9,
+    "returncode": 0,
+    "bfgs_steps": 4
+   },
+   "scf": {
+    "seconds": 21.2,
+    "returncode": 0,
+    "iterations": 20
+   },
+   "potential": {
+    "seconds": 4.0,
+    "returncode": 0
+   },
+   "bands": {
+    "seconds": 20.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 4.5,
+    "returncode": 0
+   }
+  },
+  "seconds": 122.0,
+  "fermi_energy_eV": 2.4114,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 41,
+  "bands": 22,
+  "electrons": 27.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [
+   "bands: pw.x reported 5 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "gap_direct": false
+ },
+ "files": {
+  "qe_bands.xml": "446f797bcbfe4cd3b3bebef58c00953a",
+  "qe_bands.in": "3810a1cd04f5475e9aac6b79ee950cb3",
+  "qe_scf.out": "8b750bc79bf346df88b09a69675a985d",
+  "qe_projwfc_up": "3d4b0810f3fa486ebfa419a91b85ec15",
+  "qe_potential.json": "11c0b74b29a44a809e3ff6ff7c3febf3",
+  "qe_relaxed.yaml": "51eb2151c78d4059a94e3f8abe53676e",
+  "qe_density.zip": "7fefe50db6994f1da6c79e241925f421"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

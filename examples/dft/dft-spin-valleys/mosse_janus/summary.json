@@ -1,0 +1,146 @@
+{
+ "job_id": "5ef12bb179f64eab81fb240a95011c0b",
+ "seed": "mosse_janus",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 0.5661,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 1.564145,
+  "kpoints_path": 129,
+  "bands": 50,
+  "electrons": 36.0,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 1479.4,
+  "steps": {
+   "scf": {
+    "seconds": 196.2,
+    "returncode": 0,
+    "iterations": 13
+   },
+   "bands": {
+    "seconds": 1191.6,
+    "returncode": 0
+   },
+   "spin": {
+    "seconds": 62.7,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 28.7,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": true,
+  "band_overlap": false,
+  "vbm_point": 41,
+  "cbm_point": 89,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -5513.238578,
+  "surface": null,
+  "scf_from": null,
+  "spin_texture": {
+   "kpoints": 129,
+   "bands": 50,
+   "pair_rule": "threshold",
+   "marked_states": 2194,
+   "states": 6450,
+   "max_split_meV": 4.98,
+   "symmetry_note": ""
+  },
+  "recipe": "Janus MoSSe monolayer: Rashba from the built-in field",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "mosse_janus"
+ },
+ "meta": {
+  "formula": "MoSeS",
+  "spacegroup": "P3m1",
+  "efermi": 0.5661,
+  "nelect": 36.0,
+  "soc": true,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Mo",
+    "Z": 42,
+    "frac": [
+     0.6666666667000002,
+     0.3333333332999999,
+     0.4999999999999998
+    ]
+   },
+   {
+    "symbol": "S",
+    "Z": 16,
+    "frac": [
+     0.33333333330000015,
+     0.6666666666999999,
+     0.4206999999999999
+    ]
+   },
+   {
+    "symbol": "Se",
+    "Z": 34,
+    "frac": [
+     0.33333333330000015,
+     0.6666666666999999,
+     0.5833499999999998
+    ]
+   }
+  ],
+  "elements": [
+   "Mo",
+   "S",
+   "Se"
+  ],
+  "lattice": [
+   [
+    3.2239999999999998,
+    0.0,
+    0.0
+   ],
+   [
+    -1.6120000000000008,
+    2.7920659017999996,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    20.000000000000004
+   ]
+  ],
+  "nk": 129,
+  "nbands": 50,
+  "orbital_names": [
+   "s",
+   "p",
+   "d"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1
+   ],
+   "d": [
+    2
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 3.224,
+  "moments": null
+ },
+ "warnings": []
+}

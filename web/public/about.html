@@ -1,0 +1,590 @@
+<!doctype html>
+<!--
+  PRAYOGA - home / about page (v1.0 design, 24 Nov 2026)
+  =======================================================
+  The page people see at the server's address before they sign in, and the page the "About PRAYOGA" link in the app
+  opens. Plain HTML: no build step, no framework, no outside fonts or scripts.
+
+  HOW TO EDIT
+  * Text: between the tags. Every section starts with  <!- - ===== SECTION: ... ===== - ->.
+  * Screenshots (about/screen-*.jpg): taken from the illustrative projects by tools/screenshots/home_screens.cjs -
+    run it again for each release rather than replacing them by hand. about/logo-nqm.png is the NQM logo.
+  * Name, expansion, tagline, credit line, licence and copyright come from branding/prayoga_branding (and
+    web/public/branding.json); tests/test_public_pages.py and tests/test_branding_expansion.py check that this page
+    carries them word for word. The credit line is support, not ownership: IIT Bombay holds the copyright.
+  * The source-code and licences links and the DOI of the software citation were set for the v1.0.0 release
+    (tools/release/set_doi.py writes the DOI here and in CITATION.cff).
+  * Before the public release (PRAYOGA_PUBLIC_RELEASE=false, the default; the web server answers
+    /site/public-release with "false" or "true"): what only the public release has - links to the repository, PyPI,
+    the images, the DOI - sits in template elements marked data-release="public" (not on the page), and the "coming soon" text in
+    elements with data-release="pre". The script at the end swaps them when the server says "true". Release day only
+    flips the setting (and replaces the placeholders); tests/test_public_pages.py checks the page in both modes.
+  * Links with class "app-link" go to /login; opened from the app (?from=app) they go to / ("Open PRAYOGA").
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRAYOGA - Platform for Research and Academia: Yoga of Gyana and Application</title>
+<meta name="description" content="PRAYOGA (Platform for Research and Academia: Yoga of Gyana and Application): software for quantum materials and devices - DFT with Quantum ESPRESSO, tight-binding models (SKFitter, Wannier90), topological and transport properties, and NEGF device transport, in the browser.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  /* ---------- colours and sizes ---------- */
+  :root {
+    --ink: #17142a;          /* dark bands (top bar, hero, footer) */
+    --ink-2: #221c3a;
+    --on-ink: #f3f0fb;
+    --on-ink-muted: #b8b1d1;
+    --bg: #f7f6fb;           /* light sections */
+    --surface: #ffffff;
+    --text: #1c1a2e;
+    --muted: #57536f;
+    --line: #e3e0ef;
+    --accent: #6a3fb5;       /* purple: prayoga_branding.ACCENT */
+    --accent-soft: #efe9fa;
+    --teal: #1d7f96;
+    --code-bg: #1f1b33;
+    --radius: 14px;
+    --maxw: 1160px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #131221; --surface: #1c1a2e; --text: #ebe8f5; --muted: #a9a4c2; --line: #2e2b45;
+            --accent: #a98bf0; --accent-soft: #2a2442; --teal: #4cc3db; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  img { max-width: 100%; height: auto; display: block; }
+  code, pre { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -.01em; }
+  h3 { font-size: 1.15rem; }
+  p { margin: 0 0 1em; }
+  .muted { color: var(--muted); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: .78rem; font-weight: 700; color: var(--teal); margin-bottom: .7em; }
+  .lede { max-width: 760px; font-size: 1.08rem; }
+  section { padding: 80px 0; scroll-margin-top: 64px; }
+  section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  .btn { display: inline-block; padding: 11px 22px; border-radius: 999px; font-weight: 650; text-decoration: none;
+         background: var(--accent); color: #fff; border: 2px solid var(--accent); white-space: nowrap; }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.light { background: transparent; color: var(--on-ink); border-color: rgba(243, 240, 251, .45); }
+
+  /* ---------- top bar ---------- */
+  header.top { position: sticky; top: 0; z-index: 10; background: rgba(23, 20, 42, .94); backdrop-filter: blur(8px);
+               border-bottom: 1px solid rgba(255, 255, 255, .08); }
+  header.top .wrap { display: flex; align-items: center; gap: 18px; height: 62px; }
+  .brand { display: flex; align-items: center; gap: 10px; color: var(--on-ink); text-decoration: none; font-weight: 800; letter-spacing: .04em; }
+  .brand img { width: 36px; height: 36px; border-radius: 8px; background: #fff; }
+  nav.links { display: flex; gap: 20px; margin-left: auto; }
+  nav.links a { color: var(--on-ink-muted); text-decoration: none; font-size: .93rem; white-space: nowrap; }
+  nav.links a:hover { color: var(--on-ink); }
+  header.top .btn { padding: 7px 18px; }
+  @media (max-width: 960px) { nav.links { display: none; } header.top .btn { margin-left: auto; } }
+
+  /* ---------- hero ---------- */
+  .hero { background: radial-gradient(ellipse at 80% 30%, #2f2358 0%, var(--ink-2) 45%, var(--ink) 100%); color: var(--on-ink); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; padding-top: 64px; padding-bottom: 72px; }
+  .hero .id { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+  .hero .id .logo { width: 92px; height: 92px; border-radius: 20px; background: #fff; padding: 4px; flex: none; }
+  .hero h1 { font-size: clamp(2.6rem, 6vw, 3.8rem); letter-spacing: .04em; margin: 0; }
+  .badge { display: inline-block; font-size: .85rem; font-weight: 700; letter-spacing: .06em; padding: 3px 12px; border-radius: 999px;
+           background: rgba(217, 138, 43, .16); color: #ffc078; border: 1px solid rgba(217, 138, 43, .6); vertical-align: middle; margin-left: 8px; }
+  .hero .expansion { font-size: 1.08rem; color: var(--on-ink-muted); margin: 6px 0 0; }
+  .hero .expansion .mark { color: #c7b0ff; font-weight: 700; }   /* the letters that spell PRAYOGA (script below) */
+  .hero .tagline { display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 26px; padding: 6px 16px; border-radius: 999px;
+                   border: 1px solid rgba(255, 255, 255, .18); color: #fde2c2; font-weight: 600; font-size: .95rem; }
+  .flag { display: inline-flex; flex-direction: column; width: 22px; height: 15px; border-radius: 2px; overflow: hidden; }
+  .flag i { flex: 1; } .flag .s { background: #ff9933; } .flag .w { background: #fbfbf8; } .flag .g { background: #138808; }
+  .hero .statement { font-size: clamp(1.3rem, 2.4vw, 1.65rem); font-weight: 650; line-height: 1.35; margin-bottom: 26px; }
+  .hero .statement em { font-style: normal; color: #c7b0ff; }
+  .hero .release-note { display: inline-block; margin: 0 0 18px; padding: 6px 12px; border-radius: 8px;
+    background: rgba(255,255,255,.1); font-size: .95rem; }
+  .hero .release-note a { color: inherit; }
+  .hero .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .hero .actions .note { color: var(--on-ink-muted); font-size: .9rem; }
+  .shot-frame { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 30px 70px rgba(0, 0, 0, .45);
+                border: 1px solid rgba(255, 255, 255, .12); }
+  .shot-frame .bar { display: flex; gap: 6px; padding: 9px 12px; background: #ece9f5; }
+  .shot-frame .bar i { width: 10px; height: 10px; border-radius: 50%; background: #cfc9e0; }
+  .hero figure { margin: 0; }
+  .collage { position: relative; padding-bottom: 22%; }
+  .collage .back { width: 88%; }
+  .collage .front { position: absolute; right: 0; bottom: 0; width: 52%; }
+  .hero figcaption { color: var(--on-ink-muted); font-size: .85rem; margin-top: 10px; }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+  /* the credit line under the hero */
+  .credit-strip { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .credit-strip .wrap { display: flex; align-items: center; gap: 16px; padding-top: 14px; padding-bottom: 14px; }
+  .credit-strip img { height: 46px; width: auto; }
+  .credit-strip p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* ---------- workflow ---------- */
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .flow a { text-decoration: none; padding: 6px 14px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 650; font-size: .92rem; }
+  .flow span { color: var(--muted); }
+  .step { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 44px; align-items: center; margin-top: 64px; scroll-margin-top: 80px; }
+  .step > *, .hero .wrap > *, .oss > * { min-width: 0; }
+  .step.flip { grid-template-columns: 1.2fr 0.8fr; }
+  .step.flip > .text { order: 2; }
+  .stack { display: grid; gap: 22px; }
+  .step .num { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; align-items: center; justify-content: center;
+               background: var(--accent); color: #fff; font-weight: 800; margin-bottom: 12px; }
+  .step .tools { font-size: .85rem; font-weight: 700; color: var(--teal); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 6px; }
+  .step ul { margin: 0 0 1em; padding-left: 1.2em; } .step li { margin-bottom: .35em; }
+  .step figure { margin: 0; }
+  .step figure img { border-radius: var(--radius); border: 1px solid var(--line); background: #fff; box-shadow: 0 14px 34px rgba(30, 20, 70, .10); }
+  .step figcaption { font-size: .85rem; color: var(--muted); margin-top: 10px; }
+  @media (max-width: 900px) { .step, .step.flip { grid-template-columns: 1fr; gap: 20px; } .step.flip > .text { order: 0; } }
+
+  /* ---------- cards ---------- */
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 32px; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 32px; }
+  @media (max-width: 900px) { .grid3, .grid2 { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; display: flex; flex-direction: column; min-width: 0; }
+  section.alt .card { background: var(--bg); }
+  .card h3 { margin-bottom: .4em; }
+  .kind { font-size: .8rem; font-weight: 700; color: var(--teal); letter-spacing: .05em; text-transform: uppercase; margin-bottom: 6px; }
+  .card ul { margin: 0 0 1em; padding-left: 1.2em; } .card li { margin-bottom: .3em; }
+  .card .foot { margin-top: auto; font-size: .9rem; margin-bottom: 0; }
+  pre.code { background: var(--code-bg); color: #e8e4f6; border-radius: 10px; padding: 14px 16px; margin: 6px 0 14px; font-size: .8rem;
+             line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+  pre.code .k { color: #c7b0ff; }
+  code.inline { background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 6px; font-size: .9em; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 8px 0 14px; }
+  .plans .name { font-size: 1.35rem; font-weight: 800; margin-bottom: .2em; }
+  @media (max-width: 520px) { .plans { grid-template-columns: 1fr; } }
+
+  /* ---------- open source ---------- */
+  .oss { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; margin-top: 24px; align-items: start; }
+  @media (max-width: 900px) { .oss { grid-template-columns: 1fr; } }
+
+  /* ---------- footer ---------- */
+  footer { background: var(--ink); color: var(--on-ink-muted); padding: 40px 0 48px; font-size: .92rem; }
+  footer a { color: var(--on-ink); }
+  footer .cols { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  footer .links { display: flex; gap: 22px; flex-wrap: wrap; }
+  footer .credit { display: flex; align-items: center; gap: 14px; margin-top: 26px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .1); }
+  footer .credit img { height: 52px; width: auto; background: #fff; border-radius: 10px; padding: 4px 8px; }
+  footer .credit p { margin: 0; }
+</style>
+</head>
+<body>
+
+<!-- ===== SECTION: top bar ===== -->
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="logo.png" alt="">PRAYOGA</a>
+    <nav class="links">
+      <a href="#workflow">Workflow</a>
+      <a href="#reproducible">Reproducible</a>
+      <a href="#research-teaching">Research &amp; teaching</a>
+      <a href="#run">Run it your way</a>
+      <a href="/manual" title="The user guides">Manual</a>
+      <a href="/references" title="Acknowledgements &amp; references">References</a>
+      <a href="#open-source" data-release="pre">Licence</a>
+      <template data-release="public"><a href="#open-source">Open source</a></template>
+    </nav>
+    <a class="btn app-link" href="/login">Sign in</a>
+  </div>
+</header>
+
+<!-- ===== SECTION: hero ===== -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="id">
+        <img class="logo" src="logo.png" alt="PRAYOGA logo: a lotus with an atom">
+        <div>
+          <h1>PRAYOGA <span class="badge" id="version">v1.0</span></h1>
+          <!-- Plain here (search engines, no script); the script at the end marks the letters that spell PRAYOGA from
+               /branding.json (prayoga_branding's ranges) - never by hand. -->
+          <p class="expansion" id="expansion">Platform for Research and Academia: Yoga of Gyana and Application</p>
+        </div>
+      </div>
+      <p class="tagline"><span class="flag" aria-hidden="true"><i class="s"></i><i class="w"></i><i class="g"></i></span><span id="tagline">Made in India, Made for the World</span></p>
+      <p class="release-note" data-release="pre" id="release-note">PRAYOGA v1.0 - public release coming soon (source
+        under AGPL-3.0 after institutional approval). Questions: <a href="mailto:support@prayoga-qp.in">support@prayoga-qp.in</a></p>
+      <p class="statement">From a DFT calculation to tight-binding models, <em>topological properties</em> and quantum
+        transport in devices: one <span data-release="pre">platform</span><template data-release="public">open-source
+        platform</template> in your browser.</p>
+      <div class="actions">
+        <a class="btn app-link" href="/login" id="start-free">Start free</a>
+        <a class="btn light app-link" href="/login">Sign in</a>
+        <span class="note plan-note">New accounts get the free Base plan once an administrator has approved them.</span>
+      </div>
+    </div>
+    <figure>
+      <div class="collage">
+        <div class="shot-frame back"><div class="bar"><i></i><i></i><i></i></div>
+          <img src="about/screen-dft.jpg" alt="Quantum ESPRESSO band structure of monolayer MoS2, coloured by orbital character" width="961" height="617"></div>
+        <div class="shot-frame front"><img src="about/screen-properties.jpg" alt="Berry curvature of hexagonal boron nitride over the Brillouin zone" width="905" height="496"></div>
+      </div>
+      <figcaption>Real screens: MoS₂ bands from Quantum ESPRESSO and the valley Berry curvature of hBN.</figcaption>
+    </figure>
+  </div>
+</div>
+
+<!-- ===== credit line (under the hero; again in the footer) ===== -->
+<div class="credit-strip">
+  <div class="wrap">
+    <img src="about/logo-nqm.png" alt="National Quantum Mission logo">
+    <p class="credit-line">Supported by the Quantum Materials and Devices Hub, National Quantum Mission, DST, Govt of India</p>
+  </div>
+</div>
+
+<!-- ===== SECTION: workflow (screenshots by tools/screenshots/home_screens.cjs) ===== -->
+<section id="workflow">
+  <div class="wrap">
+    <div class="eyebrow">The workflow</div>
+    <h2>One path from the crystal to the device</h2>
+    <p class="lede muted">Each step hands its result to the next: a DFT run becomes a tight-binding model, the model
+      feeds the property calculations and the device simulations. Every screen below is from an illustrative project
+      that comes with PRAYOGA.</p>
+    <div class="flow">
+      <a href="#step-dft">1 · DFT</a><span>→</span><a href="#step-models">2 · Tight-binding models</a><span>→</span>
+      <a href="#step-properties">3 · Properties</a><span>→</span><a href="#step-negf">4 · NEGF transport</a>
+    </div>
+
+    <div class="step" id="step-dft">
+      <div class="text">
+        <div class="num">1</div>
+        <div class="tools">Quantum ESPRESSO</div>
+        <h3>DFT band structures on the server</h3>
+        <ul>
+          <li>Start from a ready-made recipe, a structure file (CIF, POSCAR, XSF) or a structure database.</li>
+          <li>Magnetic orders, DFT+U, spin-orbit coupling, surfaces and point defects.</li>
+          <li>Bands coloured by orbital, density of states, runs compared side by side.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="about/screen-dft.jpg" alt="Quantum ESPRESSO band structure of monolayer MoS2, coloured by s, p and d orbital character" width="961" height="617">
+        <figcaption>MoS₂ monolayer: Quantum ESPRESSO bands by orbital family (illustrative project "MoS2 - a 2D layer").</figcaption>
+      </figure>
+    </div>
+
+    <div class="step flip" id="step-models">
+      <div class="text">
+        <div class="num">2</div>
+        <div class="tools">SKFitter · Wannier90</div>
+        <h3>Tight-binding models from the DFT bands</h3>
+        <ul>
+          <li><strong>Slater-Koster fits</strong> (SKFitter): s, p, d and f orbitals, spin-orbit coupling, magnetism,
+            non-orthogonal bases; starting values from published parameter sets.</li>
+          <li>A fit report and a confidence check, then an export to Wannier90 files with its own band check.</li>
+          <li><strong>Wannier functions</strong> (Wannier90) from the same DFT run, with a quality report; runs made
+            elsewhere can be imported.</li>
+        </ul>
+      </div>
+      <div class="stack">
+        <figure>
+          <img src="about/screen-skfitter.jpg" alt="A Slater-Koster tight-binding fit of graphene on hexagonal boron nitride: model and DFT bands on top of each other, the fit report and the model on the lattice" width="940" height="659">
+          <figcaption>Graphene on hBN: a Slater-Koster fit to the Quantum ESPRESSO bands, 3 meV within 0.5 eV of E_F, no parameter at a bound (illustrative project "Graphene-on-hBN").</figcaption>
+        </figure>
+        <figure>
+          <img src="about/screen-wannier.jpg" alt="Wannier90 model of bilayer graphene against the DFT bands, with the total spread and band error" width="1444" height="595">
+          <figcaption>Bilayer graphene: a Wannier90 model over the DFT bands, 7 meV band error along the path (illustrative project "Bilayer-graphene-gate-Wannier").</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="step" id="step-properties">
+      <div class="text">
+        <div class="num">3</div>
+        <div class="tools">Properties</div>
+        <h3>Topology and transport of the model</h3>
+        <ul>
+          <li>Berry curvature, Wilson loops, Chern and valley Chern numbers.</li>
+          <li>Anomalous and spin Hall conductivities (AHC, SHC).</li>
+          <li>Boltzmann transport: conductivity and Seebeck coefficient; bands and density of states.</li>
+          <li>For Slater-Koster, Wannier and textbook models alike; WannierBerri and postw90 as further engines.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="about/screen-properties.jpg" alt="Berry curvature of hexagonal boron nitride over the Brillouin zone, opposite in sign at K and K prime" width="905" height="496">
+        <figcaption>hBN: Berry curvature of opposite sign at K and K′ (illustrative project "hBN: valley Berry curvature").</figcaption>
+      </figure>
+    </div>
+
+    <div class="step flip" id="step-negf">
+      <div class="text">
+        <div class="num">4</div>
+        <div class="tools">NEGF · Kwant</div>
+        <h3>Quantum transport in nano-devices</h3>
+        <ul>
+          <li>Devices built from the fitted Slater-Koster or Wannier models: ribbons, wires, slabs.</li>
+          <li>Transmission, conductance, Landauer-Büttiker I-V and local densities of states.</li>
+          <li>Self-consistent NEGF-Poisson with gates and dielectrics; magnetic fields, Hubbard U and superconducting
+            contacts.</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="about/screen-negf.jpg" alt="Transmission against energy for a zigzag graphene ribbon, with conductance plateaus at 1, 3, 5 and 7" width="905" height="437">
+        <figcaption>A zigzag graphene ribbon: T(E) with its plateaus 1, 3, 5, 7 (illustrative project "Zigzag-Ribbon").</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION: reproducibility (excerpts of the examples' real recipe files) ===== -->
+<section id="reproducible" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Reproducibility</div>
+    <h2>Three recipe files, every result again</h2>
+    <p class="lede muted">Each step can be written down as a small text file. Download it with the result, send it to a
+      colleague or a student, and open it in PRAYOGA to run the same calculation again.</p>
+    <div class="grid3">
+      <div class="card">
+        <div class="kind">1 · DFT</div>
+        <h3>The Quantum ESPRESSO recipe</h3>
+        <p class="muted">Structure, pseudopotentials, cutoffs, k-mesh, band path and protocol. Every run's download
+          carries its recipe and a provenance record.</p>
+<pre class="code"><span class="k">"name"</span>: "MoS2 monolayer",
+<span class="k">"spin"</span>: "none",
+<span class="k">"cutoffs"</span>: {"ecutwfc": 35, "ecutrho": 280},
+<span class="k">"scf"</span>: {"kmesh": [12, 12, 1]},
+<span class="k">"protocol"</span>: {"name": "balanced",
+  "library": "SSSP 1.3.0 PBE efficiency"}</pre>
+        <p class="foot muted">From examples/dft/dft-mos2/recipe.json</p>
+      </div>
+      <div class="card">
+        <div class="kind">2 · Wannier functions</div>
+        <h3>The Wannier recipe</h3>
+        <p class="muted">Projections, energy windows, k-mesh and iterations of a Wannier90 run on a DFT run.</p>
+<pre class="code"><span class="k">"seed"</span>: "bilayer",
+<span class="k">"mesh"</span>: [18, 18, 1],
+<span class="k">"projections"</span>: {"C": ["pz"]},
+<span class="k">"windows"</span>: {"outer": [-25.0, 15.0],
+            "frozen": [-2.5, 2.5]}</pre>
+        <p class="foot muted">From examples/wannier/wannier-bilayer-graphene/recipe.json</p>
+      </div>
+      <div class="card">
+        <div class="kind">3 · Properties</div>
+        <h3>The Properties recipe</h3>
+        <p class="muted">The calculations on a model, in order, with their inputs, engines and checks; the model is
+          named with its checksum.</p>
+<pre class="code"><span class="k">name</span>: 'hBN: valley Berry curvature'
+<span class="k">source</span>:
+  model: hbn_model.json
+  model_sha256: 95a1e399...
+<span class="k">calculations</span>:
+- calculator: geometric.berry_curvature
+  inputs: {mode: map, nk: 120}
+- calculator: geometric.chern</pre>
+        <p class="foot muted">From examples/properties/props-hbn-valley/properties_recipe.yaml</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION: research and teaching ===== -->
+<section id="research-teaching">
+  <div class="wrap">
+    <div class="eyebrow">Research and teaching</div>
+    <h2>Illustrative projects to learn from, plans to work with</h2>
+    <p class="lede muted">Every module comes with ready-made projects: open one, read its guide, run it and compare with
+      the numbers it quotes, then try a variation. They are worked examples for a course and a starting point for
+      research.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="kind">Illustrative projects</div>
+        <h3>Materials worked through, step by step</h3>
+        <ul>
+          <li>DFT: semiconductors, metals, magnets, 2D layers, surfaces and point defects.</li>
+          <li>Tight binding: graphene, hBN, MoS₂, iron, platinum, cerium and ceria, MnTe, EuMn₂Bi₂.</li>
+          <li>Properties: the Haldane and Kane-Mele models, valley and spin Hall physics, the anomalous Hall
+            conductivity of iron.</li>
+          <li>NEGF: graphene ribbons, wires, gated devices, superconducting junctions.</li>
+        </ul>
+        <p class="foot muted">Each with a guide (what makes it work, references), its settings filled in and "Try this"
+          variations. PRAYOGA's tests check the reference numbers they quote.</p>
+      </div>
+      <div class="card">
+        <div class="kind">Plans</div>
+        <h3>Start on Base, ask for more when you need it</h3>
+        <div class="plans">
+          <div>
+            <div class="name">Base</div>
+            <p class="muted"><span class="plan-note">New accounts get the free Base plan once an administrator has approved them.</span>
+              It covers the illustrative projects, model fits and calculations within modest limits.</p>
+          </div>
+          <div>
+            <div class="name">Advanced</div>
+            <p class="muted">For researchers, on request: DFT runs on the server, larger models, longer jobs, more
+              storage.</p>
+          </div>
+        </div>
+        <p class="foot muted">Single features can also be requested one at a time, from "My plan &amp; usage" in the
+          app.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION: run it your way ===== -->
+<section id="run" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Run it your way</div>
+    <h2>In the cloud, on your own server, or in Python</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="kind">Hosted</div>
+        <h3>prayoga-qp.in</h3>
+        <p class="muted">Nothing to install: sign in and work in the browser. The calculations run on the server.</p>
+        <p class="foot"><a class="app-link" href="/login">Sign in →</a></p>
+      </div>
+      <div class="card">
+        <div class="kind">Docker</div>
+        <h3>Your computer or your group's server</h3>
+        <p class="muted" data-release="pre">The whole platform - web app, API, workers, database - runs on your own
+          computer or server with Docker once the source code is public (after institutional approval).</p>
+        <template data-release="public">
+        <p class="muted">The whole platform - web app, API, workers, database - from the source code. On your
+          computer (then open http://localhost:8080):</p>
+<pre class="code docker-local">docker compose -f deploy/docker-compose.local.yml up -d --build</pre>
+        <p class="muted">On a server, with its settings in <code class="inline">deploy/.env</code>:</p>
+<pre class="code docker-server">docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build</pre>
+        <p class="foot muted">Step by step, with the Quantum ESPRESSO worker: docs/LOCAL_TESTING.md (your computer)
+          and docs/PILOT_GUIDE.md (a server).</p>
+        </template>
+      </div>
+      <div class="card">
+        <div class="kind">Python</div>
+        <h3>The computing core</h3>
+        <p class="muted" data-release="pre">Tight-binding models, Properties and NEGF transport in your own scripts and
+          notebooks: the Python package prayoga-core comes with the public release.</p>
+        <template data-release="public">
+        <p class="muted">Tight-binding models, Properties and NEGF transport in your own scripts and notebooks:</p>
+<pre class="code">pip install prayoga-core</pre>
+        <p class="foot muted">On PyPI from v1.0.0 (docs/CORE_PACKAGE.md).</p>
+        </template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION: open source (licence, the AGPL's network-use clause, how to cite) ===== -->
+<section id="open-source">
+  <div class="wrap">
+    <div class="eyebrow" data-release="pre">Licence</div>
+    <h2 data-release="pre">Free software after institutional approval</h2>
+    <template data-release="public">
+    <div class="eyebrow">Open source</div>
+    <h2>Free software, with its source for every user</h2>
+    </template>
+    <div class="oss">
+      <div id="license">
+        <p data-release="pre">PRAYOGA will be released as free software under AGPL-3.0-or-later after institutional
+          approval; until then it runs here as a closed service. Questions:
+          <a href="mailto:support@prayoga-qp.in">support@prayoga-qp.in</a>.</p>
+        <template data-release="public">
+        <p>PRAYOGA is free software: you can redistribute it and/or modify it under the terms of the GNU Affero General
+          Public License as published by the Free Software Foundation, either version 3 of the License, or (at your
+          option) any later version (<code class="inline" id="license-spdx">AGPL-3.0-or-later</code>). It is
+          distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; see the
+          <a href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener">licence</a> for details.</p>
+        <p>If you use PRAYOGA on a server, you are entitled to its complete source code - also when someone else runs
+          the server for you (section 13 of the AGPL). The source code of PRAYOGA is at
+          <a id="source-link" href="https://github.com/prayoga-qp/prayoga" target="_blank" rel="noopener">github.com/prayoga-qp/prayoga</a>.
+          Whoever runs a modified PRAYOGA for others must offer them the source code of that version in the same way.</p>
+        </template>
+        <p class="muted" id="copyright" data-release="pre">Copyright (C) 2026 Indian Institute of Technology Bombay.
+          Third-party components keep their own licences (listed on the <a href="/references">References page</a>).</p>
+        <template data-release="public">
+        <p class="muted" id="copyright">Copyright (C) 2026 Indian Institute of Technology Bombay. Third-party
+          components keep their own licences (THIRD_PARTY_NOTICES in the source code and in each container image).</p>
+        </template>
+      </div>
+      <div class="card" id="cite">
+        <div class="kind">How to cite</div>
+        <p class="muted">If PRAYOGA helped your work, please cite the software:</p>
+        <div data-release="pre">
+<pre class="code">PRAYOGA (Platform for Research and Academia: Yoga of Gyana and Application), version 1.0, 2026.
+https://prayoga-qp.in</pre>
+        <p class="foot muted">A citation with a DOI comes with the public release. Please also cite the codes PRAYOGA
+          runs for you (Quantum ESPRESSO, Wannier90, SKFitter, Kwant, WannierBerri): the
+          <a href="/references">References page</a> lists them.</p>
+        </div>
+        <template data-release="public">
+<pre class="code">PRAYOGA (Platform for Research and Academia: Yoga of Gyana and Application), version 1.0, 2026.
+https://doi.org/10.5281/zenodo.25827351</pre>
+        <p class="foot muted">Please also cite the codes PRAYOGA runs for you
+          (Quantum ESPRESSO, Wannier90, SKFitter, Kwant, WannierBerri): the <a href="/references">References page</a>
+          lists them.</p>
+        </template>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SECTION: footer ===== -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div>Questions and support: <a href="mailto:support@prayoga-qp.in">support@prayoga-qp.in</a></div>
+      <div class="links">
+        <a href="/about.html">About</a>
+        <a href="/manual">Manual</a>
+        <a href="/references">Acknowledgements &amp; references</a>
+        <template data-release="public">
+        <a href="https://github.com/prayoga-qp/prayoga" target="_blank" rel="noopener">Source code</a>
+        <a href="https://github.com/prayoga-qp/prayoga/blob/main/docs/LICENSES.md" target="_blank" rel="noopener">Licences</a>
+        </template>
+      </div>
+    </div>
+    <div class="credit">
+      <img src="about/logo-nqm.png" alt="National Quantum Mission logo">
+      <p class="credit-line">Supported by the <a href="https://qmdhub.co.in/" target="_blank" rel="noopener">Quantum Materials and Devices Hub</a>, <a href="https://dst.gov.in/" target="_blank" rel="noopener">National Quantum Mission</a>, DST, Govt of India</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Before the public release the server answers /site/public-release with "false" (PRAYOGA_PUBLIC_RELEASE): the
+  // page stays as it is. "true": the release-only parts come in and the "coming soon" text goes.
+  fetch("/site/public-release").then(function (r) { return r.ok ? r.text() : "false"; }).then(function (t) {
+    if (t.trim() !== "true") return;
+    document.querySelectorAll('template[data-release="public"]').forEach(function (tpl) {
+      tpl.replaceWith(tpl.content.cloneNode(true));
+    });
+    document.querySelectorAll('[data-release="pre"]').forEach(function (el) { el.remove(); });
+  }).catch(function () {});
+
+  // Opened from inside the app (the "About PRAYOGA" link adds ?from=app): the sign-in links lead back to the user's
+  // home page instead. Nothing else on the page depends on this script.
+  if (new URLSearchParams(location.search).get("from") === "app") {
+    document.querySelectorAll(".app-link").forEach(function (a) {
+      a.textContent = a.classList.contains("btn") ? "Open PRAYOGA" : "Open PRAYOGA →";
+      a.href = "/";
+    });
+    var note = document.querySelector(".hero .actions .note");
+    if (note) note.remove();
+  }
+
+  // The expansion's marked form: the letters that spell PRAYOGA (P, R, A, Yo, G, A) from /branding.json (written
+  // from prayoga_branding by tools/branding/make_branding_json.py). Without it the plain text stays.
+  fetch("/branding.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (b) {
+    var el = document.getElementById("expansion");
+    if (!b || !el || el.textContent !== b.expansion) return;
+    el.textContent = "";
+    var pos = 0;
+    b.marks.forEach(function (m) {
+      if (m[0] > pos) el.appendChild(document.createTextNode(b.expansion.slice(pos, m[0])));
+      var s = document.createElement("span");
+      s.className = "mark";
+      s.textContent = b.expansion.slice(m[0], m[1]);
+      el.appendChild(s);
+      pos = m[1];
+    });
+    if (pos < b.expansion.length) el.appendChild(document.createTextNode(b.expansion.slice(pos)));
+    el.setAttribute("aria-label", b.expansion);
+  }).catch(function () {});
+</script>
+</body>
+</html>

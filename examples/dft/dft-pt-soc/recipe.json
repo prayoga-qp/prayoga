@@ -1,0 +1,112 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "Pt fcc, spin-orbit (paper)",
+ "description": "fcc Pt at the lattice constant of the VASP example (a = 3.943 Å), fully relativistic (spin-orbit coupling).",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     0,
+     1.971575,
+     1.971575
+    ],
+    [
+     1.971575,
+     0,
+     1.971575
+    ],
+    [
+     1.971575,
+     1.971575,
+     0
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Pt",
+    0,
+    0,
+    0
+   ]
+  ]
+ },
+ "species": {
+  "Pt": {
+   "pseudo": "Pt.dojo04-pbe-fr.upf"
+  }
+ },
+ "spin": "soc",
+ "cutoffs": {
+  "ecutwfc": 90,
+  "ecutrho": 360
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "scf": {
+  "kmesh": [
+   16,
+   16,
+   16
+  ]
+ },
+ "bands": {
+  "nbnd": 30,
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0.5,
+     0.25,
+     0.75,
+     40,
+     "W"
+    ],
+    [
+     0.5,
+     0.5,
+     0.5,
+     40,
+     "L"
+    ],
+    [
+     0,
+     0,
+     0,
+     40,
+     "G"
+    ],
+    [
+     0.5,
+     0,
+     0.5,
+     40,
+     "X"
+    ],
+    [
+     0.5,
+     0.25,
+     0.75,
+     40,
+     "W"
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     "G"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-09
+ }
+}

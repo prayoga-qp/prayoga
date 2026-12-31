@@ -1,0 +1,190 @@
+# PRAYOGA web platform on one server (the pilot).
+#
+#   cp deploy/.env.example deploy/.env      # then fill in the domain, passwords and keys
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+#
+# Services: caddy (web front end, HTTPS, reverse proxy) -> api (FastAPI) / keycloak (login);
+#           worker (Celery, runs the calculations), beat (nightly clean-up), postgres, redis;
+#           worker-qe (Quantum ESPRESSO, one job at a time; only with --profile qe, see docs/QE_SERVER.md).
+# Only caddy is reachable from outside (ports 80/443).
+#
+# Users' files are kept on this server's disk (the "files" volume, shared by api, worker and beat). On AWS they can
+# live in S3 instead: see docs/PILOT_GUIDE.md (A7).
+
+# Project, volume, database and Keycloak names: installs made before the PRAYOGA rename keep their "prayog" names
+# (the defaults below, COMPAT); new installs set PRAYOGA_DB_NAME=prayoga and PRAYOGA_KEYCLOAK_REALM=prayoga in
+# deploy/.env (as deploy/.env.example does). The volumes have explicit names, so the project name no longer decides them.
+name: prayog
+
+x-logging: &logging                     # keep container logs bounded (docker logs <service>)
+  driver: json-file
+  options: {max-size: "20m", max-file: "5"}
+
+x-server: &server
+  build: {context: .., dockerfile: server/Dockerfile}
+  image: ghcr.io/prayoga-qp/prayoga-server:latest     # the name of the published image; built here from source:
+  pull_policy: build                                  # never pulled (until releases publish images)
+  restart: unless-stopped
+  logging: *logging
+  security_opt: ["no-new-privileges:true"]
+  env_file: .env
+  environment: &server-env
+    PRAYOGA_ENV: prod
+    PRAYOGA_DATABASE_URL: postgresql+psycopg://${PRAYOGA_DB_NAME:-prayog}:${POSTGRES_PASSWORD}@postgres:5432/${PRAYOGA_DB_NAME:-prayog}
+    PRAYOGA_REDIS_URL: redis://redis:6379/0
+    PRAYOGA_PUBLIC_URL: https://${PRAYOGA_DOMAIN:-${PRAYOG_DOMAIN}}
+    PRAYOGA_CORS_ORIGINS: '["https://${PRAYOGA_DOMAIN:-${PRAYOG_DOMAIN}}"]'   # + https://<each of PRAYOGA_ALSO_DOMAINS> (server)
+    PRAYOGA_ALSO_DOMAINS: ${PRAYOGA_ALSO_DOMAINS:-}
+    PRAYOGA_SITE: ${PRAYOGA_SITE:-both}               # research / edu / both (docs/guide/INSTALL.md, site types)
+    PRAYOGA_AUTH_MODE: oidc
+    PRAYOGA_OIDC_CLIENT_ID: ${PRAYOGA_KEYCLOAK_REALM:-prayog}-web
+    PRAYOGA_ADMIN_ROLE: ${PRAYOGA_KEYCLOAK_REALM:-prayog}-admin
+    PRAYOGA_OIDC_ISSUER: https://${PRAYOGA_DOMAIN:-${PRAYOG_DOMAIN}}/auth/realms/${PRAYOGA_KEYCLOAK_REALM:-prayog}
+    PRAYOGA_OIDC_JWKS_URL: http://keycloak:8080/auth/realms/${PRAYOGA_KEYCLOAK_REALM:-prayog}/protocol/openid-connect/certs
+    PRAYOGA_STORAGE_BACKEND: ${PRAYOGA_STORAGE_BACKEND:-${PRAYOG_STORAGE_BACKEND:-local}}
+    PRAYOGA_STORAGE_DIR: /data/files
+    PRAYOGA_WORK_DIR: /data/work
+    PRAYOGA_PARAM_SETS_DIR: /data/files/param-sets     # SKFitter starting-value sets (admin changes; backed up)
+    PRAYOGA_QE_AVAILABLE: ${QE_AVAILABLE:-false}      # true once worker-qe runs (docker compose --profile qe)
+    PRAYOGA_QE_PSEUDO_DIRS: '["/srv/pseudo"]'         # the pseudopotential library (read-only)
+    PRAYOGA_QE_NPROCS: ${QE_NPROCS:-2}
+    PRAYOGA_QE_SPARE_CPUS: ${QE_SPARE_CPUS:-2}  # CPUs a QE job leaves free (fewer processes than QE_NPROCS if needed)
+    PRAYOGA_QE_CPUS: ${QE_CPUS:-2}             # the QE worker's CPU share (cpus: below): Check's processes as the run's
+    PRAYOGA_QE_NATX: ${QE_NATX:-256}            # the QE build's natx (atoms with a HUBBARD card; QE_LIBXC=0: 50)
+    PRAYOGA_QE_MEMORY: ${QE_MEMORY:-6g}        # the QE worker's memory (mem_limit below), for the checks' warning
+    PRAYOGA_WB_THREADS: ${WB_THREADS:-2}       # BLAS threads per WannierBerri job; WB_THREADS x WORKER_CONCURRENCY <=
+    #                                            the worker's cores. 2 = the image's thread setting, as on the local stack
+  volumes: [files:/data/files, work:/data/work, "${QE_PSEUDO_DIR:-./pseudo}:/srv/pseudo:ro"]
+  depends_on:
+    postgres: {condition: service_healthy}
+    redis: {condition: service_healthy}
+
+services:
+  caddy:
+    build: {context: .., dockerfile: web/Dockerfile}
+    image: ghcr.io/prayoga-qp/prayoga-web:latest
+    pull_policy: build
+    restart: unless-stopped
+    logging: *logging
+    ports: ["80:80", "443:443"]
+    environment:
+      PRAYOGA_DOMAIN: ${PRAYOGA_DOMAIN:-${PRAYOG_DOMAIN}}
+      ACME_EMAIL: ${ACME_EMAIL}
+      KEYCLOAK_ADMIN_ALLOW: ${KEYCLOAK_ADMIN_ALLOW:-0.0.0.0/0 ::/0}
+      PRAYOGA_REDIRECT_DOMAINS: ${PRAYOGA_REDIRECT_DOMAINS:-${PRAYOG_REDIRECT_DOMAINS:-http://redirect.invalid}}
+      PRAYOGA_ALSO_DOMAINS: ${PRAYOGA_ALSO_DOMAINS:-}     # other names served as the site (not redirected)
+      PRAYOGA_PUBLIC_RELEASE: ${PRAYOGA_PUBLIC_RELEASE:-false}   # false: "public release coming soon", no repo / PyPI / DOI links
+    volumes:
+      - caddy_data:/data                 # HTTPS certificates
+    depends_on: [api, keycloak]
+
+  api:
+    <<: *server
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 30s
+      timeout: 5s
+
+  worker:
+    <<: *server
+    command: celery -A prayoga_server.worker worker -Q high,normal --concurrency ${WORKER_CONCURRENCY:-2} --loglevel info
+    mem_limit: ${WORKER_MEMORY:-8g}      # a runaway calculation cannot take the whole server down
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A prayoga_server.worker inspect ping -d celery@$$HOSTNAME --timeout 10 | grep -q pong"]
+      interval: 60s
+      timeout: 20s
+      retries: 3
+
+  worker-qe:                             # Quantum ESPRESSO: one job at a time for all users (queue "qe")
+    <<: *server
+    build:                               # QE compiled with libxc; QE_LIBXC=0: conda-forge's QE without libxc
+      {context: .., dockerfile: server/Dockerfile, target: qe-worker, args: {QE_LIBXC: "${QE_LIBXC:-1}", QE_BUILD_JOBS: "${QE_BUILD_JOBS:-8}", QE_GCC_VERSION: "${QE_GCC_VERSION-15.3.0}", QE_NATX: "${QE_NATX:-256}"}}
+    image: ghcr.io/prayoga-qp/prayoga-qe-worker:latest
+    command: celery -A prayoga_server.worker worker -Q qe --concurrency ${QE_CONCURRENCY:-1} --hostname qe@%h --loglevel info
+    environment:
+      <<: *server-env
+      PRAYOGA_QE_NPROCS: ${QE_NPROCS:-2}
+      PRAYOGA_QE_SPARE_CPUS: ${QE_SPARE_CPUS:-2}  # CPUs a QE job leaves free (fewer processes than QE_NPROCS if needed)
+    cpus: ${QE_CPUS:-2}                  # its share of the machine: SKFitter / Transport jobs keep the rest
+    mem_limit: ${QE_MEMORY:-6g}
+    shm_size: 1g                         # Open MPI's shared memory between the pw.x processes
+    volumes: [files:/data/files, work:/data/work, "${QE_PSEUDO_DIR:-./pseudo}:/srv/pseudo:ro"]
+    profiles: ["qe"]                     # started with: docker compose --profile qe up -d
+    healthcheck:
+      test: ["CMD-SHELL", "celery -A prayoga_server.worker inspect ping -d qe@$$HOSTNAME --timeout 10 | grep -q pong"]
+      interval: 60s
+      timeout: 20s
+      retries: 3
+
+  beat:
+    <<: *server
+    command: celery -A prayoga_server.worker beat --loglevel info --schedule /data/celerybeat-schedule
+
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_USER: ${PRAYOGA_DB_NAME:-prayog}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${PRAYOGA_DB_NAME:-prayog}
+      KEYCLOAK_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init-keycloak-db.sh:/docker-entrypoint-initdb.d/10-keycloak.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # the job queue (Celery's broker) and a cache: Valkey 8 (BSD-3-Clause), the Redis fork that stayed open source -
+  # Redis 7.4 and later are RSALv2 / SSPLv1 / AGPL-3.0. The service keeps the name "redis" (PRAYOGA_REDIS_URL) and
+  # the Redis protocol. Its own volume: an existing redisdata volume (Redis 7.4's format) is not read; upgrading a
+  # server: docs/WEB_PLATFORM.md "Valkey instead of Redis".
+  redis:
+    image: valkey/valkey:8
+    restart: unless-stopped
+    logging: *logging
+    command: valkey-server --appendonly yes
+    volumes: [valkeydata:/data]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    restart: unless-stopped
+    logging: *logging
+    command: start --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://postgres:5432/keycloak
+      KC_DB_USERNAME: keycloak
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
+      KC_HTTP_ENABLED: "true"
+      KC_HTTP_RELATIVE_PATH: /auth
+      KC_HOSTNAME: https://${PRAYOGA_DOMAIN:-${PRAYOG_DOMAIN}}/auth
+      KC_PROXY_HEADERS: xforwarded
+      KC_HEALTH_ENABLED: "true"
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD}
+      PRAYOGA_DOMAIN: ${PRAYOGA_DOMAIN:-${PRAYOG_DOMAIN}}
+    volumes:
+      # imported only when the realm does not exist yet: prayoga-realm.json for new installs, prayog-realm.json (COMPAT)
+      # for installs from before the rename, so that no second realm is created there
+      - ./keycloak/${PRAYOGA_KEYCLOAK_REALM:-prayog}-realm.json:/opt/keycloak/data/import/realm.json:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+
+# Volume names: PRAYOGA_VOLUME_PREFIX + "_pgdata", ... The default "prayog" gives the names compose used under project
+# "prayog", so installs from before the rename keep their data (leave it unset there, or set it to prayog); new
+# installs set prayoga (deploy/.env.example). Changing it on a running install starts with EMPTY volumes.
+volumes:
+  pgdata: {name: "${PRAYOGA_VOLUME_PREFIX:-prayog}_pgdata"}
+  valkeydata: {name: "${PRAYOGA_VOLUME_PREFIX:-prayog}_valkeydata"}   # the queue (was redisdata, Redis)
+  files: {name: "${PRAYOGA_VOLUME_PREFIX:-prayog}_files"}            # users' files (PRAYOGA_STORAGE_BACKEND=local, the default)
+  caddy_data: {name: "${PRAYOGA_VOLUME_PREFIX:-prayog}_caddy_data"}
+  work: {name: "${PRAYOGA_VOLUME_PREFIX:-prayog}_work"}

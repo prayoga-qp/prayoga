@@ -1,0 +1,85 @@
+{
+  "id": "platinum-soc",
+  "order": 5,
+  "name": "Platinum-SOC",
+  "material": "Platinum (Pt) - FCC",
+  "speciality": [
+    "VASP files (spin-orbit)",
+    "s p d orbitals",
+    "Spin-orbit coupling (λ fitted)",
+    "SHC",
+    "Spin Berry curvature"
+  ],
+  "summary": "The classic spin Hall metal: fitted λ(Pt, d) and an intrinsic spin Hall conductivity of about 1300 (ħ/e) S/cm.",
+  "code": "vasp",
+  "files": {
+    "vasprun": "vasprun.xml",
+    "kpoints": "KPOINTS"
+  },
+  "seed": "pt",
+  "cfg": {
+    "orbital_config": {
+      "Pt": [
+        "s",
+        "p",
+        "d"
+      ]
+    },
+    "magnetic_orbitals": {},
+    "n_bands_below": 5,
+    "n_bands_above": 0,
+    "n_neighbors": 3,
+    "symprec": 0.001,
+    "fit_eta": true,
+    "fixed_eta": 2.5,
+    "include_soc": true,
+    "non_orthogonal": false,
+    "model_states_only": false,
+    "tb_nelect": null
+  },
+  "opts": {
+    "method": "ls",
+    "n_starts": 8,
+    "refine_max_nfev": 300,
+    "seed": 0
+  },
+  "start_set": "harrison",
+  "properties_continue": {
+    "what": "bands with s / p / d weights, the spin Berry curvature and the spin Hall conductivity",
+    "calculations": [
+      {
+        "calculator": "electronic.bands",
+        "inputs": {
+          "weights": "l"
+        }
+      },
+      {
+        "calculator": "geometric.spin_berry",
+        "inputs": {
+          "dk": 0.01
+        }
+      },
+      {
+        "calculator": "geometric.shc",
+        "inputs": {
+          "mesh": [
+            40,
+            40,
+            40
+          ],
+          "energies": {
+            "min": -8,
+            "max": 5,
+            "n": 261
+          }
+        }
+      }
+    ]
+  },
+  "steps": {
+    "dft": "The two VASP files (spin-orbit run) are already chosen: press Read the DFT data.",
+    "setup": "Pt s, p, d with spin-orbit coupling, the 10 valence spinor bands, 3 shells: press Run fit (a few minutes).",
+    "result": "About 100 meV; λ(Pt, d) comes out near 0.58 eV. Next: properties.",
+    "properties": "Export the Wannier files for other codes (the band check runs on them); then Continue in Properties: bands with s / p / d weights, the spin Berry curvature and the spin Hall conductivity."
+  }
+}

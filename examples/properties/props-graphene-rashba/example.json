@@ -1,0 +1,185 @@
+{
+  "id": "props-graphene-rashba",
+  "order": 5.5,
+  "name": "Graphene in a field: from Rashba to C = 2",
+  "material": "Graphene (C) - 2D honeycomb, in a perpendicular field (fit)",
+  "speciality": [
+    "Slater-Koster fit (Quantum ESPRESSO)",
+    "Rashba + exchange (Modify model)",
+    "Chern number C = 2",
+    "AHC plateau 2 e²/h"
+  ],
+  "summary": "The fit of the Graphene-Rashba Tight Binding project with proximity-sized Rashba and exchange couplings: a quantum anomalous Hall insulator with C = 2 - and why the field of the DFT run alone is far too weak.",
+  "seed": "graphene_rashba",
+  "model": "graphene_rashba_model.json",
+  "modifiers": [
+    {
+      "kind": "rashba",
+      "lam": 0.1,
+      "orbitals": [
+        "pz"
+      ],
+      "label": "Rashba"
+    },
+    {
+      "kind": "exchange",
+      "energy": 0.2,
+      "direction": [
+        0,
+        0,
+        1
+      ],
+      "label": "exchange"
+    }
+  ],
+  "counterpart": "graphene-rashba",
+  "model_source": "Slater-Koster fit of Graphene-Rashba (Quantum ESPRESSO, SOC, 0.3 V/Å): C s p, λ fixed, RMSE ≈ 125 meV; + Rashba 0.1 eV on p_z and exchange 0.2 eV (Modify model)",
+  "expect": "A 0.25 eV gap at K and K′; Berry curvature of the same sign in both valleys; C = +2; σ_xy = −2 e²/h with E_F in the gap. With the DFT run's own λ_R (11 μeV) the gap is only micro-eV.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {
+        "weights": "spin",
+        "emin": -1.5,
+        "emax": 1.5
+      },
+      "note": "the exchange splits the spins, Rashba mixes them where they cross: a 0.25 eV gap"
+    },
+    {
+      "calculator": "geometric.berry_curvature",
+      "inputs": {
+        "mode": "map",
+        "nk": 120
+      },
+      "note": "the same sign at K and K′"
+    },
+    {
+      "calculator": "geometric.chern",
+      "inputs": {
+        "nk": 90
+      },
+      "note": "C = +2: each valley +1"
+    },
+    {
+      "calculator": "geometric.ahc",
+      "inputs": {
+        "mesh": [
+          150,
+          150,
+          1
+        ],
+        "energies": {
+          "min": -0.6,
+          "max": 0.6,
+          "n": 61
+        },
+        "smearing": 0.002
+      },
+      "note": "a plateau σ_xy = −2 e²/h from about −0.1 to +0.1 eV"
+    }
+  ],
+  "tries": [
+    {
+      "id": "dft-field",
+      "title": "The DFT field's own Rashba (11 μeV)",
+      "about": "λ_R = 11 μeV, the value the 0.3 V/Å field gives in Quantum ESPRESSO, with the same exchange: C is still 2 on the mesh, but the gap is micro-eV - the smallest gap on the mesh keeps falling as the mesh is refined, and no plateau survives any temperature.",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "rashba",
+            "lam": 1.1e-05,
+            "orbitals": [
+              "pz"
+            ],
+            "label": "Rashba"
+          },
+          {
+            "kind": "exchange",
+            "energy": 0.2,
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "label": "exchange"
+          }
+        ],
+        "calculator": "geometric.chern"
+      }
+    },
+    {
+      "id": "weaker",
+      "title": "λ_R = 0.05 eV, exchange 0.1 eV",
+      "about": "Half of both: still C = +2, a 0.13 eV gap and a narrower plateau.",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "rashba",
+            "lam": 0.05,
+            "orbitals": [
+              "pz"
+            ],
+            "label": "Rashba"
+          },
+          {
+            "kind": "exchange",
+            "energy": 0.1,
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "label": "exchange"
+          }
+        ],
+        "calculator": "geometric.ahc"
+      }
+    },
+    {
+      "id": "noexchange",
+      "title": "No exchange",
+      "about": "Rashba alone (time reversal kept): no gap at K, σ_xy = 0.",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "rashba",
+            "lam": 0.1,
+            "orbitals": [
+              "pz"
+            ],
+            "label": "Rashba"
+          }
+        ],
+        "calculator": "electronic.bands"
+      }
+    },
+    {
+      "id": "reverse",
+      "title": "Exchange reversed",
+      "about": "C = −2, σ_xy = +2 e²/h.",
+      "change": {
+        "set_modifiers": [
+          {
+            "kind": "rashba",
+            "lam": 0.1,
+            "orbitals": [
+              "pz"
+            ],
+            "label": "Rashba"
+          },
+          {
+            "kind": "exchange",
+            "energy": -0.2,
+            "direction": [
+              0,
+              0,
+              1
+            ],
+            "label": "exchange"
+          }
+        ],
+        "calculator": "geometric.chern"
+      }
+    }
+  ]
+}

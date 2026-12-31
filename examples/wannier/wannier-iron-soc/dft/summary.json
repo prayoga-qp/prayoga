@@ -1,0 +1,44 @@
+{
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 18.3452,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 122,
+  "bands": 32,
+  "electrons": 16.0,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 311.5,
+  "steps": {
+   "scf": {
+    "seconds": 264.3,
+    "returncode": 0,
+    "iterations": 17
+   },
+   "bands": {
+    "seconds": 44.6,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 12,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": true,
+  "vbm_point": 101,
+  "cbm_point": 69,
+  "total_magnetization": 2.26,
+  "absolute_magnetization": 2.4,
+  "site_moments": null,
+  "recipe": "Fe bcc, ferromagnetic, spin-orbit (paper)",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "fe_soc"
+ }
+}

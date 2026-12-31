@@ -1,0 +1,75 @@
+{
+ "id": "negf-iron-wire",
+ "order": 8,
+ "name": "Iron-Spin-Wire-from-DFT",
+ "material": "Ferromagnetic bcc Fe wire, 2 × 2 cells",
+ "speciality": [
+  "From DFT",
+  "Collinear magnet",
+  "Spin-resolved T"
+ ],
+ "summary": "A ferromagnetic iron wire whose model is a magnetic Slater-Koster fit of the spin-polarised DFT run dft-fe: the two spins see different numbers of channels.",
+ "seed": "iron",
+ "model": "iron_model.json",
+ "model_source": "Slater-Koster fit of dft-fe (Quantum ESPRESSO, spin-polarised): Fe s d with exchange splitting, RMSE ≈ 0.34 eV",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 3,
+   "cells": {
+    "1": 2,
+    "2": 2
+   },
+   "lead_cells": 1,
+   "supercell": null
+  },
+  "calc": "transmission",
+  "form": {
+   "name": "Fe wire 2 × 2",
+   "energies": {
+    "min": -3,
+    "max": 3,
+    "n": 121
+   },
+   "spin": "auto"
+  }
+ },
+ "expect": "T↑ ≠ T↓: at E_F T↑ = 6 and T↓ = 2 (spin polarisation 0.5); T↑ + T↓ = T.",
+ "steps": {
+  "model": "A collinear magnet: the summary shows spin-resolved transmission is possible.",
+  "calc": "Run T(E) with spin automatic: the plot shows T↑ and T↓."
+ },
+ "tries": [
+  {
+   "id": "thin",
+   "title": "A thinner wire (1 × 1)",
+   "about": "Fewer channels; compare the spin polarisation at E_F.",
+   "change": {
+    "memory": {
+     "device": {
+      "cells": {
+       "1": 1,
+       "2": 1
+      }
+     },
+     "form": {
+      "name": "Fe wire 1 × 1"
+     }
+    }
+   }
+  },
+  {
+   "id": "total",
+   "title": "Total only (spin off)",
+   "about": "What a spin-blind calculation sees.",
+   "change": {
+    "memory": {
+     "form": {
+      "name": "Fe wire 2 × 2, total",
+      "spin": "off"
+     }
+    }
+   }
+  }
+ ]
+}

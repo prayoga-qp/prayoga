@@ -1,0 +1,143 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "MoS2 bilayer, 2H stacking: degenerate pairs (P.T)",
+ "description": "From spin-texture examples (experimental structure): MoS2, space group P-3m1 (164), 6 atoms in the the cell of the file, 2D layer (vacuum along a3).",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     3.16,
+     0.0,
+     0.0
+    ],
+    [
+     -1.58,
+     2.736640276,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     28.0
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Mo",
+    0.6666666667,
+    0.3333333333,
+    0.3902321429
+   ],
+   [
+    "Mo",
+    0.3333333333,
+    0.6666666667,
+    0.6097678571
+   ],
+   [
+    "S",
+    0.3333333333,
+    0.6666666667,
+    0.3335892857
+   ],
+   [
+    "S",
+    0.3333333333,
+    0.6666666667,
+    0.446875
+   ],
+   [
+    "S",
+    0.6666666667,
+    0.3333333333,
+    0.553125
+   ],
+   [
+    "S",
+    0.6666666667,
+    0.3333333333,
+    0.6664107143
+   ]
+  ]
+ },
+ "species": {
+  "Mo": {
+   "pseudo": "Mo.dojo04-pbe-fr.upf"
+  },
+  "S": {
+   "pseudo": "S.dojo04-pbe-fr.upf"
+  }
+ },
+ "spin": "soc",
+ "cutoffs": {
+  "ecutwfc": 80,
+  "ecutrho": 320
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "scf": {
+  "kmesh": [
+   12,
+   12,
+   1
+  ]
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0,
+     0,
+     0,
+     40,
+     "G"
+    ],
+    [
+     0.3333333333333333,
+     0.3333333333333333,
+     0,
+     24,
+     "K"
+    ],
+    [
+     0.5,
+     0,
+     0,
+     24,
+     "M"
+    ],
+    [
+     0.6666666666666666,
+     -0.3333333333333333,
+     0,
+     40,
+     "K'"
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     "G"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-09
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "PseudoDojo 0.4 PBE SR standard"
+ },
+ "spin_texture": true
+}

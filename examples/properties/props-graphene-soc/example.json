@@ -1,0 +1,93 @@
+{
+  "id": "props-graphene-soc",
+  "order": 6,
+  "name": "Graphene with SOC: spin Hall",
+  "material": "Graphene (C) - 2D honeycomb (fit)",
+  "speciality": [
+    "Slater-Koster fit (Quantum ESPRESSO)",
+    "Spin Berry curvature",
+    "SHC",
+    "SHC vs temperature"
+  ],
+  "summary": "Spin-orbit coupling in graphene's s p bands: spin Berry curvature and a spin Hall peak where the σ bands meet - the fit of the Graphene-Spin-Orbit Tight Binding project.",
+  "seed": "graphene_soc",
+  "model": "graphene_soc_model.json",
+  "model_source": "Slater-Koster fit of Graphene-Spin-Orbit (Quantum ESPRESSO): C s p with λ fixed, RMSE ≈ 129 meV",
+  "counterpart": "graphene-soc",
+  "expect": "The spin Hall conductivity peaks at about 60 (ħ/e) S/cm near −3.14 eV, where the SOC-split σ bands meet at Γ.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {
+        "weights": "spin"
+      },
+      "note": "Kramers-degenerate bands; the σ bands split at Γ"
+    },
+    {
+      "calculator": "geometric.spin_berry",
+      "inputs": {
+        "dk": 0.005
+      },
+      "note": "largest near Γ around −3.1 eV"
+    },
+    {
+      "calculator": "geometric.shc",
+      "inputs": {
+        "mesh": [
+          120,
+          120,
+          1
+        ],
+        "energies": {
+          "min": -4,
+          "max": 1,
+          "n": 251
+        },
+        "smearing": 0.003
+      },
+      "note": "a peak of about 60 (ħ/e) S/cm at −3.14 eV"
+    }
+  ],
+  "tries": [
+    {
+      "id": "temperature",
+      "title": "SHC vs temperature at −3.14 eV",
+      "about": "The peak washes out as kT grows past the 9 meV splitting.",
+      "change": {
+        "calculator": "geometric.shc",
+        "inputs": {
+          "geometric.shc": {
+            "mode": "temperature",
+            "efermi": -3.14,
+            "mesh": [
+              80,
+              80,
+              1
+            ],
+            "temperatures": [
+              5,
+              20,
+              50,
+              100,
+              200,
+              300
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "warm",
+      "title": "kT = 0.02 eV",
+      "about": "A smearing above the splitting: the peak is lower and broader.",
+      "change": {
+        "calculator": "geometric.shc",
+        "inputs": {
+          "geometric.shc": {
+            "smearing": 0.02
+          }
+        }
+      }
+    }
+  ]
+}

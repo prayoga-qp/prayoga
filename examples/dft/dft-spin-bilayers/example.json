@@ -1,0 +1,89 @@
+{
+ "id": "dft-spin-bilayers",
+ "order": 17,
+ "name": "Spin texture of bilayers: stacking decides",
+ "material": "MoS2 bilayers in 3R and 2H stacking, WSe2 bilayer in 2H stacking (6 atoms each), spin-orbit coupling, bands.x spin texture",
+ "speciality": [
+  "2D",
+  "Spin texture",
+  "Stacking",
+  "Inversion symmetry",
+  "Hidden spin",
+  "Valleys"
+ ],
+ "summary": "Two layers stacked without an inversion centre (3R) keep a spin-polarised K valley; stacked with one (2H), every band is a degenerate pair and the spin of a single state is not defined - shown grey, which is not the same as no spin.",
+ "seed": "mos2_bi3r",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "provenance.json",
+  "qe_spin_texture.json.gz",
+  "qe_spin.1",
+  "qe_spin.2",
+  "qe_spin.3"
+ ],
+ "reference": "Experiment: spin-resolved photoemission: spin-split, spin-polarised valence bands at K in 3R MoS2 (Suzuki et al., Nat. Nanotech. 2014); in 2H WSe2 a spin polarisation locked to each layer although the bands are degenerate - the hidden spin (Riley et al., Nat. Phys. 2014)",
+ "check": "OK: 3R MoS2 keeps a spin-polarised K valley (the two highest valence states σz -0.998 and -1.000, opposite at K′); in 2H MoS2 and 2H WSe2 every state is in a degenerate pair (inversion × time reversal)",
+ "tries": [
+  {
+   "id": "kmesh",
+   "title": "A denser k-mesh (18 × 18 × 1)",
+   "about": "The degeneracy of 2H is exact by symmetry and the polarisation of 3R does not depend on the mesh.",
+   "change": {
+    "set": {
+     "scf.kmesh": [
+      18,
+      18,
+      1
+     ]
+    }
+   }
+  },
+  {
+   "id": "dos",
+   "title": "With the density of states",
+   "about": "Which layer's Mo d and S p states make the split bands.",
+   "change": {
+    "dos": true
+   }
+  }
+ ],
+ "runs": [
+  {
+   "seed": "mos2_bi2h",
+   "title": "MoS2 bilayer, 2H stacking",
+   "recipe": "mos2_bi2h/recipe.json",
+   "run": "mos2_bi2h/summary.json",
+   "files": [
+    "mos2_bi2h/qe_bands.xml.gz",
+    "mos2_bi2h/qe_bands.in",
+    "mos2_bi2h/qe_scf.out",
+    "mos2_bi2h/provenance.json",
+    "mos2_bi2h/qe_spin_texture.json.gz",
+    "mos2_bi2h/qe_spin.1",
+    "mos2_bi2h/qe_spin.2",
+    "mos2_bi2h/qe_spin.3"
+   ]
+  },
+  {
+   "seed": "wse2_bi2h",
+   "title": "WSe2 bilayer, 2H stacking",
+   "recipe": "wse2_bi2h/recipe.json",
+   "run": "wse2_bi2h/summary.json",
+   "files": [
+    "wse2_bi2h/qe_bands.xml.gz",
+    "wse2_bi2h/qe_bands.in",
+    "wse2_bi2h/qe_scf.out",
+    "wse2_bi2h/provenance.json",
+    "wse2_bi2h/qe_spin_texture.json.gz",
+    "wse2_bi2h/qe_spin.1",
+    "wse2_bi2h/qe_spin.2",
+    "wse2_bi2h/qe_spin.3"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "id": "props-iron-ahc-qe",
+ "order": 9.5,
+ "name": "Iron: anomalous Hall conductivity from QE",
+ "material": "Iron (Fe) - BCC (fit of a QE run)",
+ "speciality": [
+  "QE → Slater-Koster → Properties",
+  "Non-collinear magnet with spin-orbit coupling",
+  "Hoppings per neighbour shell",
+  "AHC"
+ ],
+ "summary": "The anomalous Hall conductivity of iron from the per-shell fit of the Iron-SOC-QE Tight Binding project, with λ(Fe, d) from the spin-orbit splittings of the DFT bands.",
+ "seed": "fe_qe",
+ "model": "fe_qe_model.json",
+ "model_source": "Slater-Koster fit of Iron-SOC-QE (Quantum ESPRESSO, spin-orbit, moment along z): Fe s p d, exchange on s and d, λ(Fe, d) = 57 meV, 4 shells with hoppings per shell, RMSE ≈ 200 meV (24 meV within 0.5 eV of E_F)",
+ "counterpart": "iron-soc-qe",
+ "expect": "QE spin polarization (reported as 'magnetization') along +z → σ_xy(E_F) ≈ −629 S/cm (the Wannier model wannier-iron-soc: ≈ −700 S/cm). Wannier90 tutorial 18 uses −z (starting_magnetization(1) = -1) → +757 S/cm. First principles (Yao et al.) 751 S/cm and measured about 1030 S/cm, in size; the same as the VASP-based fit of Iron-Magnetic.",
+ "calculations": [
+  {
+   "calculator": "electronic.bands",
+   "inputs": {
+    "weights": "spin"
+   },
+   "note": "spinor bands: majority and minority d bands about 2.5 eV apart, mixed by spin-orbit coupling"
+  },
+  {
+   "calculator": "geometric.ahc",
+   "inputs": {
+    "mesh": [
+     40,
+     40,
+     40
+    ],
+    "energies": {
+     "min": -2,
+     "max": 2,
+     "n": 201
+    }
+   },
+   "note": "σ_xy(E_F) ≈ −629 S/cm (QE spin polarization (reported as 'magnetization') along +z; Wannier90 tutorial 18 uses −z → +757 S/cm); the refinement samples the spikes of Ω near avoided crossings"
+  }
+ ],
+ "tries": [
+  {
+   "id": "norefine",
+   "title": "No adaptive refinement",
+   "about": "The same 40³ mesh without refining the hot spots: the spikes need it.",
+   "change": {
+    "calculator": "geometric.ahc",
+    "inputs": {
+     "geometric.ahc": {
+      "refine": false
+     }
+    }
+   }
+  },
+  {
+   "id": "coarse",
+   "title": "24³ mesh",
+   "about": "A coarser mesh: how fast does the Fermi-sea sum converge?",
+   "change": {
+    "calculator": "geometric.ahc",
+    "inputs": {
+     "geometric.ahc": {
+      "mesh": [
+       24,
+       24,
+       24
+      ]
+     }
+    }
+   }
+  }
+ ]
+}

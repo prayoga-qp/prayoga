@@ -1,0 +1,202 @@
+{
+ "seed": "ph_fe",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 17.4509,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 152,
+  "bands": 17,
+  "electrons": 16.0,
+  "lsda": true,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 4853.5,
+  "steps": {
+   "scf": {
+    "seconds": 20.6,
+    "returncode": 0,
+    "iterations": 20
+   },
+   "phonons": {
+    "seconds": 4811.6,
+    "returncode": 0
+   },
+   "q2r": {
+    "seconds": 1.5,
+    "returncode": 0
+   },
+   "matdyn": {
+    "seconds": 1.5,
+    "returncode": 0
+   },
+   "matdyn_dos": {
+    "seconds": 3.0,
+    "returncode": 0
+   },
+   "bands": {
+    "seconds": 12.6,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": true,
+  "vbm_point": null,
+  "cbm_point": null,
+  "total_magnetization": 2.19,
+  "absolute_magnetization": 2.32,
+  "site_moments": [
+   2.2478
+  ],
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -4479.957256,
+  "surface": null,
+  "scf_from": null,
+  "spin_texture": null,
+  "phonons": {
+   "q_done": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "part": null,
+   "qmesh": [
+    4,
+    4,
+    4
+   ],
+   "q_irreducible": 8,
+   "max_cm1": 295.39,
+   "min_cm1": 0.0,
+   "gamma_cm1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "gamma_raw_cm1": [
+    -7.1,
+    -7.1,
+    -7.1
+   ],
+   "imaginary": null
+  },
+  "recipe": "Fe (bcc, ferromagnetic) phonons, DFPT",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "ph_fe"
+ },
+ "meta": {
+  "formula": "Fe",
+  "spacegroup": "Im-3m",
+  "efermi": 17.4509,
+  "nelect": 16.0,
+  "soc": false,
+  "magnetic": true,
+  "sites": [
+   {
+    "symbol": "Fe",
+    "Z": 26,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  ],
+  "elements": [
+   "Fe"
+  ],
+  "lattice": [
+   [
+    -1.43325,
+    1.43325,
+    1.43325
+   ],
+   [
+    1.43325,
+    -1.43325,
+    1.43325
+   ],
+   [
+    1.43325,
+    1.43325,
+    -1.43325
+   ]
+  ],
+  "nk": 152,
+  "nbands": 17,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.4824618199480932,
+  "projected_shells": {
+   "Fe": [
+    "3D",
+    "3P",
+    "3S",
+    "4P",
+    "4S"
+   ]
+  },
+  "moments": [
+   2.2478
+  ],
+  "jm_cols": null,
+  "magnetism": {
+   "magnetic": true,
+   "sites": [
+    0
+   ],
+   "net": 2.2478,
+   "min": 2.2478,
+   "max": 2.2478,
+   "elements": [
+    "Fe"
+   ],
+   "kind": "spin-polarised",
+   "text": "yes"
+  }
+ },
+ "warnings": [],
+ "phonon_part": null
+}

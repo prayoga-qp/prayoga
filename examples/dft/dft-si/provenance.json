@@ -1,0 +1,370 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-05T05:59:00+00:00",
+ "job": {
+  "id": "960234e1451c45efb1b522c54d52be29",
+  "kind": "dft.qe",
+  "project_id": "48a4dbcbf85d4a148b398216741435a7",
+  "created": "2026-10-05T05:58:18Z",
+  "started": "2026-10-05T05:58:18Z",
+  "seed": "g6_si",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc",
+   "dos",
+   "dos_projwfc"
+  ],
+  "nprocs": 4,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "4"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "Si (diamond)",
+  "description": "From G-6 pilot (experimental lattice): Si, space group Fd-3m (227), 2 atoms in the standard primitive cell.",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Si",
+    "element": "Si",
+    "mass": 28.085,
+    "pseudo": "Si.pbe-n-rrkjus_psl.1.0.0.UPF",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      0.0,
+      2.7155,
+      2.7155
+     ],
+     [
+      2.7155,
+      0.0,
+      2.7155
+     ],
+     [
+      2.7155,
+      2.7155,
+      0.0
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.75,
+      0.75
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 30,
+   "ecutrho": 240
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.01
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    11,
+    11,
+    11
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": null,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 23,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.5,
+       0.0,
+       0.5
+      ],
+      "n": 12,
+      "label": "X"
+     },
+     {
+      "k": [
+       0.5,
+       0.25,
+       0.75
+      ],
+      "n": 8,
+      "label": "W"
+     },
+     {
+      "k": [
+       0.375,
+       0.375,
+       0.75
+      ],
+      "n": 25,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 20,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "n": 14,
+      "label": "L"
+     },
+     {
+      "k": [
+       0.625,
+       0.25,
+       0.625
+      ],
+      "n": 8,
+      "label": "U"
+     },
+     {
+      "k": [
+       0.5,
+       0.25,
+       0.75
+      ],
+      "n": 17,
+      "label": "W"
+     },
+     {
+      "k": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "n": 14,
+      "label": "L"
+     },
+     {
+      "k": [
+       0.375,
+       0.375,
+       0.75
+      ],
+      "n": 1,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.625,
+       0.25,
+       0.625
+      ],
+      "n": 8,
+      "label": "U"
+     },
+     {
+      "k": [
+       0.5,
+       0.0,
+       0.5
+      ],
+      "n": 1,
+      "label": "X"
+     }
+    ]
+   },
+   "conv_thr": null,
+   "diago_full_acc": null
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": {
+   "kmesh": null,
+   "kspacing": 0.1,
+   "degauss": 0.01,
+   "deltae": 0.02
+  },
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Si",
+   "element": "Si",
+   "file": "Si.pbe-n-rrkjus_psl.1.0.0.UPF",
+   "md5": "0b0bb1205258b0d07b9f9672cf965d36",
+   "size": 1299382,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "PBE",
+   "relativistic": "scalar",
+   "pseudo_type": "USPP"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 4,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "4"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 4.0,
+    "returncode": 0,
+    "iterations": 9
+   },
+   "bands": {
+    "seconds": 11.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.0,
+    "returncode": 0
+   },
+   "dos": {
+    "seconds": 18.1,
+    "returncode": 0
+   },
+   "dos_projwfc": {
+    "seconds": 2.5,
+    "returncode": 0
+   }
+  },
+  "seconds": 38.0,
+  "fermi_energy_eV": 6.57,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.575408,
+  "kpoints_path": 151,
+  "bands": 12,
+  "electrons": 8.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [],
+  "dos": {
+   "points": 1391,
+   "emin_eV": -6.168,
+   "emax_eV": 21.632,
+   "spin": false,
+   "projections": [
+    "Si-s",
+    "Si-p"
+   ],
+   "kmesh": [
+    21,
+    21,
+    21
+   ],
+   "degauss_Ry": 0.01
+  },
+  "gap_direct": false
+ },
+ "files": {
+  "qe_bands.xml": "515751575b14497aa5fc84b5669dc98e",
+  "qe_bands.in": "66b54b65e1884babaeb843e7cc957260",
+  "qe_scf.out": "83a05232d35e411cb5ed23a417baa5fe",
+  "qe_projwfc_up": "d00886dca8b247c0945ffe28d0c5b4e7",
+  "qe_dos.json": "fba1c8546d3740d292c49e8491526f42"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

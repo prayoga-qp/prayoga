@@ -1,0 +1,120 @@
+{
+ "format": "prayog-modified-model",
+ "version": 1,
+ "base": {
+  "format": "prayog-tb-model",
+  "version": 2,
+  "kind": "tb",
+  "lattice": [
+   [
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    20.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    20.0
+   ]
+  ],
+  "species": [
+   "X"
+  ],
+  "frac_coords": [
+   [
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "site_orbitals": [
+   [
+    "s"
+   ]
+  ],
+  "orbitals": [
+   {
+    "labels": [
+     "s"
+    ],
+    "l": [
+     0
+    ],
+    "offsets": [
+     [
+      0.0,
+      0.0,
+      0.0
+     ]
+    ]
+   }
+  ],
+  "onsite": [
+   {
+    "re": [
+     [
+      0.0
+     ]
+    ],
+    "im": [
+     [
+      0.0
+     ]
+    ]
+   }
+  ],
+  "hoppings": [
+   {
+    "i": 0,
+    "j": 0,
+    "R": [
+     -1,
+     0,
+     0
+    ],
+    "re": [
+     [
+      -0.01
+     ]
+    ],
+    "im": [
+     [
+      -0.0
+     ]
+    ]
+   }
+  ],
+  "settings": {
+   "spinful": false,
+   "soc": false,
+   "is_magnetic": false,
+   "non_orthogonal": false
+  },
+  "efermi": 0.0,
+  "source": {
+   "textbook": "1D chain, t = -0.01 eV"
+  },
+  "provenance": [],
+  "quality": {},
+  "matrices": {},
+  "modifiers": []
+ },
+ "modifiers": [
+  {
+   "kind": "spinful",
+   "auto": true
+  },
+  {
+   "kind": "rashba",
+   "lam": 0.0025,
+   "orbitals": [
+    "s"
+   ]
+  }
+ ]
+}

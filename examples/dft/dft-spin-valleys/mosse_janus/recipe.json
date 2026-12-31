@@ -1,0 +1,128 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "Janus MoSSe monolayer: Rashba from the built-in field",
+ "description": "From spin-texture examples (experimental structure): MoSeS, space group P3m1 (156), 3 atoms in the the cell of the file, 2D layer (vacuum along a3).",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     3.224,
+     0.0,
+     0.0
+    ],
+    [
+     -1.612,
+     2.7920659018,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     20.0
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Mo",
+    0.6666666667,
+    0.3333333333,
+    0.5
+   ],
+   [
+    "S",
+    0.3333333333,
+    0.6666666667,
+    0.4207
+   ],
+   [
+    "Se",
+    0.3333333333,
+    0.6666666667,
+    0.58335
+   ]
+  ]
+ },
+ "species": {
+  "Mo": {
+   "pseudo": "Mo.dojo04-pbe-fr.upf"
+  },
+  "S": {
+   "pseudo": "S.dojo04-pbe-fr.upf"
+  },
+  "Se": {
+   "pseudo": "Se.dojo04-pbe-fr.upf"
+  }
+ },
+ "spin": "soc",
+ "cutoffs": {
+  "ecutwfc": 86,
+  "ecutrho": 344
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "scf": {
+  "kmesh": [
+   12,
+   12,
+   1
+  ]
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0,
+     0,
+     0,
+     40,
+     "G"
+    ],
+    [
+     0.3333333333333333,
+     0.3333333333333333,
+     0,
+     24,
+     "K"
+    ],
+    [
+     0.5,
+     0,
+     0,
+     24,
+     "M"
+    ],
+    [
+     0.6666666666666666,
+     -0.3333333333333333,
+     0,
+     40,
+     "K'"
+    ],
+    [
+     0,
+     0,
+     0,
+     1,
+     "G"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-09
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "PseudoDojo 0.4 PBE SR standard"
+ },
+ "spin_texture": true
+}

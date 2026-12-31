@@ -1,0 +1,40 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: 'Graphene: bands, DOS and masses'
+source:
+  model: graphene_model.json
+  model_sha256: ec46556b5f12e8cba73cec5a823d525074e8185647caee761a0719f2b84b032e
+calculations:
+- calculator: electronic.bands
+  engine: native
+  inputs:
+    path: auto
+    dk: 0.02
+    weights: orbital
+    emin: -6.0
+    emax: 6.0
+  note: π and π* touching at K
+- calculator: electronic.dos
+  engine: native
+  inputs:
+    mesh: [60, 60, 1]
+    method: tetrahedron
+    sigma: 0.05
+    energies:
+      min: -8.0
+      max: 6.0
+      n: 701
+    projections: element
+  note: linear around E_F, van Hove peaks at M
+- calculator: electronic.masses
+  engine: native
+  inputs:
+    where: point
+    k: [0.5, 0.0, 0.0]
+    band: 0
+    n_occupied: 0
+    method: perturbation
+    step: 0.005
+  note: 'the saddle point at M: masses of opposite sign'

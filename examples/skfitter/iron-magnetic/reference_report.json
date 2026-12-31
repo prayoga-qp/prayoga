@@ -1,0 +1,80 @@
+{
+ "example": "iron-magnetic",
+ "skfitter": "1.1.3",
+ "made_by": "tools/skfitter_examples/make_references.py run (server/tests/test_examples.py::test_example_end_to_end)",
+ "errors_meV": {
+  "rmse": 143.24,
+  "symmetry_points": 155.21,
+  "near_fermi": 81.83,
+  "near_fermi_1eV": 91.8
+ },
+ "gaps_near_fermi_rms_meV": 81.213,
+ "n_params": 27,
+ "at_bounds": 5,
+ "properties": [
+  "electronic.bands",
+  "geometric.ahc"
+ ],
+ "levels_eV": {
+  "Γ": {
+   "dft": [-8.2493, -2.4869, -2.4868, -2.4867, -1.1096, -1.1096, -0.3562, -0.3562],
+   "tb": [-8.2245, -2.6202, -2.5904, -2.5602, -0.9371, -0.9322, -0.4242, -0.3961]
+  },
+  "H": {
+   "dft": [-4.851, -3.0399, -3.0399, -0.1165, -0.1163, -0.1161, 2.3263, 2.3265],
+   "tb": [-5.142, -2.9559, -2.9556, -0.0488, -0.0201, 0.0091, 2.1375, 2.168]
+  },
+  "N": {
+   "dft": [-3.6226, -3.5435, -1.6346, -1.1026, -0.9157, 0.1503, 0.4199, 0.584],
+   "tb": [-3.583, -3.5495, -1.3979, -1.2061, -0.8481, 0.2192, 0.4431, 0.4431]
+  },
+  "P": {
+   "dft": [-3.3729, -3.3728, -1.8121, -1.812, -1.8119, -0.872, -0.872, 1.8758],
+   "tb": [-3.6357, -3.6084, -1.7414, -1.7141, -1.687, -0.7561, -0.7552, 1.4288]
+  }
+ },
+ "edges_eV": {
+  "dft": {
+   "vbm": -0.0167,
+   "cbm": 0.0078,
+   "gap": 0.0245
+  },
+  "tb": {
+   "vbm": -0.0063,
+   "cbm": 0.0028,
+   "gap": 0.0091
+  }
+ },
+ "params": {
+  "delta_spin_Fe_d": 2.187077,
+  "delta_spin_Fe_s": 0.428094,
+  "e_orbit0_Fe_d": -0.899879,
+  "e_orbit0_Fe_p": 4.530941,
+  "e_orbit0_Fe_s": 4.069036,
+  "e_site0_Fe_d": -0.899879,
+  "e_site0_Fe_p": 4.530941,
+  "e_site0_Fe_s": 4.069036,
+  "eta_Fe_d-Fe_d_ddd": 5.0,
+  "eta_Fe_d-Fe_d_ddp": 4.961952,
+  "eta_Fe_d-Fe_d_dds": 4.638543,
+  "eta_Fe_p-Fe_d_pdp": 5.0,
+  "eta_Fe_p-Fe_d_pds": 3.481215,
+  "eta_Fe_p-Fe_p_ppp": 2.558681,
+  "eta_Fe_p-Fe_p_pps": 3.195886,
+  "eta_Fe_s-Fe_d_sds": 3.993436,
+  "eta_Fe_s-Fe_p_sps": 3.313711,
+  "eta_Fe_s-Fe_s_sss": 1.526178,
+  "lambda_Fe_d": 0.0599,
+  "lambda_Fe_p": 0.0,
+  "v_Fe_d-Fe_d_ddd_0": -0.10933,
+  "v_Fe_d-Fe_d_ddp_0": 0.44957,
+  "v_Fe_d-Fe_d_dds_0": -0.635423,
+  "v_Fe_p-Fe_d_pdp_0": 0.271671,
+  "v_Fe_p-Fe_d_pds_0": -0.599198,
+  "v_Fe_p-Fe_p_ppp_0": 0.20394,
+  "v_Fe_p-Fe_p_pps_0": 1.119468,
+  "v_Fe_s-Fe_d_sds_0": -0.702581,
+  "v_Fe_s-Fe_p_sps_0": 1.370544,
+  "v_Fe_s-Fe_s_sss_0": -0.676284
+ }
+}

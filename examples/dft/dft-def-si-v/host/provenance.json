@@ -1,0 +1,870 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-20T15:27:49+00:00",
+ "job": {
+  "id": "40f5ffce135f4367a600d4e47903d78a",
+  "kind": "dft.qe",
+  "project_id": "db4ca01f44bd4c029e2d941f1c5e6188",
+  "created": "2026-10-20T15:10:49Z",
+  "started": "2026-10-20T15:10:49Z",
+  "seed": "ex_si_v_host",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "Vacancy in silicon: host reference (64 atoms)",
+  "description": "The perfect 32-fold supercell of Si (Fd-3m) (64 atoms): the reference for defects in the same supercell, made by the defect builder.",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "Si",
+    "element": "Si",
+    "mass": 28.085,
+    "pseudo": "Si.pbe-n-rrkjus_psl.1.0.0.UPF",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      10.862,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      10.862,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      10.862
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.875,
+      0.125,
+      0.125
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.375,
+      0.125,
+      0.125
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.25,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.625,
+      0.375,
+      0.125
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.875,
+      0.625,
+      0.125
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.625,
+      0.125,
+      0.375
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.875,
+      0.375,
+      0.375
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.875,
+      0.125,
+      0.625
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.25,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.125,
+      0.375,
+      0.125
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.5,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.375,
+      0.625,
+      0.125
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.75,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.625,
+      0.875,
+      0.125
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.0,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.125,
+      0.125,
+      0.375
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.25,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.375,
+      0.375,
+      0.375
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.5,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.625,
+      0.625,
+      0.375
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.75,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.875,
+      0.875,
+      0.375
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.0,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.375,
+      0.125,
+      0.625
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.25,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.625,
+      0.375,
+      0.625
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.875,
+      0.625,
+      0.625
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.0,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.625,
+      0.125,
+      0.875
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.25,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.875,
+      0.375,
+      0.875
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.75,
+      0.0
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.125,
+      0.875,
+      0.125
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.5,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.125,
+      0.625,
+      0.375
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.75,
+      0.25
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.375,
+      0.875,
+      0.375
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.25,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.125,
+      0.375,
+      0.625
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.5,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.375,
+      0.625,
+      0.625
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.75,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.625,
+      0.875,
+      0.625
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.0,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.125,
+      0.125,
+      0.875
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.25,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.375,
+      0.375,
+      0.875
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.5,
+      0.5,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.625,
+      0.625,
+      0.875
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.75,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.875,
+      0.875,
+      0.875
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.75,
+      0.5
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.125,
+      0.875,
+      0.625
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.0,
+      0.5,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.125,
+      0.625,
+      0.875
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.25,
+      0.75,
+      0.75
+     ]
+    },
+    {
+     "species": "Si",
+     "position": [
+      0.375,
+      0.875,
+      0.875
+     ]
+    }
+   ]
+  },
+  "spin": "none",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 30,
+   "ecutrho": 240
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.002
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    3,
+    3,
+    3
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": 148,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 6,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.0,
+       2.0,
+       0.0
+      ],
+      "n": 3,
+      "label": "X"
+     },
+     {
+      "k": [
+       1.0,
+       2.0,
+       0.0
+      ],
+      "n": 3,
+      "label": "W"
+     },
+     {
+      "k": [
+       1.5,
+       1.5,
+       0.0
+      ],
+      "n": 7,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.0,
+       0.0,
+       0.0
+      ],
+      "n": 5,
+      "label": "G"
+     },
+     {
+      "k": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n": 4,
+      "label": "L"
+     },
+     {
+      "k": [
+       0.5,
+       2.0,
+       0.5
+      ],
+      "n": 3,
+      "label": "U"
+     },
+     {
+      "k": [
+       1.0,
+       2.0,
+       0.0
+      ],
+      "n": 5,
+      "label": "W"
+     },
+     {
+      "k": [
+       1.0,
+       1.0,
+       1.0
+      ],
+      "n": 4,
+      "label": "L"
+     },
+     {
+      "k": [
+       1.5,
+       1.5,
+       0.0
+      ],
+      "n": 1,
+      "label": "K"
+     },
+     {
+      "k": [
+       0.5,
+       2.0,
+       0.5
+      ],
+      "n": 3,
+      "label": "U"
+     },
+     {
+      "k": [
+       0.0,
+       2.0,
+       0.0
+      ],
+      "n": 1,
+      "label": "X"
+     }
+    ]
+   },
+   "conv_thr": 2.6e-07,
+   "diago_full_acc": false
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": null,
+  "defect": {
+   "label": "host",
+   "reference": true,
+   "host": "Si (Fd-3m)",
+   "host_atoms": 2,
+   "supercell": [
+    [
+     -2,
+     2,
+     2
+    ],
+    [
+     2,
+     -2,
+     2
+    ],
+    [
+     2,
+     2,
+     -2
+    ]
+   ],
+   "cells": 32,
+   "image_distance_A": 10.862,
+   "operations": [],
+   "center": null,
+   "atoms": [],
+   "vacancies": [],
+   "atoms_total": 64,
+   "shells": []
+  },
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Si",
+   "element": "Si",
+   "file": "Si.pbe-n-rrkjus_psl.1.0.0.UPF",
+   "md5": "0b0bb1205258b0d07b9f9672cf965d36",
+   "size": 1299382,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "PBE",
+   "relativistic": "scalar",
+   "pseudo_type": "USPP"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 117.9,
+    "returncode": 0,
+    "iterations": 14
+   },
+   "bands": {
+    "seconds": 810.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 90.7,
+    "returncode": 0
+   }
+  },
+  "seconds": 1019.3,
+  "fermi_energy_eV": 6.5277,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.574569,
+  "kpoints_path": 45,
+  "bands": 148,
+  "electrons": 256.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [
+   "bands: pw.x reported 23 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "gap_direct": false
+ },
+ "files": {
+  "qe_bands.xml": "0982d0613cf7426ea16f75a8409c86c2",
+  "qe_bands.in": "fc9fd084deac4a7b80dc18e9489fad44",
+  "qe_scf.out": "95307021b4ff48f29f819bed31c3265c",
+  "qe_projwfc_up": "96e22e3365274e2e9e3bb1b280d1e603",
+  "qe_defect_states.json": "f6523360f1864693a2cea03af3a06dcc",
+  "qe_density.zip": "8da0bda150dd4a83859aa6f5938cf3fd"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

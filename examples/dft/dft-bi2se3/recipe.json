@@ -1,0 +1,122 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "Bi2Se3 (spin-orbit)",
+ "description": "From G-6 pilot (experimental lattice): Bi2Se3, space group R-3m (166), 5 atoms in the standard primitive cell.",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     9.6199666902,
+     -2.0714999463,
+     0.0
+    ],
+    [
+     9.6199666902,
+     2.0714999463,
+     0.0
+    ],
+    [
+     9.1739036043,
+     0.0,
+     3.5601072746
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Bi",
+    0.4008,
+    0.4008,
+    0.4008
+   ],
+   [
+    "Bi",
+    0.5992,
+    0.5992,
+    0.5992
+   ],
+   [
+    "Se",
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    "Se",
+    0.2117,
+    0.2117,
+    0.2117
+   ],
+   [
+    "Se",
+    0.7883,
+    0.7883,
+    0.7883
+   ]
+  ]
+ },
+ "species": {
+  "Bi": {
+   "pseudo": "Bi.dojo04-pbe-fr.upf"
+  },
+  "Se": {
+   "pseudo": "Se.dojo04-pbe-fr.upf"
+  }
+ },
+ "spin": "soc",
+ "cutoffs": {
+  "ecutwfc": 78,
+  "ecutrho": 312
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.02
+ },
+ "scf": {
+  "kmesh": [
+   6,
+   6,
+   6
+  ]
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0.5,
+     0.5,
+     0.5,
+     30,
+     "Z"
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     30,
+     "G"
+    ],
+    [
+     0.5,
+     0.0,
+     0.0,
+     1,
+     "L"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-08
+ },
+ "protocol": {
+  "name": "fast",
+  "library": "SSSP 1.3.0 PBE efficiency"
+ }
+}

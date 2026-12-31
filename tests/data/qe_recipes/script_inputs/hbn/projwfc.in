@@ -1,0 +1,7 @@
+&PROJWFC
+  prefix = 'hbn'
+  outdir = './tmp'
+  filproj = 'qe_proj'
+  lsym = .false.
+  DeltaE = 0.05
+/

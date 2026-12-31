@@ -1,0 +1,9 @@
+{
+  "name": "Landau levels in a zigzag graphene ribbon at 300 T",
+  "model": {"file": "negf/examples/models/graphene_pz_model.json"},
+  "transport_axis": 0, "length": 1, "cells": {"1": 40, "2": 1},
+  "calculation": "lead_bands",
+  "field": {"B": [0, 0, 300], "zeeman": false},
+  "lead_bands": {"nk": 241},
+  "energies": {"min": -1.2, "max": 1.2, "n": 2}
+}

@@ -1,0 +1,207 @@
+     Program PWSCF v.7.5 starts on 31Dec2026 at 12: 0: 0 
+     (synthetic stand-in: the SCF history of a toy 64-atom cell stopped at electron_maxstep; made up for
+     tests/test_qe_run.py, not the output of a run)
+     scf convergence threshold =      1.0E-09
+     mixing beta               =       0.3000
+     iteration #  1     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <    1223.39535329 Ry
+     iteration #  2     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <    1045.75264336 Ry
+     iteration #  3     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <     473.95663113 Ry
+     iteration #  4     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <     107.59273912 Ry
+     iteration #  5     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <      66.93197510 Ry
+     iteration #  6     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <      92.97880572 Ry
+     iteration #  7     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <      12.64624453 Ry
+     iteration #  8     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <      25.97257836 Ry
+     iteration #  9     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <      13.77155823 Ry
+     iteration # 10     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       4.46650948 Ry
+     iteration # 11     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       1.88762535 Ry
+     iteration # 12     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       1.00016198 Ry
+     iteration # 13     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.53083608 Ry
+     iteration # 14     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.39763486 Ry
+     iteration # 15     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.24126489 Ry
+     iteration # 16     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.14392552 Ry
+     iteration # 17     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.16177789 Ry
+     iteration # 18     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.06431490 Ry
+     iteration # 19     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.02693724 Ry
+     iteration # 20     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.02682125 Ry
+     iteration # 21     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00424915 Ry
+     iteration # 22     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00214345 Ry
+     iteration # 23     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00244975 Ry
+     iteration # 24     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00054011 Ry
+     iteration # 25     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00029382 Ry
+     iteration # 26     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00035068 Ry
+     iteration # 27     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00017873 Ry
+     iteration # 28     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00020383 Ry
+     iteration # 29     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00007064 Ry
+     iteration # 30     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00003235 Ry
+     iteration # 31     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00002174 Ry
+     iteration # 32     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00001718 Ry
+     iteration # 33     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00001365 Ry
+     iteration # 34     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00001264 Ry
+     iteration # 35     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00001316 Ry
+     iteration # 36     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000951 Ry
+     iteration # 37     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000877 Ry
+     iteration # 38     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000664 Ry
+     iteration # 39     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000780 Ry
+     iteration # 40     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000527 Ry
+     iteration # 41     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000476 Ry
+     iteration # 42     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000517 Ry
+     iteration # 43     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000391 Ry
+     iteration # 44     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000383 Ry
+     iteration # 45     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000308 Ry
+     iteration # 46     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000277 Ry
+     iteration # 47     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000189 Ry
+     iteration # 48     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000193 Ry
+     iteration # 49     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000165 Ry
+     iteration # 50     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000164 Ry
+     iteration # 51     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000117 Ry
+     iteration # 52     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <       0.00000111 Ry
+     iteration # 53     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          7.9E-07 Ry
+     iteration # 54     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          7.7E-07 Ry
+     iteration # 55     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          6.5E-07 Ry
+     iteration # 56     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          5.3E-07 Ry
+     iteration # 57     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          5.9E-07 Ry
+     iteration # 58     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          4.3E-07 Ry
+     iteration # 59     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          4.7E-07 Ry
+     iteration # 60     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          3.5E-07 Ry
+     iteration # 61     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          3.1E-07 Ry
+     iteration # 62     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          2.7E-07 Ry
+     iteration # 63     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          2.4E-07 Ry
+     iteration # 64     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.7E-07 Ry
+     iteration # 65     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.6E-07 Ry
+     iteration # 66     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.3E-07 Ry
+     iteration # 67     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.2E-07 Ry
+     iteration # 68     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          9.3E-08 Ry
+     iteration # 69     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.1E-07 Ry
+     iteration # 70     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          7.3E-08 Ry
+     iteration # 71     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          7.5E-08 Ry
+     iteration # 72     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          5.7E-08 Ry
+     iteration # 73     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          6.0E-08 Ry
+     iteration # 74     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          4.8E-08 Ry
+     iteration # 75     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          3.5E-08 Ry
+     iteration # 76     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          3.9E-08 Ry
+     iteration # 77     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          3.5E-08 Ry
+     iteration # 78     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          3.0E-08 Ry
+     iteration # 79     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          2.3E-08 Ry
+     iteration # 80     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.7E-08 Ry
+     iteration # 81     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.5E-08 Ry
+     iteration # 82     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.7E-08 Ry
+     iteration # 83     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.3E-08 Ry
+     iteration # 84     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          9.7E-09 Ry
+     iteration # 85     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.1E-08 Ry
+     iteration # 86     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          8.6E-09 Ry
+     iteration # 87     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          9.1E-09 Ry
+     iteration # 88     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          8.2E-09 Ry
+     iteration # 89     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          7.4E-09 Ry
+     iteration # 90     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          7.9E-09 Ry
+     iteration # 91     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          6.6E-09 Ry
+     iteration # 92     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          5.8E-09 Ry
+     iteration # 93     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          6.1E-09 Ry
+     iteration # 94     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          5.0E-09 Ry
+     iteration # 95     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          4.3E-09 Ry
+     iteration # 96     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          3.4E-09 Ry
+     iteration # 97     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          2.9E-09 Ry
+     iteration # 98     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          2.2E-09 Ry
+     iteration # 99     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.6E-09 Ry
+     iteration #100     ecut=    45.00 Ry     beta= 0.30
+     estimated scf accuracy    <          1.1E-09 Ry
+     convergence NOT achieved after 100 iterations: stopping
+   JOB DONE.

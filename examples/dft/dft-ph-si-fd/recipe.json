@@ -1,0 +1,166 @@
+{
+ "format": "prayoga-qe-recipe",
+ "version": 1,
+ "name": "Si (diamond) phonons, finite displacements",
+ "description": "ph_si's recipe by finite displacements (phonopy; the default supercell; epsilon_inf and the Born charges from ph.x at Gamma): against ph_si's DFPT run.",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     0.0,
+     2.7155,
+     2.7155
+    ],
+    [
+     2.7155,
+     0.0,
+     2.7155
+    ],
+    [
+     2.7155,
+     2.7155,
+     0.0
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Si",
+    0.5,
+    0.5,
+    0.5
+   ],
+   [
+    "Si",
+    0.75,
+    0.75,
+    0.75
+   ]
+  ]
+ },
+ "species": {
+  "Si": {
+   "pseudo": "Si.pbe-n-rrkjus_psl.1.0.0.UPF"
+  }
+ },
+ "spin": "none",
+ "cutoffs": {
+  "ecutwfc": 30,
+  "ecutrho": 240
+ },
+ "occupations": {
+  "kind": "fixed"
+ },
+ "scf": {
+  "kmesh": [
+   8,
+   8,
+   8
+  ]
+ },
+ "electrons": {
+  "conv_thr": 1e-12
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     23,
+     "G"
+    ],
+    [
+     0.5,
+     0.0,
+     0.5,
+     12,
+     "X"
+    ],
+    [
+     0.5,
+     0.25,
+     0.75,
+     8,
+     "W"
+    ],
+    [
+     0.375,
+     0.375,
+     0.75,
+     25,
+     "K"
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     20,
+     "G"
+    ],
+    [
+     0.5,
+     0.5,
+     0.5,
+     14,
+     "L"
+    ],
+    [
+     0.625,
+     0.25,
+     0.625,
+     8,
+     "U"
+    ],
+    [
+     0.5,
+     0.25,
+     0.75,
+     17,
+     "W"
+    ],
+    [
+     0.5,
+     0.5,
+     0.5,
+     14,
+     "L"
+    ],
+    [
+     0.375,
+     0.375,
+     0.75,
+     1,
+     "K"
+    ],
+    [
+     0.625,
+     0.25,
+     0.625,
+     8,
+     "U"
+    ],
+    [
+     0.5,
+     0.0,
+     0.5,
+     1,
+     "X"
+    ]
+   ]
+  }
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "SSSP 1.3.0 PBE efficiency"
+ },
+ "phonons": {
+  "method": "finite_displacement",
+  "nac": "auto"
+ }
+}

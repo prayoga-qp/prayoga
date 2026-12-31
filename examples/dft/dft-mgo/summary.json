@@ -1,0 +1,130 @@
+{
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 6.4189,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 4.722768,
+  "kpoints_path": 151,
+  "bands": 12,
+  "electrons": 8.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 21.4,
+  "steps": {
+   "scf": {
+    "seconds": 5.1,
+    "returncode": 0,
+    "iterations": 10
+   },
+   "bands": {
+    "seconds": 13.7,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands: pw.x reported 1 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": true,
+  "band_overlap": false,
+  "vbm_point": 1,
+  "cbm_point": 1,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "recipe": "MgO (rock salt)",
+  "template": null,
+  "pdos_files": 0
+ },
+ "meta": {
+  "formula": "MgO",
+  "spacegroup": "Fm-3m",
+  "efermi": 6.4189,
+  "nelect": 8.0,
+  "soc": false,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Mg",
+    "Z": 12,
+    "frac": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   {
+    "symbol": "O",
+    "Z": 8,
+    "frac": [
+     0.5,
+     0.5,
+     0.5
+    ]
+   }
+  ],
+  "elements": [
+   "Mg",
+   "O"
+  ],
+  "lattice": [
+   [
+    0.0,
+    2.106,
+    2.106
+   ],
+   [
+    2.106,
+    0.0,
+    2.106
+   ],
+   [
+    2.106,
+    2.106,
+    0.0
+   ]
+  ],
+  "nk": 151,
+  "nbands": 12,
+  "orbital_names": [
+   "s",
+   "py",
+   "pz",
+   "px",
+   "dxy",
+   "dyz",
+   "dz2",
+   "dxz",
+   "dx2-y2"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1,
+    2,
+    3
+   ],
+   "d": [
+    4,
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.978333762357738
+ },
+ "warnings": [
+  "Quantum ESPRESSO: bands: pw.x reported 1 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "_about": "Every kind of link the server puts in a notice (server/prayoga_server: Notification, _notify, notify), as a pattern ({x}: an id) and an example. tests/test_notice_links.py checks the server's links are all here; src/noticeLinks.test.tsx checks each example lands on its page, not on the home page.",
+  "links": [
+    {"pattern": "/", "example": "/", "route": "/"},
+    {"pattern": "/account", "example": "/account", "route": "/account"},
+    {"pattern": "/classes", "example": "/classes", "route": "/classes"},
+    {"pattern": "/classes/{x}", "example": "/classes/k1", "route": "/classes/:id"},
+    {"pattern": "/classes/{x}?tab=people", "example": "/classes/k1?tab=people", "route": "/classes/:id"},
+    {"pattern": "/assignments/{x}", "example": "/assignments/a1", "route": "/assignments/:id"},
+    {"pattern": "/projects", "example": "/projects", "route": "/projects"},
+    {"pattern": "/projects/{x}", "example": "/projects/p1", "route": "/projects/:id"},
+    {"pattern": "/study", "example": "/study", "route": "/study"},
+    {"pattern": "/admin?tab=groups", "example": "/admin?tab=groups", "route": "/admin"},
+    {"pattern": "/study/s/{x}", "example": "/study/s/s1", "route": "/study/s/:sid"},
+    {"pattern": "/m/{x}/examples/{x}", "example": "/m/dft/examples/dft-si", "route": "/m/:slug/examples/:id"}
+  ]
+}

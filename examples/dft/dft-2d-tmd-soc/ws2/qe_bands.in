@@ -1,0 +1,41 @@
+&CONTROL
+  calculation = 'bands'
+  prefix = 't_tmd_soc_ws2'
+  outdir = './qe_scratch'
+  pseudo_dir = './qe_pseudo'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 3
+  ntyp = 2
+  noncolin = .true.
+  lspinorb = .true.
+  ecutwfc = 74
+  ecutrho = 296
+  nbnd = 40
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.01
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.3
+/
+ATOMIC_SPECIES
+  W 183.84 W.dojo04-pbe-fr.upf
+  S 32.06 S.dojo04-pbe-fr.upf
+CELL_PARAMETERS angstrom
+  3.153000000000 0.000000000000 0.000000000000
+  -1.576500000000 2.730578098100 0.000000000000
+  0.000000000000 0.000000000000 20.000000000000
+ATOMIC_POSITIONS crystal
+  W 0.666666666700 0.333333333300 0.500000000000
+  S 0.333333333300 0.666666666700 0.578850000000
+  S 0.333333333300 0.666666666700 0.421150000000
+K_POINTS crystal_b
+4
+  0.000000000000 0.000000000000 0.000000000000 55 ! G
+  -0.500000000000 0.000000000000 0.000000000000 32 ! M
+  -0.666666666700 0.333333333300 0.000000000000 63 ! K
+  0.000000000000 0.000000000000 0.000000000000 1 ! G

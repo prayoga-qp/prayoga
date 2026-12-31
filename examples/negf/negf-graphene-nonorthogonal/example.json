@@ -1,0 +1,99 @@
+{
+ "id": "negf-graphene-nonorthogonal",
+ "order": 6,
+ "name": "Graphene-Non-Orthogonal",
+ "material": "Zigzag graphene ribbon, 8 chains (fitted model)",
+ "speciality": [
+  "Overlap S",
+  "Fitted model",
+  "Electron-hole asymmetry"
+ ],
+ "summary": "The zigzag ribbon with a real fit: p_z with three neighbour shells and an overlap S. T(E) loses its symmetry about E_F and even plateaus appear.",
+ "seed": "graphene_nonorth",
+ "model": "graphene_nonorth_model.json",
+ "model_source": "Slater-Koster fit of Graphene-Basic (VASP): p_z, 3 shells, non-orthogonal, RMSE ≈ 81 meV",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 4,
+   "cells": {
+    "1": 8,
+    "2": 1
+   },
+   "lead_cells": 1,
+   "supercell": null
+  },
+  "calc": "transmission",
+  "form": {
+   "name": "zigzag 8 chains, fitted p_z with S",
+   "energies": {
+    "min": -3,
+    "max": 3,
+    "n": 301
+   }
+  }
+ },
+ "expect": "T = 1 from −0.40 to 0.98 eV (not centred on E_F); T(E) ≠ T(−E); even plateaus 2, 4, 6, 8 besides the odd ones.",
+ "steps": {
+  "model": "A non-orthogonal fit: the summary says so; S enters every calculation.",
+  "calc": "Run T(E) and compare with the Zigzag-Ribbon project (the textbook model)."
+ },
+ "tries": [
+  {
+   "id": "ldos",
+   "title": "LDOS at E_F (Mulliken)",
+   "about": "The edge states with the overlap included in the populations.",
+   "change": {
+    "memory": {
+     "calc": "ldos",
+     "form": {
+      "name": "LDOS at E_F",
+      "ldos": {
+       "energy": 0.0
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "armchair",
+   "title": "Armchair, 8 dimer lines",
+   "about": "Metallic in the textbook model - with longer-range hoppings?",
+   "change": {
+    "memory": {
+     "device": {
+      "length": 3,
+      "cells": {
+       "1": 4
+      },
+      "supercell": [
+       [
+        1,
+        2,
+        0
+       ],
+       [
+        1,
+        0,
+        0
+       ],
+       [
+        0,
+        0,
+        1
+       ]
+      ]
+     },
+     "form": {
+      "name": "armchair 8 lines, fitted p_z with S",
+      "energies": {
+       "min": -1,
+       "max": 1,
+       "n": 201
+      }
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+# PRAYOGA computing core, installable as one Python package ("prayoga-core").
+#
+#   pip install . ./wbdriver           # the core: the prayoga_* packages, and SKFitter 1.1.5 from PyPI (a dependency),
+#                                      # with prayoga-wb, WannierBerri's separate program (GPL-2.0-or-later, wbdriver/)
+#   pip install ".[test]" ./wbdriver  # + pytest, then:  python -m pytest
+#   pip install ".[negf]"             # + Kwant, for NEGF Transport
+#
+# WannierBerri is not a dependency of prayoga-core: it runs only in prayoga-wb, a separate program that PRAYOGA starts
+# and talks to with JSON messages and files (docs/LICENSES.md, "WannierBerri boundary"). Without prayoga-wb everything
+# works except the WannierBerri engine of Properties, which then says how to install it.
+#
+# Slater-Koster fits run the released SKFitter package (skfitter.workflow / skfitter.structure / skfitter.core /
+# skfitter.params, pinned below to the tag v1.1.5); PRAYOGA's old in-repo engine (skfitter.py, skfitter_jobs.py,
+# skfitter_structure.py, skfitter_params.py, skfitter_run.py, skfitter_param_sets/) was retired in Phase A of the
+# SKFitter integration. PRAYOGA-only helpers for it live in server/prayoga_server/products/skfitter.py.
+#
+# The files stay where they are (one folder per package), so the tests and the server work from a source checkout too:
+#   dft/prayoga_dft/                                           -> package            prayoga_dft (Quantum ESPRESSO
+#                                                                                   recipes, library, runner; was
+#                                                                                   skfitter/skfitter_qe*.py)
+#   dft/prayoga_dft/qe_recipes/                                -> data package (ready-made Quantum ESPRESSO recipes)
+#   skfitter/skfitter_references/                             -> data package (SKFitter's references, .bib)
+#   core/prayoga_core/                                         -> package            prayoga_core (shared pieces: the
+#                                                                                   bibtex reader)
+#   tb/prayoga_tb/                                             -> package            prayoga_tb (the common model type)
+#   negf/prayoga_negf/                                         -> package            prayoga_negf (NEGF Transport)
+#   sk/prayoga_sk/                                             -> package            prayoga_sk (the SKFitter set-up and
+#                                                                                   recipe; SKFitter itself: a dependency)
+#   properties/prayoga_properties/                             -> package            prayoga_properties (Properties;
+#                                                                                   WannierBerri runs in prayoga-wb,
+#                                                                                   wbdriver/, a separate program)
+# No desktop programs (decided 23 Nov 2026): PRAYOGA is the web app and this package. Quantum Transport (qdtransport)
+# and QTetris left for their own repositories; the SKFitter desktop window was retired in Phase E (E7).
+
+[build-system]
+requires = ["setuptools>=77"]                # PEP 639: license = "<SPDX>"
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prayoga-core"
+version = "1.0.0"
+description = "PRAYOGA (Platform for Research and Academia: Yoga of Gyana and Application) computing core: Slater-Koster tight-binding fits (SKFitter), NEGF transport and materials properties"
+readme = "docs/CORE_PACKAGE.md"
+license = "AGPL-3.0-or-later"                   # prayoga_branding.LICENSE_SPDX; SKFitter (from 1.1.4) is
+license-files = ["LICENSE"]                     # AGPL-3.0-or-later too: the whole is AGPL-3.0-or-later
+requires-python = ">=3.11"
+authors = [{ name = "PRAYOGA authors, IIT Bombay", email = "support@prayoga-qp.in" }]
+dependencies = [
+    "numpy>=1.21",
+    "scipy",
+    "matplotlib>=3.5",
+    "pymatgen",
+    "pyyaml>=5.4",                               # Quantum ESPRESSO recipes (prayoga_dft.qe) in YAML
+    "spglib>=2.5",                               # the magnetic point group of the WannierBerri symmetry check
+                                                 # (engines/wb_diagnostics.py; BSD-3-Clause; pymatgen needs it too)
+    "h5py>=3.8",                                 # QE charge densities stored as HDF5 <-> .dat (prayoga_dft.qe_density;
+                                                 # BSD-3-Clause, its wheels bundle the HDF5 library, BSD-3-Clause)
+    "phonopy==4.13.0",                           # phonons by finite displacements (prayoga_dft.qe_phonopy, P4; BSD-3-
+    "symfc==1.9.0",                              # Clause): decision D10
+    "phonors==0.9.1",                            # phonopy's compiled part (BSD-3-Clause), pinned with it: phonopy 4.13
+                                                 # asks only phonors>=0.9.0, and phonors 0.10.0 (25 Dec 2026) breaks its
+                                                 # dipole-dipole (LO-TO) term ("dimensionality mismatch ... 'born'")
+    # the Slater-Koster engine: SKFitter 1.1.5 from PyPI (published 10 Dec 2026 by trusted publishing from its tag
+    # v1.1.5 = commit d30c57f; the wheel's code is the tag's, file for file; 1.1.5 = 1.1.4 + the confidence checks on
+    # compensated magnets, issue 41). Pinned exactly: a 1.1.x fix is a new pin here. Never a git URL: PyPI refuses such
+    # a dependency (tools/release/check_dists.py).
+    "skfitter==1.1.5",
+]
+
+[project.urls]
+Homepage = "https://prayoga-qp.in"
+Repository = "https://github.com/prayoga-qp/prayoga"
+
+[project.optional-dependencies]
+test = ["pytest",
+        "pytest-xdist",                       # -n auto in the CI
+        "irrep<3.3"]                          # only for the test of engines/wannierberri.describe_group (the magnetic
+                                              # group of a symmetrisation; the switch of engines/wb_symmetry.py is off
+                                              # in releases). The in-process WannierBerri engine is gone (step 6 of
+                                              # wannierberri-separate-process-plan.md); WannierBerri is not a test
+                                              # dependency of prayoga-core (pip install ./wbdriver for the driver).
+                                              # irrep is GPL-3.0: never in a release image (server/Dockerfile).
+                                              # 3.3.0 needs Python 3.12 syntax, 3.4.x imports gpaw
+negf = ["kwant>=1.5"]                         # NEGF Transport (prayoga_negf); see docs/NEGF_TRANSPORT.md
+
+[tool.setuptools]
+packages = ["prayoga_core", "prayoga_tb", "prayoga_negf", "prayoga_wannier", "prayoga_wannier.references", "prayoga_properties", "prayoga_properties.references", "prayoga_properties.core",
+            "prayoga_properties.services", "prayoga_properties.electronic", "prayoga_properties.geometric", "prayoga_properties.engines",
+            "prayoga_properties.boltzmann", "prayoga_properties.optical",
+            "prayoga_dft", "prayoga_dft.qe_recipes", "prayoga_dft.references", "prayoga_negf.references", "skfitter_references", "prayoga_branding", "prayoga_sk",
+            "prayoga_legacy", "prayog_tb", "prayog_dft", "prayog_negf", "prayog_wannier", "prayog_properties", "prayog_server"]  # COMPAT(prayog)
+
+[tool.setuptools.package-dir]
+"" = "skfitter"
+"prayoga_core" = "core/prayoga_core"
+"prayoga_negf" = "negf/prayoga_negf"
+"prayoga_tb" = "tb/prayoga_tb"
+"prayoga_branding" = "branding/prayoga_branding"
+"prayoga_properties" = "properties/prayoga_properties"
+"prayoga_wannier" = "wannier/prayoga_wannier"
+"prayoga_dft" = "dft/prayoga_dft"
+"prayoga_sk" = "sk/prayoga_sk"
+# COMPAT(prayog): the old package names, one release (docs/RENAME_PRAYOGA.md)
+"prayoga_legacy" = "compat/prayoga_legacy"
+"prayog_tb" = "compat/prayog_tb"
+"prayog_dft" = "compat/prayog_dft"
+"prayog_negf" = "compat/prayog_negf"
+"prayog_wannier" = "compat/prayog_wannier"
+"prayog_properties" = "compat/prayog_properties"
+"prayog_server" = "compat/prayog_server"
+
+[tool.setuptools.package-data]
+skfitter_references = ["*.bib", "*.md"]
+"prayoga_wannier.references" = ["*.bib"]           # a data folder (no __init__.py), listed as a package
+"prayoga_dft.references" = ["*.bib"]               # the References page's DFT, Properties and NEGF sections
+"prayoga_properties.references" = ["*.bib"]
+"prayoga_negf.references" = ["*.bib"]
+"prayoga_dft.qe_recipes" = ["*.yaml", "*.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "wbdriver/tests"]   # prayoga-wb's own tests (GPL, import only prayoga_wb)
+markers = ["slow: long tests (whole examples) - run by slow.yml (pull requests to main, nightly), not by the fast checks: -m \"not slow\""]

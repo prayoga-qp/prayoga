@@ -1,0 +1,50 @@
+{
+  "id": "props-ceria-f",
+  "order": 12,
+  "name": "Ceria: the empty 4f band",
+  "material": "Cerium dioxide (CeO₂) - fluorite (fit)",
+  "speciality": [
+    "Slater-Koster fit (Quantum ESPRESSO)",
+    "f orbitals",
+    "Bands with s / p / d / f weights",
+    "Projected DOS"
+  ],
+  "summary": "A narrow, empty Ce 4f band in the gap between O 2p and Ce 5d - the fit of the Ceria-f Tight Binding project.",
+  "seed": "ceo2",
+  "model": "ceo2_model.json",
+  "model_source": "Slater-Koster fit of Ceria-f (Quantum ESPRESSO): Ce d f, O p, RMSE ≈ 105 meV",
+  "counterpart": "ceria-f",
+  "expect": "The O 2p valence band, then the flat 4f band about 2 eV above it (f weight close to 1), then Ce 5d.",
+  "calculations": [
+    {
+      "calculator": "electronic.bands",
+      "inputs": {
+        "weights": "l"
+      },
+      "note": "the flat f band in the gap"
+    },
+    {
+      "calculator": "electronic.dos",
+      "inputs": {
+        "projections": "l"
+      },
+      "note": "a sharp f peak"
+    }
+  ],
+  "tries": [
+    {
+      "id": "scissor",
+      "title": "Scissor +0.5 eV",
+      "about": "The empty states moved up by 0.5 eV (as a DFT+U or hybrid correction would): the gap on the path grows from 2.07 to 2.57 eV, the O 2p band stays.",
+      "change": {
+        "modifiers": [
+          {
+            "kind": "scissor",
+            "delta": 0.5
+          }
+        ],
+        "calculator": "electronic.bands"
+      }
+    }
+  ]
+}

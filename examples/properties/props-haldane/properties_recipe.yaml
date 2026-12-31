@@ -1,0 +1,61 @@
+# Made by tools/properties_examples/make_recipes.py from example.json: change example.json (or CHECKS there)
+# and run the tool again rather than editing this file.
+format: prayoga-properties-recipe
+version: 1
+name: Haldane model
+source:
+  textbook:
+    name: haldane
+    params:
+      t1: -2.7
+      t2: 0.1
+      phi_deg: 90.0
+      M: 0.0
+calculations:
+- calculator: electronic.bands
+  engine: native
+  inputs:
+    path: auto
+    dk: 0.02
+    weights: none
+    emin: -6.0
+    emax: 6.0
+  note: a gap of 6√3 t2 ≈ 1.04 eV at K and K′ opened by t2 alone
+- calculator: geometric.berry_curvature
+  engine: native
+  inputs:
+    mode: map
+    component: z
+    bands: all
+    n_occupied: 0
+    path: auto
+    dk: 0.01
+    nk: 100
+    k3: 0.0
+    average_degenerate: true
+    degen_thresh: 0.0001
+  note: 'the same sign at K and K′: no valley cancellation'
+- calculator: geometric.chern
+  engine: native
+  inputs:
+    nk: 60
+    k3: 0.0
+    bands: all
+    n_occupied: 0
+  note: C = −1; each valley carries −½
+- calculator: geometric.ahc
+  engine: native
+  inputs:
+    mesh: [120, 120, 1]
+    component: z
+    energies:
+      min: -3.0
+      max: 3.0
+      n: 121
+    smearing: 0.005
+    bands: all
+    refine: true
+    refine_threshold: 1.0
+    refine_levels: 3
+    degen_thresh: 0.0001
+  note: a plateau of +1 e²/h while E_F is in the gap, falling off in the bands

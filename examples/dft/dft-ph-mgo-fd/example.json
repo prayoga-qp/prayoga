@@ -1,0 +1,52 @@
+{
+ "id": "dft-ph-mgo-fd",
+ "order": 40,
+ "name": "MgO phonons by finite displacements: LO-TO from ph.x at Γ",
+ "material": "Magnesium oxide, rock salt (2 atoms), experimental lattice, fixed occupations, PAW",
+ "speciality": [
+  "Phonons",
+  "Finite displacements",
+  "phonopy",
+  "LO-TO splitting",
+  "DFPT comparison"
+ ],
+ "summary": "A polar crystal by finite displacements: two displaced 64-atom supercells give the short-range force constants, and ε∞ and the Born charges from ph.x at Γ give the LO-TO term - the same TO / LO at Γ as DFPT (dft-ph-mgo) to 0.2 cm⁻¹.",
+ "seed": "fd_mgo",
+ "recipe": "recipe.json",
+ "run": "summary.json",
+ "files": [
+  "qe_bands.xml.gz",
+  "qe_bands.in",
+  "qe_scf.out",
+  "qe_projwfc_up.gz",
+  "provenance.json",
+  "qe_run.zip",
+  "qe_phonons.json",
+  "qe_phonopy.yaml.gz",
+  "qe_fd_forces.zip"
+ ],
+ "reference": "dft-ph-mgo's DFPT run (within max(5 cm⁻¹, 2 %)); He et al. 2014 (TO 396 cm⁻¹); Sangster et al. 1970 (neutron LO 724.8 cm⁻¹ at (0.1, 0.1, 0.1) 2π/a, 554.0 at X).",
+ "check": "OK: TO 396.7 and LO 700.4 cm⁻¹ at Γ and X against dft-ph-mgo's DFPT run (within max(5 cm⁻¹, 2 %)); TO against 396 (He et al.), LO 695.7 at (0.1, 0.1, 0.1) 2π/a and 550.1 at X against Sangster's 724.8 and 554.0 (within 8 %); ε∞ 3.12, Z*(Mg) 1.96 from ph.x at Γ; regression on the stack run",
+ "tries": [
+  {
+   "id": "no-nac",
+   "title": "Without the LO-TO term",
+   "about": "nac: off - the supercell forces alone: the LO mode at Γ falls onto the TO mode (about 397 cm⁻¹ instead of 701), and the optical branches near Γ are wrong.",
+   "change": {
+    "set": {
+     "phonons.nac": "off"
+    }
+   }
+  },
+  {
+   "id": "bigger-displacement",
+   "title": "A larger displacement (0.03 Å)",
+   "about": "Three times phonopy's 0.01 Å: the forces are larger against the SCF's noise but less harmonic; here the frequencies move by about a wavenumber.",
+   "change": {
+    "set": {
+     "phonons.displacement": 0.03
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "D-3 pilot: Mo reference (bcc)",
+ "description": "The chemical potential reference of Mo: bcc. From the bcc of Mo (element reference): Mo, space group Im-3m (229), 1 atoms in the standard primitive cell.",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     -1.5735,
+     1.5735,
+     1.5735
+    ],
+    [
+     1.5735,
+     -1.5735,
+     1.5735
+    ],
+    [
+     1.5735,
+     1.5735,
+     -1.5735
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Mo",
+    0.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "species": {
+  "Mo": {
+   "pseudo": "Mo_ONCV_PBE-1.0.oncvpsp.upf"
+  }
+ },
+ "spin": "none",
+ "cutoffs": {
+  "ecutwfc": 35,
+  "ecutrho": 280
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.02
+ },
+ "scf": {
+  "kmesh": [
+   10,
+   10,
+   10
+  ],
+  "conv_thr": 1e-08
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     8,
+     "G"
+    ],
+    [
+     0.5,
+     -0.5,
+     0.5,
+     1,
+     "H"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-08
+ },
+ "protocol": {
+  "name": "fast",
+  "library": "SSSP 1.3.0 PBE efficiency"
+ }
+}

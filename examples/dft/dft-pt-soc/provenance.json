@@ -1,0 +1,265 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-09T11:05:18+00:00",
+ "job": {
+  "id": "06ac840b51974d85bb1c16b97d74044a",
+  "kind": "dft.qe",
+  "project_id": "80e3ce03b88346eba309445b94ea28a6",
+  "created": "2026-10-09T11:02:48Z",
+  "started": "2026-10-09T11:02:48Z",
+  "seed": "pt_soc",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 3,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 4,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "4"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "Pt fcc, spin-orbit (paper)",
+  "description": "fcc Pt at the lattice constant of the VASP example (a = 3.943 \u00c5), fully relativistic (spin-orbit coupling).",
+  "protocol": null,
+  "species": [
+   {
+    "label": "Pt",
+    "element": "Pt",
+    "mass": 195.08,
+    "pseudo": "Pt.dojo04-pbe-fr.upf",
+    "starting_magnetization": null,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      0,
+      1.971575,
+      1.971575
+     ],
+     [
+      1.971575,
+      0,
+      1.971575
+     ],
+     [
+      1.971575,
+      1.971575,
+      0
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "Pt",
+     "position": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  "spin": "soc",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 90,
+   "ecutrho": 360
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "mv",
+   "degauss": 0.01
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    16,
+    16,
+    16
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": null,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": 30,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0.5,
+       0.25,
+       0.75
+      ],
+      "n": 40,
+      "label": "W"
+     },
+     {
+      "k": [
+       0.5,
+       0.5,
+       0.5
+      ],
+      "n": 40,
+      "label": "L"
+     },
+     {
+      "k": [
+       0,
+       0,
+       0
+      ],
+      "n": 40,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.5,
+       0,
+       0.5
+      ],
+      "n": 40,
+      "label": "X"
+     },
+     {
+      "k": [
+       0.5,
+       0.25,
+       0.75
+      ],
+      "n": 40,
+      "label": "W"
+     },
+     {
+      "k": [
+       0,
+       0,
+       0
+      ],
+      "n": 1,
+      "label": "G"
+     }
+    ]
+   },
+   "conv_thr": null,
+   "diago_full_acc": null
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "extra": {
+   "control": {},
+   "system": {},
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "Pt",
+   "element": "Pt",
+   "file": "Pt.dojo04-pbe-fr.upf",
+   "md5": "38b37cc9fce0bd1ebfe8ed3e237ab632",
+   "size": 378226,
+   "sources": [
+    "PseudoDojo 0.4 PBE FR standard"
+   ],
+   "own_file": false,
+   "functional": "PBE",
+   "relativistic": "full",
+   "pseudo_type": "NC"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "PseudoDojo 0.4 PBE FR standard",
+   "family": "PseudoDojo 0.4 PBE standard",
+   "url": "http://www.pseudo-dojo.org",
+   "licence": "CC BY 4.0",
+   "citation": "M. J. van Setten, M. Giantomassi, E. Bousquet, M. J. Verstraete, D. R. Hamann, X. Gonze, G.-M. Rignanese, Comput. Phys. Commun. 226, 39 (2018)"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 4,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "4"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 75.1,
+    "returncode": 0,
+    "iterations": 9
+   },
+   "bands": {
+    "seconds": 70.1,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 3.5,
+    "returncode": 0
+   }
+  },
+  "seconds": 148.8,
+  "fermi_energy_eV": 23.1863,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.0,
+  "kpoints_path": 201,
+  "bands": 30,
+  "electrons": 18.0,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "warnings": [],
+  "gap_direct": false
+ },
+ "files": {
+  "qe_bands.xml": "369928ea44e24268855031ded1b8df55",
+  "qe_bands.in": "52c792452fd547e290221bf115e94b64",
+  "qe_scf.out": "68a2915f4266411aa5ff7d59d3218ce4",
+  "qe_projwfc_up": "6682dbc2d77d4a9db0f44fc8bc0f3b28"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "M. J. van Setten, M. Giantomassi, E. Bousquet, M. J. Verstraete, D. R. Hamann, X. Gonze, G.-M. Rignanese, Comput. Phys. Commun. 226, 39 (2018)"
+ ]
+}

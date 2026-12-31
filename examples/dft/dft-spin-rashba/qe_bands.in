@@ -1,0 +1,41 @@
+&CONTROL
+  calculation = 'bands'
+  prefix = 'bitei'
+  outdir = './qe_scratch'
+  pseudo_dir = './qe_pseudo'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 3
+  ntyp = 3
+  noncolin = .true.
+  lspinorb = .true.
+  ecutwfc = 80
+  ecutrho = 320
+  nbnd = 48
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.01
+/
+&ELECTRONS
+  conv_thr = 1.0d-9
+  mixing_beta = 0.3
+/
+ATOMIC_SPECIES
+  Bi 208.98 Bi.dojo04-pbe-fr.upf
+  Te 127.6 Te.dojo04-pbe-fr.upf
+  I 126.9 I.dojo04-pbe-fr.upf
+CELL_PARAMETERS angstrom
+  4.339000000000 0.000000000000 0.000000000000
+  -2.169500000000 3.757684227000 0.000000000000
+  0.000000000000 0.000000000000 6.854000000000
+ATOMIC_POSITIONS crystal
+  Bi 0.000000000000 0.000000000000 0.000000000000
+  Te 0.333333333300 0.666666666700 0.251000000000
+  I 0.666666666700 0.333333333300 0.692800000000
+K_POINTS crystal_b
+3
+  0.333333333333 0.333333333333 0.500000000000 60 ! H
+  0.000000000000 0.000000000000 0.500000000000 60 ! A
+  0.500000000000 0.000000000000 0.500000000000 1 ! L

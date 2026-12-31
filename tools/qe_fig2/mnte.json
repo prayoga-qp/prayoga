@@ -1,0 +1,131 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "electrons": {
+  "conv_thr": 1e-08
+ },
+ "name": "MnTe NiAs-type altermagnet, PBE+U (paper)",
+ "description": "MnTe (P6_3/mmc, 4 atoms) at the structure of the VASP example (a = 4.218 \u00c5, c = 6.763 \u00c5), collinear AFM along c, PBE+U with U = 4 eV on Mn 3d. Bands in the kz = 0.3 plane as in the VASP example (spin splitting of the altermagnet).",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     4.21773596,
+     0,
+     0
+    ],
+    [
+     -2.10886798,
+     3.65264541,
+     0
+    ],
+    [
+     0,
+     0,
+     6.76303312
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Mn1",
+    0,
+    0,
+    0
+   ],
+   [
+    "Mn2",
+    0,
+    0,
+    0.5
+   ],
+   [
+    "Te",
+    0.3333333333333333,
+    0.6666666666666666,
+    0.25
+   ],
+   [
+    "Te",
+    0.6666666666666666,
+    0.3333333333333333,
+    0.75
+   ]
+  ]
+ },
+ "species": {
+  "Mn1": {
+   "pseudo": "Mn.dojo04-pbe-sr.upf",
+   "starting_magnetization": 0.8
+  },
+  "Mn2": {
+   "pseudo": "Mn.dojo04-pbe-sr.upf",
+   "starting_magnetization": -0.8
+  },
+  "Te": {
+   "pseudo": "Te.dojo04-pbe-sr.upf"
+  }
+ },
+ "spin": "collinear",
+ "cutoffs": {
+  "ecutwfc": 90,
+  "ecutrho": 360
+ },
+ "scf": {
+  "kmesh": [
+   10,
+   10,
+   6
+  ]
+ },
+ "bands": {
+  "nbnd": 48,
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0,
+     0,
+     0.3,
+     40,
+     "G'"
+    ],
+    [
+     0.3333333333333333,
+     0.3333333333333333,
+     0.3,
+     40,
+     "K'"
+    ],
+    [
+     0,
+     0,
+     0.3,
+     40,
+     "G'"
+    ],
+    [
+     0.5,
+     0,
+     0.3,
+     1,
+     "M'"
+    ]
+   ]
+  }
+ },
+ "hubbard": {
+  "projector": "ortho-atomic",
+  "u": {
+   "Mn1-3d": 4.0,
+   "Mn2-3d": 4.0
+  }
+ }
+}

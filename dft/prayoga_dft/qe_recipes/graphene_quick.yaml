@@ -1,0 +1,33 @@
+# A quick test: graphene without spin-orbit coupling at modest settings (well under a minute on 1-4 cores).
+# Checks that Quantum ESPRESSO, the pseudopotential and the whole chain to SKFitter work.
+format: prayog-qe-recipe
+version: 1
+name: Graphene (quick test)
+description: >-
+  Monolayer graphene (a = 2.467 A) with 15 A of vacuum at light settings: a quick check of the whole chain from
+  Quantum ESPRESSO to SKFitter (pz bands, Dirac point at K). Under a minute on 1-4 cores.
+structure:
+  lattice: {ibrav: 4, a: 2.467, c: 15.0}
+  positions: crystal
+  atoms:
+    - [C, 0.333333333333, 0.666666666667, 0.0]
+    - [C, 0.666666666667, 0.333333333333, 0.0]
+species:
+  C: {mass: 12.011, pseudo: C.pbe-n-kjpaw_psl.1.0.0.UPF}
+spin: none
+cutoffs: {ecutwfc: 45, ecutrho: 360}
+occupations: {kind: smearing, smearing: mv, degauss: 0.01}
+electrons: {conv_thr: 1.0e-8, mixing_beta: 0.3}
+scf:
+  kmesh: [12, 12, 1]
+  nbnd: 8
+bands:
+  nbnd: 12
+  path:
+    units: crystal_b
+    points:
+      - [0.0, 0.0, 0.0, 20, G]
+      - [0.5, 0.0, 0.0, 12, M]
+      - [0.333333333333, 0.333333333333, 0.0, 24, K]
+      - [0.0, 0.0, 0.0, 1, G]
+projwfc: {deltae: 0.05, lsym: false}

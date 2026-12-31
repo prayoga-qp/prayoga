@@ -1,0 +1,35 @@
+{
+ "format": "prayog-wannier-recipe",
+ "version": 1,
+ "seed": "copper",
+ "mesh": [
+  6,
+  6,
+  6
+ ],
+ "num_wann": 7,
+ "num_bands": 12,
+ "projections": {
+  "Cu": [
+   "d"
+  ],
+  "expert": [
+   "f=0.25,0.25,0.25:s",
+   "f=-0.25,-0.25,-0.25:s"
+  ]
+ },
+ "windows": {
+  "outer": [
+   -12.0,
+   25.0
+  ],
+  "frozen": [
+   -12.0,
+   2.0
+  ]
+ },
+ "iterations": {
+  "disentangle": 2000,
+  "localise": 1000
+ }
+}

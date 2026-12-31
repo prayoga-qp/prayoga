@@ -1,0 +1,106 @@
+{
+ "job_id": "cdc6e7b526f94108ab34df4b86d3a2cd",
+ "seed": "fe_soc",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 18.3452,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0,
+  "kpoints_path": 122,
+  "bands": 32,
+  "electrons": 16,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 299.2,
+  "steps": {
+   "scf": {
+    "seconds": 254.2,
+    "returncode": 0,
+    "iterations": 17
+   },
+   "bands": {
+    "seconds": 42.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 2.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": true,
+  "vbm_point": 21,
+  "cbm_point": 69,
+  "total_magnetization": 2.26,
+  "absolute_magnetization": 2.4,
+  "site_moments": null,
+  "recipe": "Fe bcc, ferromagnetic, spin-orbit (paper)",
+  "template": null,
+  "pdos_files": 0
+ },
+ "meta": {
+  "formula": "Fe",
+  "spacegroup": "Im-3m",
+  "efermi": 18.3452,
+  "nelect": 16,
+  "soc": true,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "Fe",
+    "Z": 26,
+    "frac": [
+     0,
+     0,
+     0
+    ]
+   }
+  ],
+  "elements": [
+   "Fe"
+  ],
+  "lattice": [
+   [
+    -1.4200000000000002,
+    1.4200000000000002,
+    1.4200000000000002
+   ],
+   [
+    1.4200000000000002,
+    -1.4200000000000002,
+    1.4200000000000002
+   ],
+   [
+    1.4200000000000002,
+    1.4200000000000002,
+    -1.4200000000000002
+   ]
+  ],
+  "nk": 122,
+  "nbands": 32,
+  "orbital_names": [
+   "s",
+   "p",
+   "d"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1
+   ],
+   "d": [
+    2
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 2.4595121467478056
+ },
+ "warnings": []
+}

@@ -1,0 +1,263 @@
+{
+ "format": "prayog-qe-provenance",
+ "version": 1,
+ "created": "2026-10-21T13:50:42+00:00",
+ "job": {
+  "id": "5ec2172bbd894db2969b85398d813d6e",
+  "kind": "dft.qe",
+  "project_id": "997fbff6b811422caf6c831dd14dd810",
+  "created": "2026-10-21T13:49:45Z",
+  "started": "2026-10-21T13:49:45Z",
+  "seed": "s_pt111_o_ref_o",
+  "template": null,
+  "own_pseudopotentials": []
+ },
+ "user": {
+  "id": 1,
+  "name": "Sundeep Kapila"
+ },
+ "program": {
+  "name": "Quantum ESPRESSO",
+  "version": "7.5",
+  "steps": [
+   "scf",
+   "bands",
+   "projwfc"
+  ],
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ]
+ },
+ "recipe": {
+  "format": "prayog-qe-recipe",
+  "version": 1,
+  "name": "O reference (O2 molecule)",
+  "description": "The chemical potential reference of O: O2 molecule. The O2 molecule of O (element reference).",
+  "protocol": {
+   "name": "balanced",
+   "library": "SSSP 1.3.0 PBE efficiency"
+  },
+  "species": [
+   {
+    "label": "O",
+    "element": "O",
+    "mass": 15.999,
+    "pseudo": "O.pbe-n-kjpaw_psl.0.1.UPF",
+    "starting_magnetization": 0.5,
+    "angle1": null,
+    "angle2": null
+   }
+  ],
+  "structure": {
+   "lattice": {
+    "ibrav": 0,
+    "style": "vectors",
+    "celldm": {},
+    "abc": {},
+    "vectors": [
+     [
+      12.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      12.3,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      12.6
+     ]
+    ]
+   },
+   "positions": "crystal",
+   "atoms": [
+    {
+     "species": "O",
+     "position": [
+      0.5,
+      0.5,
+      0.4520833333
+     ]
+    },
+    {
+     "species": "O",
+     "position": [
+      0.5,
+      0.5,
+      0.5479166667
+     ]
+    }
+   ]
+  },
+  "spin": "collinear",
+  "hubbard": null,
+  "cutoffs": {
+   "ecutwfc": 50.0,
+   "ecutrho": 400.0
+  },
+  "occupations": {
+   "kind": "smearing",
+   "smearing": "gaussian",
+   "degauss": 0.005
+  },
+  "electrons": {
+   "conv_thr": 1e-09,
+   "mixing_beta": 0.3,
+   "diago_full_acc": false
+  },
+  "scf": {
+   "kmesh": [
+    1,
+    1,
+    1
+   ],
+   "kshift": [
+    0,
+    0,
+    0
+   ],
+   "nbnd": null,
+   "conv_thr": 1e-09,
+   "diago_full_acc": null,
+   "kspacing": 0.2
+  },
+  "bands": {
+   "nbnd": null,
+   "path": {
+    "units": "crystal_b",
+    "points": [
+     {
+      "k": [
+       0,
+       0,
+       0
+      ],
+      "n": 2,
+      "label": "G"
+     },
+     {
+      "k": [
+       0.5,
+       0,
+       0
+      ],
+      "n": 1,
+      "label": "X"
+     }
+    ]
+   },
+   "conv_thr": null,
+   "diago_full_acc": null
+  },
+  "projwfc": {
+   "deltae": 0.05,
+   "lsym": false
+  },
+  "dos": null,
+  "relax": null,
+  "defect": null,
+  "surface": null,
+  "extra": {
+   "control": {},
+   "system": {
+    "tot_magnetization": 2.0
+   },
+   "electrons": {}
+  }
+ },
+ "pseudopotentials": [
+  {
+   "species": "O",
+   "element": "O",
+   "file": "O.pbe-n-kjpaw_psl.0.1.UPF",
+   "md5": "0234752ac141de4415c5fc33072bef88",
+   "size": 930566,
+   "sources": [
+    "SSSP 1.3.0 PBE efficiency",
+    "SSSP 1.3.0 PBE precision"
+   ],
+   "own_file": false,
+   "functional": "SLA PW PBX PBC",
+   "relativistic": "scalar",
+   "pseudo_type": "PAW"
+  }
+ ],
+ "libraries": [
+  {
+   "name": "SSSP 1.3.0 PBE efficiency",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  },
+  {
+   "name": "SSSP 1.3.0 PBE precision",
+   "family": "SSSP PBE",
+   "url": "https://www.materialscloud.org/discover/sssp",
+   "licence": "each file keeps the licence of its origin (see the SSSP record on the Materials Cloud Archive)",
+   "citation": "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+  }
+ ],
+ "result": {
+  "qe_version": "7.5",
+  "nprocs": 12,
+  "launcher": [
+   "mpirun",
+   "-np",
+   "12"
+  ],
+  "steps": {
+   "scf": {
+    "seconds": 22.2,
+    "returncode": 0,
+    "iterations": 10
+   },
+   "bands": {
+    "seconds": 25.6,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 7.0,
+    "returncode": 0
+   }
+  },
+  "seconds": 54.9,
+  "fermi_energy_eV": -5.23625,
+  "fermi_source": "Fermi energies (up/down)",
+  "gap_eV": 2.313999,
+  "kpoints_path": 3,
+  "bands": 12,
+  "electrons": 12.0,
+  "lsda": true,
+  "noncolin": false,
+  "spinorbit": false,
+  "warnings": [
+   "bands: pw.x reported 5 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "gap_direct": true,
+  "total_magnetization": 2.0,
+  "absolute_magnetization": 2.05,
+  "site_moments": [
+   0.5558,
+   0.5558
+  ]
+ },
+ "files": {
+  "qe_bands.xml": "1393938cfd824b9ab388eb4394236afe",
+  "qe_bands.in": "1dd8d4bbeee94f8c8db45a4327ff4be3",
+  "qe_scf.out": "3625c55873af4dc3ab3e13cfef802645",
+  "qe_projwfc_up": "40cd80629ea94d41b0f17bdf1c3cc7ff",
+  "qe_projwfc_down": "8921a66e588d41a6891b03e0390176f1",
+  "qe_density.zip": "c981670493b3411ab2928631a138ed1e"
+ },
+ "cite": [
+  "P. Giannozzi et al., J. Phys.: Condens. Matter 21, 395502 (2009); P. Giannozzi et al., J. Phys.: Condens. Matter 29, 465901 (2017) - Quantum ESPRESSO",
+  "G. Prandini, A. Marrazzo, I. E. Castelli, N. Mounet, N. Marzari, npj Comput. Mater. 4, 72 (2018); the SSSP record, doi:10.24435/materialscloud:td-91"
+ ]
+}

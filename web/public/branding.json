@@ -1,0 +1,11 @@
+{
+ "name": "PRAYOGA",
+ "expansion": "Platform for Research and Academia: Yoga of Gyana and Application",
+ "marks": [[0, 1], [13, 14], [26, 27], [36, 38], [44, 45], [54, 55]],
+ "accent": "#6a3fb5",
+ "license": "AGPL-3.0-or-later",
+ "copyright": "Copyright (C) 2026 Indian Institute of Technology Bombay",
+ "source": "https://github.com/prayoga-qp/prayoga",
+ "tagline": "Made in India, Made for the World",
+ "credit": "Supported by the Quantum Materials and Devices Hub, National Quantum Mission, DST, Govt of India"
+}

@@ -1,0 +1,135 @@
+{
+ "format": "prayog-qe-recipe",
+ "version": 1,
+ "name": "MoS2 bilayer, 3R stacking, with spin-orbit coupling",
+ "description": "From 2D examples (experimental structure): MoS2, space group P3m1 (156), 6 atoms in the the cell of the file, 2D layer (vacuum along a3).",
+ "structure": {
+  "lattice": {
+   "ibrav": 0,
+   "vectors": [
+    [
+     3.16,
+     0.0,
+     0.0
+    ],
+    [
+     -1.58,
+     2.736640276,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     28.0
+    ]
+   ]
+  },
+  "positions": "crystal",
+  "atoms": [
+   [
+    "Mo",
+    0.6666666667,
+    0.3333333333,
+    0.3906547619
+   ],
+   [
+    "Mo",
+    0.3333333333,
+    0.6666666667,
+    0.6093452381
+   ],
+   [
+    "S",
+    0.3333333333,
+    0.6666666667,
+    0.3340119048
+   ],
+   [
+    "S",
+    0.3333333333,
+    0.6666666667,
+    0.447297619
+   ],
+   [
+    "S",
+    0.0,
+    0.0,
+    0.552702381
+   ],
+   [
+    "S",
+    0.0,
+    0.0,
+    0.6659880952
+   ]
+  ]
+ },
+ "species": {
+  "Mo": {
+   "pseudo": "Mo.dojo04-pbe-fr.upf"
+  },
+  "S": {
+   "pseudo": "S.dojo04-pbe-fr.upf"
+  }
+ },
+ "spin": "soc",
+ "cutoffs": {
+  "ecutwfc": 80.0,
+  "ecutrho": 320.0
+ },
+ "occupations": {
+  "kind": "smearing",
+  "smearing": "mv",
+  "degauss": 0.01
+ },
+ "scf": {
+  "kmesh": [
+   12,
+   12,
+   1
+  ]
+ },
+ "bands": {
+  "nbnd": "auto",
+  "path": {
+   "units": "crystal_b",
+   "points": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     55,
+     "G"
+    ],
+    [
+     -0.5,
+     0.0,
+     0.0,
+     32,
+     "M"
+    ],
+    [
+     -0.6666666667,
+     0.3333333333,
+     0.0,
+     63,
+     "K"
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1,
+     "G"
+    ]
+   ]
+  }
+ },
+ "electrons": {
+  "conv_thr": 1e-09
+ },
+ "protocol": {
+  "name": "balanced",
+  "library": "PseudoDojo 0.4 PBE SR standard"
+ }
+}

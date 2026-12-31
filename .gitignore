@@ -1,0 +1,55 @@
+build/
+dist/
+.venv-build/
+__pycache__/
+*.pyc
+*.bak
+_src_snapshot.tgz
+*.egg-info/
+deploy/.env
+data/
+server/data/
+
+# the Quantum ESPRESSO pseudopotential library of a server (deploy/pseudo/README.md)
+deploy/pseudo/*
+!deploy/pseudo/README.md
+# Wannier runs to import from the server's folder (deploy/import/README.md)
+deploy/import/*
+!deploy/import/README.md
+
+# output of negf/examples/graphene_ribbon_transmission.py
+negf/examples/ribbon_transmission.*
+
+# output folder of python -m prayoga_negf
+negf_results/
+
+# wheels for the image build (deploy/wheels/README.md)
+deploy/wheels/*.whl
+deploy/wheels/*.tar.gz
+deploy/wheels/core.txt
+deploy/wheels/ALL_WHEELS
+
+# Claude outputs (design docs, notes): local only
+Claude outputs/
+
+# local DFT / Wannier research data (several GB; never committed, the repository goes public): every
+# examples/dft/dft-nio-* folder but the illustrative examples, and tests kept private (tests/private, server/tests/private);
+# tests/test_repo_hygiene.py checks these stay out
+examples/dft/dft-nio-*/
+!examples/dft/dft-nio-uv/
+!examples/dft/dft-nio-uv-fd/
+examples/wannier/wannier-nio-pbe/
+examples/wannier/wannier-nio-u/
+tests/private/
+server/tests/private/
+
+# WannierBerri 26.x writes these to the current folder when something imports it outside prayoga_wb (a test run in
+# the repository root); prayoga_wb itself imports it in a temporary folder
+wannierberri.log
+wannierberri.out
+
+# course packages (docs/guide/PACKAGES.md): the courses are their authors' content (the PRAYOGA / IIT Bombay ones
+# "All rights reserved"), kept outside the repository; the tests build tiny synthetic packages as they run.
+# tests/test_repo_hygiene.py checks that none is tracked
+courses/
+*.prayoga-course

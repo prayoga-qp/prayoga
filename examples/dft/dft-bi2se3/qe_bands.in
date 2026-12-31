@@ -1,0 +1,42 @@
+&CONTROL
+  calculation = 'bands'
+  prefix = 'g6_bi2se3'
+  outdir = './qe_scratch'
+  pseudo_dir = './qe_pseudo'
+  verbosity = 'high'
+/
+&SYSTEM
+  ibrav = 0
+  nat = 5
+  ntyp = 2
+  noncolin = .true.
+  lspinorb = .true.
+  ecutwfc = 78
+  ecutrho = 312
+  nbnd = 174
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.02
+/
+&ELECTRONS
+  conv_thr = 1.0d-8
+  mixing_beta = 0.3
+/
+ATOMIC_SPECIES
+  Bi 208.98 Bi.dojo04-pbe-fr.upf
+  Se 78.971 Se.dojo04-pbe-fr.upf
+CELL_PARAMETERS angstrom
+  9.619966690200 -2.071499946300 0.000000000000
+  9.619966690200 2.071499946300 0.000000000000
+  9.173903604300 0.000000000000 3.560107274600
+ATOMIC_POSITIONS crystal
+  Bi 0.400800000000 0.400800000000 0.400800000000
+  Bi 0.599200000000 0.599200000000 0.599200000000
+  Se 0.000000000000 0.000000000000 0.000000000000
+  Se 0.211700000000 0.211700000000 0.211700000000
+  Se 0.788300000000 0.788300000000 0.788300000000
+K_POINTS crystal_b
+3
+  0.500000000000 0.500000000000 0.500000000000 30 ! Z
+  0.000000000000 0.000000000000 0.000000000000 30 ! G
+  0.500000000000 0.000000000000 0.000000000000 1 ! L

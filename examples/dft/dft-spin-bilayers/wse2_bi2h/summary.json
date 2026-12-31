@@ -1,0 +1,176 @@
+{
+ "job_id": "e7b90e0c1c8e4fb293be3b4fce11cb42",
+ "seed": "wse2_bi2h",
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 4.2106,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 1.19604,
+  "kpoints_path": 129,
+  "bands": 116,
+  "electrons": 92.0,
+  "lsda": false,
+  "noncolin": true,
+  "spinorbit": true,
+  "seconds": 5289.5,
+  "steps": {
+   "scf": {
+    "seconds": 1124.1,
+    "returncode": 0,
+    "iterations": 12
+   },
+   "bands": {
+    "seconds": 3968.2,
+    "returncode": 0
+   },
+   "spin": {
+    "seconds": 135.3,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 60.6,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands: pw.x reported 2 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 4,
+  "dos": null,
+  "gap_direct": false,
+  "band_overlap": false,
+  "vbm_point": 89,
+  "cbm_point": 107,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "relax": null,
+  "defect_states": null,
+  "total_energy_eV": -17332.899309,
+  "surface": null,
+  "scf_from": null,
+  "spin_texture": {
+   "kpoints": 129,
+   "bands": 116,
+   "pair_rule": "PT",
+   "marked_states": 14964,
+   "states": 14964,
+   "max_split_meV": 0.0,
+   "symmetry_note": ""
+  },
+  "recipe": "WSe2 bilayer, 2H stacking: hidden spin (pairs)",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "wse2_bi2h"
+ },
+ "meta": {
+  "formula": "WSe2",
+  "spacegroup": "P-3m1",
+  "efermi": 4.2106,
+  "nelect": 92.0,
+  "soc": true,
+  "magnetic": false,
+  "sites": [
+   {
+    "symbol": "W",
+    "Z": 74,
+    "frac": [
+     0.6666666666999999,
+     0.3333333333,
+     0.38428571430000014
+    ]
+   },
+   {
+    "symbol": "W",
+    "Z": 74,
+    "frac": [
+     0.3333333333,
+     0.6666666667,
+     0.6157142857000002
+    ]
+   },
+   {
+    "symbol": "Se",
+    "Z": 34,
+    "frac": [
+     0.3333333333,
+     0.6666666667,
+     0.32457142860000004
+    ]
+   },
+   {
+    "symbol": "Se",
+    "Z": 34,
+    "frac": [
+     0.3333333333,
+     0.6666666667,
+     0.44400000000000023
+    ]
+   },
+   {
+    "symbol": "Se",
+    "Z": 34,
+    "frac": [
+     0.6666666666999999,
+     0.3333333333,
+     0.5560000000000003
+    ]
+   },
+   {
+    "symbol": "Se",
+    "Z": 34,
+    "frac": [
+     0.6666666666999999,
+     0.3333333333,
+     0.6754285714000002
+    ]
+   }
+  ],
+  "elements": [
+   "W",
+   "Se"
+  ],
+  "lattice": [
+   [
+    3.282,
+    0.0,
+    0.0
+   ],
+   [
+    -1.641,
+    2.8422953752,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    27.999999999999996
+   ]
+  ],
+  "nk": 129,
+  "nbands": 116,
+  "orbital_names": [
+   "s",
+   "p",
+   "d"
+  ],
+  "family_cols": {
+   "s": [
+    0
+   ],
+   "p": [
+    1
+   ],
+   "d": [
+    2
+   ]
+  },
+  "has_projection": true,
+  "dft_code": "espresso",
+  "alat": 3.282,
+  "moments": null
+ },
+ "warnings": [
+  "Quantum ESPRESSO: bands: pw.x reported 2 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "id": "negf-zigzag-ribbon",
+ "order": 1,
+ "name": "Zigzag-Ribbon",
+ "material": "Zigzag graphene ribbon, 8 chains",
+ "speciality": [
+  "Conductance steps",
+  "Edge states",
+  "First run"
+ ],
+ "summary": "A perfect ribbon between two leads: T(E) counts the open channels - one at E_F from the edge states, then 3, 5, 7.",
+ "seed": "graphene_pz",
+ "model": "graphene_pz_model.json",
+ "model_source": "Textbook p_z graphene, t = −2.7 eV (not a fit)",
+ "memory": {
+  "device": {
+   "transport_axis": 0,
+   "length": 4,
+   "cells": {
+    "1": 8,
+    "2": 1
+   },
+   "lead_cells": 1,
+   "supercell": null
+  },
+  "calc": "transmission",
+  "form": {
+   "name": "zigzag 8 chains",
+   "energies": {
+    "min": -3,
+    "max": 3,
+    "n": 301
+   }
+  }
+ },
+ "expect": "T = 1 from −1.33 to 1.33 eV (the edge-state channel), then odd plateaus 3, 5, 7; T(E) = T(−E).",
+ "steps": {
+  "device": "Transport along a1 gives zigzag edges; 8 cells across = 8 zigzag chains. The length does not matter for a perfect ribbon.",
+  "calc": "Run T(E): count the plateaus and check the symmetry about E = 0."
+ },
+ "tries": [
+  {
+   "id": "wider",
+   "title": "A wider ribbon (16 chains)",
+   "about": "More sub-bands, so more and closer plateaus; T = 1 at E_F stays.",
+   "change": {
+    "memory": {
+     "device": {
+      "cells": {
+       "1": 16
+      }
+     },
+     "form": {
+      "name": "zigzag 16 chains"
+     }
+    }
+   }
+  },
+  {
+   "id": "ldos",
+   "title": "Where the channel at E_F lives",
+   "about": "The LDOS at 0.05 eV: large on the two zigzag edges, small in the middle.",
+   "change": {
+    "memory": {
+     "calc": "ldos",
+     "form": {
+      "name": "LDOS at 0.05 eV",
+      "ldos": {
+       "energy": 0.05
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "lead2",
+   "title": "A lead unit of 2 cells",
+   "about": "The same T(E): a lead is the periodic ribbon, whatever unit describes it.",
+   "change": {
+    "memory": {
+     "device": {
+      "lead_cells": 2
+     },
+     "form": {
+      "name": "lead unit 2"
+     }
+    }
+   }
+  }
+ ]
+}

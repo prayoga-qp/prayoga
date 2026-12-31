@@ -1,0 +1,47 @@
+{
+ "qe": {
+  "qe_version": "7.5",
+  "fermi_energy_eV": 7.0888,
+  "fermi_source": "Fermi energy",
+  "gap_eV": 0.537396,
+  "kpoints_path": 151,
+  "bands": 17,
+  "electrons": 18.0,
+  "lsda": false,
+  "noncolin": false,
+  "spinorbit": false,
+  "seconds": 273.3,
+  "steps": {
+   "scf": {
+    "seconds": 52.5,
+    "returncode": 0,
+    "iterations": 18
+   },
+   "bands": {
+    "seconds": 217.2,
+    "returncode": 0
+   },
+   "projwfc": {
+    "seconds": 3.5,
+    "returncode": 0
+   }
+  },
+  "warnings": [
+   "bands along the k-path (pw.x): the Davidson diagonalisation failed: Error in routine c_bands (1): too many bands are not converged; ran it again with diagonalization = 'cg' (slower, more robust)",
+   "bands: pw.x reported 36 eigenvalues not fully converged (usually among the highest empty bands; harmless unless they lie in the fitted window - then raise bands.nbnd)"
+  ],
+  "nprocs": 12,
+  "dos": null,
+  "gap_direct": true,
+  "band_overlap": false,
+  "vbm_point": 1,
+  "cbm_point": 69,
+  "total_magnetization": null,
+  "absolute_magnetization": null,
+  "site_moments": null,
+  "recipe": "GaAs (zinc blende)",
+  "template": null,
+  "pdos_files": 0,
+  "density_prefix": "gaas"
+ }
+}

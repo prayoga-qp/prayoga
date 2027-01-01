@@ -18,7 +18,7 @@ import { download, post, type Job, type ProjectDetail } from "../../lib/api";
 import { MakeFigures } from "../../components/RunCard";
 import { qeRuns, cutoffsFor, fmtEstimate, fmtPhononPlan, notesBySection, roughFromSeconds, getIn, groupIssues, pathLabels, pathPoints, qeCheck, qeImport, qeParse, qePseudos, qeTemplate,
   recipeProtocol, relaxModeOf, roughTime, fromRunParams, withRelax, type ScfMode, setIn, setPseudo, withDos, withSpinTexture, SPIN_TEXTURE_SPINS, SMEARINGS, speciesRows, SPIN_MODES, uniqueElements, useQeStatus, type DftMemory, type PseudoOption,
-  type PhononPart, type QeIssue, type QeCheck, type QeSummary, type ScfLadder, type Recipe } from "../../lib/qe";
+  type PhononPart, type QeIssue, type QeCheck, type QeSummary, type ScfLadder, type Recipe, type QeStatus, type QueueChoice, fmtQueueLoad } from "../../lib/qe";
 
 import { HubbardPanel, MagnetismPanel, PathEditor } from "./PhysicsTools";
 import { ScfPanel } from "./ScfTools";
@@ -56,6 +56,8 @@ export function QeCalculation({ project, mem, update, remember, job, views }: {
   const [loadError, setLoadError] = useState<unknown>(null);
   const [askAccess, setAskAccess] = useState(false);
   const [fromRun, setFromRun] = useState<NonNullable<DftMemory["qe"]>["from_run"]>(mem.qe?.from_run ?? null);
+  const [queuePick, setQueuePick] = useState<QueueChoice>("auto");
+  const queueChoice: QueueChoice = status.data?.queue_choice ? queuePick : "auto";   // without the limit: Automatic
 
   const change = (r: Recipe) => { setRecipe(r); setPristine(false); };
   const load = (r: Recipe, tpl: string | null, issues: QeIssue[] = [], structureFile?: DftMemory["structure_file"]) => {
@@ -80,8 +82,8 @@ export function QeCalculation({ project, mem, update, remember, job, views }: {
   const [debounced] = useDebouncedValue(recipe ? JSON.stringify(recipe) : "", 400);
   const fromKey = fromRun ? `${fromRun.job_id}:${fromRun.mode ?? "reuse"}` : "";
   const check = useQuery({
-    queryKey: ["qe-check", debounced, project.id, fromKey],
-    queryFn: () => qeCheck(JSON.parse(debounced), project.id, fromRun),
+    queryKey: ["qe-check", debounced, project.id, fromKey, queueChoice],
+    queryFn: () => qeCheck(JSON.parse(debounced), project.id, fromRun, queueChoice),
     enabled: !!debounced,
     placeholderData: (p) => p,
   });
@@ -98,8 +100,9 @@ export function QeCalculation({ project, mem, update, remember, job, views }: {
   const runNote = roleNote(useProjectAccess(), "run");     // a viewer: off, with the reason
   const run = useMutation({
     mutationFn: () => post<Job>("/jobs", { kind: QE_KIND, project_id: project.id,
-      params: fromRun && !fromOff ? { recipe, seed: mem.seed, ...fromRunParams(fromRun) }
-        : pristine && template ? { template, seed: mem.seed } : { recipe, seed: mem.seed } }),
+      params: { ...(fromRun && !fromOff ? { recipe, seed: mem.seed, ...fromRunParams(fromRun) }
+        : pristine && template ? { template, seed: mem.seed } : { recipe, seed: mem.seed }),
+        ...(queueChoice !== "auto" ? { queue: queueChoice } : {}) } }),
     onSuccess: (j) => {
       remember({ job: j.id, qe: { recipe: recipe!, template, changed: !pristine, from_run: fromOff ? null : fromRun } });
       qc.invalidateQueries({ queryKey: ["project", project.id] });
@@ -243,6 +246,7 @@ export function QeCalculation({ project, mem, update, remember, job, views }: {
                 </Group>
               </Alert>
             )}
+            {st?.queue_choice && <QueuePicker value={queuePick} onChange={setQueuePick} loads={st.queues} />}
             <ErrorBox error={run.error} />
             <Tooltip disabled={canRun || busy} label={!st?.allowed ? "Part of the Advanced plan" : noHours ? "No Quantum ESPRESSO hours left this month"
               : !check.data?.ok ? "Fix the errors of the recipe first" : ""}>
@@ -451,6 +455,22 @@ function IssueList({ issues, color }: { issues: QeIssue[]; color: string }) {
 }
 
 /** The server's checks, the recipe as YAML (editable), and the three inputs. */
+/** The Run section's Queue (1.0.1): Automatic / Main / Small, with each queue's load. Shown only when the user may
+ * choose (status.queue_choice); Small is refused by the Check when the run needs more memory than it has. */
+export function QueuePicker({ value, onChange, loads }: { value: QueueChoice; onChange: (v: QueueChoice) => void;
+  loads?: QeStatus["queues"] }) {
+  return (
+    <Group gap="sm" align="center" data-testid="qe-queue-choice">
+      <Text size="sm">Queue</Text>
+      <SegmentedControl size="xs" value={value} onChange={(v) => onChange(v as QueueChoice)} aria-label="Queue" data={[
+        { value: "auto", label: "Automatic" }, { value: "main", label: "Main" },
+        ...(loads?.small !== null ? [{ value: "small", label: "Small" }] : [])]} />
+      {loads && <Text size="xs" c="dimmed" data-testid="qe-queue-loads">Main: {fmtQueueLoad(loads.main)}
+        {loads.small ? ` · Small: ${fmtQueueLoad(loads.small)}` : ""}</Text>}
+    </Group>
+  );
+}
+
 function CheckTabs({ recipe, check, nprocs, onYaml, projectId, scfFrom, pending }: {
   recipe: Recipe; check: UseQueryResult<QeCheck>; nprocs: number; onYaml: (r: Recipe) => void; projectId?: string; scfFrom?: ScfMode | null;
   /** The recipe changed and the Check has not run on it yet (the debounce). */
@@ -515,7 +535,7 @@ function CheckTabs({ recipe, check, nprocs, onYaml, projectId, scfFrom, pending 
           {c?.ok && c.estimate && (
             <Text size="xs" data-testid="qe-size">Size: {fmtEstimate(c.estimate)}
               {c.phonons ? `; phonons: ${fmtPhononPlan(c.phonons)}` : ""}
-              {c.lane ? ` · ${c.lane.label}, ${c.lane.nprocs} process${c.lane.nprocs > 1 ? "es" : ""}${c.lane.seconds != null
+              {c.lane ? ` · ${c.lane.label}${c.lane.chosen ? " (chosen)" : ""}, ${c.lane.nprocs} process${c.lane.nprocs > 1 ? "es" : ""}${c.lane.seconds != null
                 ? ` · run time ${roughFromSeconds(c.lane.seconds)}${(c.lane.parts ?? 1) > 1 ? ` in all (${c.lane.parts} jobs)` : ""}` : ""}`
                 : time ? ` · run time ${time} on ${nprocs} process${nprocs > 1 ? "es" : ""}` : ""}.
               {" "}The Slater-Koster fit gets {c.expected_outputs?.join(", ")}.</Text>
@@ -659,6 +679,8 @@ export function QeSummaryCard({ summary, files, seed, figures, job, part, stoppe
           {" "}largest move {summary.relax.max_displacement_A.toFixed(3)} Å{summary.relax.displacements[0] ? ` (atom ${summary.relax.displacements[0].atom})` : ""}</Text>}
         <Text size="xs" c="dimmed" data-testid="qe-steps">{fmt(summary.seconds)} on {summary.nprocs} process{summary.nprocs > 1 ? "es" : ""}:
           {" "}{[...stepList, ...(other >= 0.5 ? [`start-up and reading the results ${fmt(other)}`] : [])].join(", ")}</Text>
+        {summary.queue && <Text size="xs" c="dimmed" data-testid="qe-queue">Queue: {summary.queue.label}
+          {summary.queue.chosen ? " (chosen)" : " (automatic)"}</Text>}
         {!summary.dos && (summary.pdos_files ?? 0) > 0 && <Text size="xs" c="dimmed">The zip's pdos/ files are projections along the
           k-path, not a density of states: switch "Density of states" on in the settings for one.</Text>}
         {(summary.warnings ?? []).map((w) => <Text key={w} size="xs" c="orange">{w}</Text>)}

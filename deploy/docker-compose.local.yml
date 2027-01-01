@@ -44,6 +44,7 @@ x-server: &server
     PRAYOGA_QE_SMALL_NPROCS: ${QE_SMALL_NPROCS:-4}     # the small QE worker (worker-qe-small) and which runs go there:
     PRAYOGA_QE_SMALL_MINUTES: ${QE_SMALL_MINUTES:-90}  # rough time on its processes at most this (0: none, all on worker-qe)
     PRAYOGA_QE_SMALL_MEMORY: ${QE_SMALL_MEMORY:-6g}    # and the memory it needs within the small worker's cap
+    PRAYOGA_QE_QUEUE_CHOICE: ${QE_QUEUE_CHOICE:-true}  # false: nobody chooses the queue (Run section; dft.queue_choice)
     PRAYOGA_QE_SPARE_CPUS: ${QE_SPARE_CPUS:-2}  # CPUs a QE job leaves free (fewer processes than QE_NPROCS if needed)
     PRAYOGA_QE_CPUS: ${QE_CPUS:-2}             # the QE worker's CPU share (cpus: below): Check's processes as the run's
     PRAYOGA_QE_NATX: ${QE_NATX:-256}            # the QE build's natx (atoms with a HUBBARD card; QE_LIBXC=0: 50)

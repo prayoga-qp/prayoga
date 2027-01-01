@@ -467,6 +467,70 @@ def test_short_runs_go_to_the_small_worker(qe, client, advanced, admin, monkeypa
     assert st["queue"] == {"running": 0, "queued": 3}
 
 
+def test_the_queue_can_be_chosen(qe, client, advanced, admin, monkeypatch):
+    """The Run section's Queue (1.0.1): Main / Small for a plan with dft.queue_choice (and site admins); Small refused
+    when the memory estimate is over QE_SMALL_MEMORY; a plan without it sends no choice (and one sent is refused);
+    QE_QUEUE_CHOICE=false switches it off; the run's record says the queue and whether it was chosen."""
+    from prayoga_server import config
+    from prayoga_server.api import jobs as jobs_api
+    from prayoga_server.products import dft as KQ
+    jobs_api.set_dispatcher(lambda job: None)
+    uid = client.get("/api/me", headers=advanced).json()["id"]
+    more = {"dft.max_active": 9, "platform.max_concurrent_jobs": 9}
+    client.patch(f"/api/admin/users/{uid}", headers=admin, json={"set_overrides": more})
+
+    def setting(**kw):
+        for k, v in kw.items():
+            monkeypatch.setenv(k, v)
+        config.get_settings.cache_clear()
+    pid = project(client, advanced)
+    st = client.get("/api/dft", headers=advanced).json()
+    assert st["queue_choice"] is False and st["queues"]["small"] is None      # no small worker: nothing to choose
+    setting(PRAYOGA_QE_SMALL_MINUTES="600", PRAYOGA_QE_SMALL_NPROCS="4")
+    st = client.get("/api/dft", headers=advanced).json()
+    assert st["queue_choice"] is True and st["limits"]["dft.queue_choice"]["value"] is True    # Advanced: on
+    assert st["queues"] == {"main": {"running": 0, "queued": 0}, "small": {"running": 0, "queued": 0}}
+    recipe = client.get("/api/dft/templates/hbn", headers=advanced).json()["recipe"]
+    recipe["scf"].pop("nbnd", None), recipe["bands"].pop("nbnd", None)
+    auto = submit(client, advanced, pid, {"recipe": recipe, "seed": "auto", "queue": "auto"})
+    assert auto.status_code == 201 and auto.json()["queue"] == "qe-small", auto.text       # Automatic: today's rule
+    main = submit(client, advanced, pid, {"recipe": recipe, "seed": "main", "queue": "main"})
+    assert main.status_code == 201 and main.json()["queue"] == "qe", main.text             # a short run, on Main
+    st = client.get("/api/dft", headers=advanced).json()
+    assert st["queues"] == {"main": {"running": 0, "queued": 1}, "small": {"running": 0, "queued": 1}}
+    c = client.post("/api/dft/check", headers=advanced, json={"recipe": recipe, "queue": "main"}).json()
+    assert c["lane"]["queue"] == "qe" and c["lane"]["chosen"] is True
+    setting(PRAYOGA_QE_SMALL_MINUTES="0.0001")                             # too long for Automatic's small queue:
+    small = submit(client, advanced, pid, {"recipe": recipe, "seed": "small", "queue": "small"})
+    assert small.status_code == 201 and small.json()["queue"] == "qe-small", small.text   # Small still takes it
+    setting(PRAYOGA_QE_SMALL_MEMORY="1m")                                  # the memory: refused, with the reason
+    over = submit(client, advanced, pid, {"recipe": recipe, "seed": "over", "queue": "small"})
+    assert over.status_code == 422 and "QE_SMALL_MEMORY" in over.json()["detail"], over.text
+    assert "more than the small queue's" in over.json()["detail"]
+    c = client.post("/api/dft/check", headers=advanced, json={"recipe": recipe, "queue": "small"}).json()
+    assert c["ok"] is False and any(i["code"] == "queue.small_memory" and i["level"] == "error" for i in c["issues"])
+    assert client.post("/api/dft/check", headers=advanced, json={"recipe": recipe, "queue": "main"}).json()["ok"]
+    bad = submit(client, advanced, pid, {"recipe": recipe, "seed": "bad", "queue": "fast"})
+    assert bad.status_code == 422 and "queue: one of" in bad.json()["detail"]
+    setting(PRAYOGA_QE_SMALL_MEMORY="")
+    # a plan without dft.queue_choice: no choice offered, one sent is refused (Automatic is not a choice)
+    client.patch(f"/api/admin/users/{uid}", headers=admin, json={"set_overrides": {**more, "dft.queue_choice": False}})
+    assert client.get("/api/dft", headers=advanced).json()["queue_choice"] is False
+    no = submit(client, advanced, pid, {"recipe": recipe, "seed": "no", "queue": "main"})
+    assert no.status_code in (402, 403, 422) and "dft.queue_choice" in no.text, no.text
+    ok = submit(client, advanced, pid, {"recipe": recipe, "seed": "ok", "queue": "auto"})
+    assert ok.status_code == 201, ok.text
+    c = client.post("/api/dft/check", headers=advanced, json={"recipe": recipe, "queue": "main"}).json()
+    assert c["lane"]["chosen"] is False                                    # the check ignores a choice not allowed
+    # site admins may choose; QE_QUEUE_CHOICE=false switches it off for everyone
+    assert client.get("/api/dft", headers=admin).json()["queue_choice"] is True
+    setting(PRAYOGA_QE_QUEUE_CHOICE="false")
+    assert client.get("/api/dft", headers=admin).json()["queue_choice"] is False
+    # the record
+    assert KQ.queue_record({"queue": "small"}, "qe-small") == {"queue": "qe-small", "label": "small queue", "chosen": True}
+    assert KQ.queue_record({}, None) == {"queue": "qe", "label": "main queue", "chosen": False}
+
+
 def test_example_projects_do_not_lift_the_dft_limits():
     from prayoga_server import examples as EX
     from prayoga_server.products import load_products

@@ -22,8 +22,19 @@ export interface QeStatus {
   nprocs: number;
   budget?: QeBudget;               // the user's Quantum ESPRESSO hours this month (UTC)
   queue: { running: number; queued: number };
+  /** each QE queue's load (1.0.1): small is null where the server has no small worker */
+  queues?: { main: QueueLoad; small: QueueLoad | null };
+  /** the Run section's Queue: shown only when true (plan limit dft.queue_choice, site admins, a small worker) */
+  queue_choice?: boolean;
   my_jobs: { id: string; status: string; position: number | null; project_id: string | null }[];
 }
+
+export interface QueueLoad { running: number; queued: number }
+export type QueueChoice = "auto" | "main" | "small";
+/** One queue's load, as the Run section shows it next to the Queue choice. */
+export const fmtQueueLoad = (l: QueueLoad) => `${l.running} running, ${l.queued} waiting`;
+/** The run card's queue line: the queue used, and whether it was chosen. */
+export interface QueueRecord { queue: string; label: string; chosen: boolean }
 
 /** dft.qe_hours_month: hours of the plan (or the admin's override), used and left this month. */
 export interface QeBudget { hours: number; used: number; left: number }
@@ -88,7 +99,7 @@ export interface QeCheck {
   scf_from?: { ok: boolean; job_id: string; mode: ScfMode; message?: string } | null;
 }
 
-export interface QeLane { queue: string; label: string; nprocs: number; seconds: number | null; parts: number | null }
+export interface QeLane { queue: string; label: string; nprocs: number; seconds: number | null; parts: number | null; chosen?: boolean }
 
 /** POST /dft/check "phonons": q-points after symmetry, perturbations, ph.x's rough seconds on the worker's processes,
  * the parts of whole q-points [[first, last], ...] (null: one q-point does not fit in a job). */
@@ -217,7 +228,7 @@ export interface QeSummary {
   qe_version: string | null; fermi_energy_eV: number | null; fermi_source: string | null; gap_eV: number | null;
   kpoints_path: number; bands: number; electrons: number; lsda: boolean; noncolin: boolean; spinorbit: boolean;
   seconds: number; steps: Record<string, { seconds: number; iterations?: number; bfgs_steps?: number }>; warnings: string[]; nprocs: number;
-  recipe: string | null; template: string | null; pdos_files?: number;
+  recipe: string | null; template: string | null; pdos_files?: number; queue?: QueueRecord;
   gap_direct?: boolean | null; total_magnetization?: number | null; absolute_magnetization?: number | null; site_moments?: number[] | null;
   hubbard_moments?: { definition: string; projector: string;
     atoms: { atom: number; label?: string; up: number; down: number; total: number; moment: number }[] } | null;
@@ -376,9 +387,10 @@ export function useQeStatus() {
   return useQuery({ queryKey: ["qe-status"], queryFn: () => get<QeStatus>("/dft"), staleTime: 30_000 });
 }
 export const qeTemplate = (id: string) => get<{ id: string; recipe: Recipe; yaml: string }>(`/dft/templates/${id}`);
-export const qeCheck = (recipe: Recipe, projectId?: string, fromRun?: { job_id: string; mode?: ScfMode } | null) =>
+export const qeCheck = (recipe: Recipe, projectId?: string, fromRun?: { job_id: string; mode?: ScfMode } | null,
+  queue: QueueChoice = "auto") =>
   post<QeCheck>("/dft/check", { recipe, ...(projectId ? { project_id: projectId } : {}),
-    ...(fromRun ? { from_run: fromRun.job_id, scf: fromRun.mode ?? "reuse" } : {}) });
+    ...(fromRun ? { from_run: fromRun.job_id, scf: fromRun.mode ?? "reuse" } : {}), ...(queue !== "auto" ? { queue } : {}) });
 export const qeProtocol = (recipe: Recipe, protocol: ProtocolId, library: string | null) =>
   post<{ recipe: Recipe; yaml: string; notes: string[] }>("/dft/protocol", { recipe, protocol, library });
 export const projectPseudos = (projectId: string) => get<UserPseudo[]>(`/dft/projects/${projectId}/pseudos`);

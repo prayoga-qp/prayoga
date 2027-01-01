@@ -65,7 +65,10 @@ bands along the path.
 ## 3 Run and results
 
 **Run Quantum ESPRESSO**: the job waits in the queue (Quantum ESPRESSO runs one job at a time per worker; short runs
-may go to a second, smaller worker), then shows each step's progress. The results:
+may go to a second, smaller worker), then shows each step's progress. **Queue** (1.0.1, where the server has a small
+worker and your plan allows it, `dft.queue_choice`): Automatic (the default: the small queue for a short run), Main or
+Small, with each queue's running and waiting jobs next to it. Small is refused when the run needs more memory than the
+small queue has, and says so. The run card says which queue the run used and whether you chose it. The results:
 
 | Tab | Shows |
 | --- | --- |

@@ -73,6 +73,12 @@ register(
               0, {"base": 0, "advanced": 24}, unit="supercells",
               help="The most displaced supercells (SCFs) of one finite-displacement phonon run; they run as parts of "
                    "whole supercells, one job after another, when they do not fit in one job."),
+    LimitSpec("dft.queue_choice", "DFT: choose the queue (main or small)", "bool", False,
+              {"base": False, "advanced": True},
+              help="The Run section's Queue choice: Automatic (the small queue for a short run, QE_SMALL_MINUTES), "
+                   "Main or Small. Without it the choice is not shown and Automatic applies. Site admins have it too; "
+                   "QE_QUEUE_CHOICE=false switches it off for everyone. Small is refused when the run's memory "
+                   "estimate is over QE_SMALL_MEMORY; no choice changes any other limit."),
     LimitSpec("dft.density_retention_days", "DFT: charge densities kept for", "int", 30,
               {"base": 30, "advanced": 30}, unit="days",
               help="Each run keeps its charge density (pw.x's save folder without the wavefunctions, a few MB), so "
@@ -220,6 +226,13 @@ def prepare_qe(db, user, project, params: dict) -> dict:
     is replaced."""
     params = {k: v for k, v in params.items() if k not in ("pseudo_files", "_user_pseudo_paths", "scf_from",
                                                            "phonon_part", "magnetic")}
+    if params.get("queue") == "auto":
+        params.pop("queue")
+    if params.get("queue") is not None and not params.get("phonon_continue"):   # Main / Small: who may choose
+        from ..entitlements import LimitError, user_limits
+        if not queue_choice_allowed(user, user_limits(user)):
+            raise LimitError("Choosing the queue is not included in your plan (or not offered on this server): "
+                             "leave Queue on Automatic.", "dft.queue_choice", False, True)
     if params.get("phonon_continue"):                  # the next part of a phonon run: that run's recipe and settings
         earlier, part = phonon_continuation(db, user, str(params["phonon_continue"]))
         params = {**{k: v for k, v in earlier.items() if k in CHAIN_KEYS}, "phonon_continue": str(params["phonon_continue"]),
@@ -253,7 +266,7 @@ def prepare_qe(db, user, project, params: dict) -> dict:
 
 
 # == phonons (P3): the size, the parts of a long q-mesh, the chain of jobs ==========================================
-CHAIN_KEYS = ("recipe", "template", "seed", "from_run", "scf", "magnetic")   # what the next part of a phonon run keeps
+CHAIN_KEYS = ("recipe", "template", "seed", "from_run", "scf", "magnetic", "queue")   # what the next part of a phonon run keeps
 EVIDENCE_RUNS = 50                                     # the newest finished runs of a project looked at
 
 
@@ -778,7 +791,7 @@ def check_qe(params: dict, limits: dict) -> dict:
     if not isinstance(params, dict):
         raise ValueError("params must be an object")
     unknown = set(params) - {"recipe", "template", "seed", "pseudo_files", "_user_pseudo_paths", "from_run", "scf_from",
-                             "scf", "phonon_continue", "phonon_part", "magnetic"}
+                             "scf", "phonon_continue", "phonon_part", "magnetic", "queue"}
     if unknown:
         raise ValueError(f"unknown field(s): {', '.join(sorted(unknown))}")
     recipe, template = load_request_recipe(params)
@@ -794,7 +807,13 @@ def check_qe(params: dict, limits: dict) -> dict:
            "code": "qe"}
     reuse = bool(params.get("from_run")) and params.get("scf") != "continue"
     ev = params.get("magnetic") if isinstance(params.get("magnetic"), dict) else None   # prepare_qe's
-    lane = qe_lane(recipe, lib, limits, scf_reuse=reuse, evidence=ev) if Q.normalize(recipe)[0].get("phonons") else None
+    forced = chosen_queue(params)                      # the Run section's Queue (prepare_qe checked who may choose)
+    lane = qe_lane(recipe, lib, limits, scf_reuse=reuse, evidence=ev, queue=forced) \
+        if forced or Q.normalize(recipe)[0].get("phonons") else None
+    if lane is not None and lane.get("refused"):
+        raise ValueError(lane["refused"][0].upper() + lane["refused"][1:])
+    if forced:
+        out["queue"] = params["queue"]
     plan = lane["phonons"] if lane else None
     if plan is None and (params.get("phonon_continue") or params.get("phonon_part")):
         raise ValueError("phonon_continue: this recipe has no phonons")
@@ -853,16 +872,46 @@ def _active_query(db):
 
 
 LANES = {QE_SMALL_QUEUE: "small queue", QE_QUEUE: "main queue"}
+QUEUE_CHOICES = {"auto": None, "main": QE_QUEUE, "small": QE_SMALL_QUEUE}   # the Run section's Queue (params "queue")
 
 
-def qe_lane(recipe: dict, lib, limits: dict, *, scf_reuse: bool = False, evidence: Optional[dict] = None) -> dict:
+def queue_choice_allowed(user, limits: dict) -> bool:
+    """Whether the user may choose the queue: a small QE worker runs here (QE_SMALL_MINUTES > 0), the site allows it
+    (QE_QUEUE_CHOICE) and the plan has dft.queue_choice, or the user is a site admin."""
+    from ..config import get_settings
+    s = get_settings()
+    if not s.qe_queue_choice or s.qe_small_minutes <= 0:
+        return False
+    return bool(limits.get("dft.queue_choice")) or bool(getattr(user, "is_admin", False))
+
+
+def chosen_queue(params: dict) -> Optional[str]:
+    """The queue the request chose ("qe" / "qe-small"), or None for Automatic. ValueError for an unknown choice."""
+    c = params.get("queue")
+    if c is None:
+        return None
+    if c not in QUEUE_CHOICES:
+        raise ValueError(f"queue: one of {', '.join(QUEUE_CHOICES)}")
+    return QUEUE_CHOICES[c]
+
+
+def queue_record(params: dict, queue: Optional[str]) -> dict:
+    """The run card's line: the queue the run went to and whether it was chosen."""
+    q = queue if queue in LANES else QE_QUEUE
+    return {"queue": q, "label": LANES[q], "chosen": params.get("queue") in ("main", "small")}
+
+
+def qe_lane(recipe: dict, lib, limits: dict, *, scf_reuse: bool = False, evidence: Optional[dict] = None,
+            queue: Optional[str] = None) -> dict:
     """Where a run goes and what it gets, as route_qe sends it: {"queue": "qe-small" | "qe", "label": "small queue" |
     "main queue", "nprocs", "seconds" (rough, the whole run - every part of a phonon run), "phonons" (phonon_plan on
     that lane's processes, or None)}. The small worker (qe_small_minutes > 0) takes a run whose rough time on its
     qe_small_nprocs processes is at most qe_small_minutes - for a phonon run in parts, every part (each with its own
     SCF and its share of ph.x) - and whose memory fits its cap; everything else goes to the main worker
     (qe_processes: QE_NPROCS within QE_CPUS). ``scf_reuse``: a run from an earlier SCF's density as it is (no SCF).
-    ``evidence``: magnetic_evidence for the phonons' time."""
+    ``evidence``: magnetic_evidence for the phonons' time. ``queue``: a queue the user chose (the Run section's Queue):
+    that lane, whatever the time; the small queue with "refused" (the reason) when the memory estimate is over
+    QE_SMALL_MEMORY."""
     from ..config import get_settings, qe_processes
     s = get_settings()
     Q = _Q()
@@ -900,6 +949,8 @@ def qe_lane(recipe: dict, lib, limits: dict, *, scf_reuse: bool = False, evidenc
         return {"queue": queue, "label": LANES[queue], "nprocs": n, "seconds": round(total, 1) if total else None,
                 "longest_job_s": max(per_part) if per_part else total, "parts": parts, "phonons": plan}
 
+    if queue == QE_QUEUE or (queue == QE_SMALL_QUEUE and s.qe_small_minutes <= 0):
+        return on(qe_processes(s)[0], QE_QUEUE)
     if s.qe_small_minutes > 0:
         n = max(1, int(s.qe_small_nprocs))
         small = on(n, QE_SMALL_QUEUE)
@@ -910,13 +961,21 @@ def qe_lane(recipe: dict, lib, limits: dict, *, scf_reuse: bool = False, evidenc
         # margin of 1.2; without the parts (an old estimate) the per-process estimate x processes x 1.5
         cap = _memory_mb(s.qe_small_memory)
         need = Q.memory_need(est, n) if est else None
+        need_mb = None
         if cap and need and need["total_mb"] * 1.2 > cap:
-            fits = False
+            fits, need_mb = False, need["total_mb"]
         if cap and not need and est.get("memory_mb") and est["memory_mb"] * n * 1.5 > cap:
-            fits = False
+            fits, need_mb = False, est["memory_mb"] * n
         fd_mem = (small["phonons"] or {}).get("memory_mb") if (small["phonons"] or {}).get("method") == \
             "finite_displacement" else None
         fd_over = bool(cap and fd_mem and fd_mem * 1.2 > cap)     # the displaced supercells' SCF (finite displacements)
+        if queue == QE_SMALL_QUEUE:                    # chosen: the small queue unless its memory is too small
+            if need_mb or fd_over:
+                mb = fd_mem if fd_over else need_mb
+                small["refused"] = (f"the small queue cannot take this run: it needs about {mb / 1024:.1f} GB "
+                                    f"(with a margin of 1.2), more than the small queue's {cap / 1024:.1f} GB "
+                                    "(QE_SMALL_MEMORY). Choose Main or Automatic.")
+            return small
         if fits and not fd_over:
             return small
         main = on(qe_processes(s)[0], QE_QUEUE)
@@ -928,10 +987,12 @@ def qe_lane(recipe: dict, lib, limits: dict, *, scf_reuse: bool = False, evidenc
 
 def route_qe(params: dict) -> Optional[str]:
     """"qe-small" for a run the small worker takes (qe_lane), else None (the main QE worker). The parts of a phonon
-    run all go where the first went (its phonon_part keeps the queue). A rough estimate (within about a factor 1.5):
+    run all go where the first went (its phonon_part keeps the queue); a queue the user chose (check_qe's "queue")
+    is kept. A rough estimate (within about a factor 1.5):
     a run sent to the small worker that turns out longer still finishes, only more slowly."""
     from ..config import get_settings
-    lane = (params.get("phonon_part") or {}).get("queue") or params.get("phonon_lane")
+    lane = (params.get("phonon_part") or {}).get("queue") or params.get("phonon_lane") or QUEUE_CHOICES.get(
+        params.get("queue"))                           # phonons' lane, else the queue the user chose
     if lane in (QE_SMALL_QUEUE, QE_QUEUE):            # phonons: the lane check_qe chose with the plan's time limit
         return QE_SMALL_QUEUE if lane == QE_SMALL_QUEUE and get_settings().qe_small_minutes > 0 else None
     if get_settings().qe_small_minutes <= 0:
@@ -1025,6 +1086,18 @@ def queue_position(db, job) -> Optional[int]:
 def queue_status(db) -> dict:
     q = _active_query(db)
     return {"running": q.filter_by(status="running").count(), "queued": q.filter_by(status="queued").count()}
+
+
+def queue_loads(db) -> dict:
+    """Each QE queue's load for the Run section's Queue: {"main": {"running", "queued"}, "small": {...} or None (no
+    small worker here)}."""
+    from ..config import get_settings
+    from ..models import ACTIVE_JOB_STATUSES, Job
+
+    def one(queue: str) -> dict:
+        q = db.query(Job).filter(Job.queue == queue, Job.status.in_(ACTIVE_JOB_STATUSES))
+        return {"running": q.filter_by(status="running").count(), "queued": q.filter_by(status="queued").count()}
+    return {"main": one(QE_QUEUE), "small": one(QE_SMALL_QUEUE) if get_settings().qe_small_minutes > 0 else None}
 
 
 # == the job =====================================================================================================
@@ -1176,7 +1249,7 @@ def save_phonon_part(ctx, params: dict, recipe: dict, seed: str, res, fd: bool =
     fid = ctx.save_file(seed + PH_PART_FILE.format(index=pp["index"]), res.files[R.PH_DYN_ZIP], "application/zip")
     summary = res.summary
     qe = {k: summary.get(k) for k in SUMMARY_KEYS}
-    qe.update(recipe=recipe.get("name"), template=params.get("template"))
+    qe.update(recipe=recipe.get("name"), template=params.get("template"), queue=queue_record(params, route_qe(params)))
     n = len(pp["parts"])
     ctx.progress(1.0, f"part {pp['index']} of {n} done: the next part is queued", force=True)
     return {"seed": seed, "code": "qe", "qe": qe, "qe_files": {"qe_ph_dyn.zip": fid},
@@ -1498,6 +1571,7 @@ def save_and_read(ctx, params: dict, recipe: dict, seed: str, files: dict, summa
     out["qe"]["recipe"] = recipe.get("name")
     out["qe"]["template"] = params.get("template")
     out["qe"]["pdos_files"] = pdos_files
+    out["qe"]["queue"] = queue_record(params, route_qe(params))
     if summary.get("density_prefix"):
         out["qe"]["density_prefix"] = summary["density_prefix"]
     if relaxed:                                    # the run's structure for its views; "continue from it"

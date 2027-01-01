@@ -120,6 +120,7 @@ bands:
 | `spin_texture` | the spin texture of the bands (`spin: soc` or `noncollinear`; below), or `true` | none |
 | `phonons` | phonons after the SCF - by DFPT (ph.x, q2r.x, matdyn.x) or by finite displacements (phonopy; below) -, or `true` for the defaults | none |
 | `starting_charge` | `auto`: a species whose pseudopotential file's atomic density holds more or less charge than its valence (by more than 1e-3) starts from its own valence (pw.x's `starting_charge`, set per species); `off` leaves it to pw.x, which scales the total (in a cell that mixes materials that puts electrons on the wrong side) | `auto` |
+| `convergence` | the SCF convergence ladder: accept a looser level when the SCF reaches a noise floor (below) | none (the SCF must reach conv_thr) |
 | `defect` | what the defect builder made (informative; not read by pw.x) | none |
 | `surface` | what the surface builder made (informative; a slab also gets the work function from pp.x) | none |
 | `extra` | expert pw.x keywords from an allowed list (below) | none |
@@ -181,6 +182,28 @@ bands:
 | `kspacing` | Å⁻¹ (2π included) when `kmesh` is left out; 1 along a vacuum direction | 0.2 |
 | `nbnd` | bands of the SCF run | pw.x's |
 | `conv_thr`, `diago_full_acc` | override `electrons` for the SCF only | |
+
+**The convergence ladder** (`convergence`): for SCFs that fall quickly and then sit on a noise floor above conv_thr -
+spin-orbit runs of magnetic metals, for instance (such runs went below 1e-6 Ry by iteration ~20, then stayed between
+1e-8 and 1e-6 Ry for 280 iterations, 4-10 h each). pw.x runs with `electron_maxstep =
+max_iterations` and `scf_must_converge = .false.`; when the best accuracy of the last `stall.iterations` iterations
+is not `stall.factor` times better than the best before them, the run stops pw.x (its soft exit) and accepts the
+tightest `accept` level that the median estimated accuracy over the stalled window (`stall.iterations` iterations)
+meets - when pw.x reaches max_iterations instead, over the last 50. The run then succeeds with a warning naming the reached and target levels, and the bands,
+projections and DOS run from that density; with no level met it fails as before, and keeps its density (`Continue`
+from it). Not for relaxations or phonons. The run card shows the energy as **mean ± std over the tail** (the stalled
+window, or the last 50 iterations) and its **spread** over the last 20 iterations - the run's energy uncertainty,
+which in such runs is far larger than the estimated accuracy suggests (0.1-0.3 meV against ~1 µeV): compare it with
+the energy differences you need (two runs' tail means gave a magnetic anisotropy energy, ~0.7 meV). For an SCF that converges
+by itself, the run keeps the mean, std and spread only over the iterations below the loosest accept level, and only
+when there are at least 10 of them (else it leaves them out): its first iterations are not a noise floor.
+
+<!-- fields: qe.convergence -->
+| `convergence.` | Meaning | Default |
+| --- | --- | --- |
+| `max_iterations` | pw.x's electron_maxstep (10-2000) | 300 |
+| `accept` | levels in Ry, looser than conv_thr and at most 1e-4 (a warning above 1e-6), e.g. `[1e-8, 1e-7, 1e-6]` | required |
+| `stall` | `{iterations, factor}`: stop when the best of the last `iterations` accuracies is not `factor` times better than the best before them | `{iterations: 40, factor: 10}` |
 
 <!-- fields: qe.bands -->
 | `bands.` | Meaning | Default |

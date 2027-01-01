@@ -234,7 +234,8 @@ describe("DFT module: number fields", () => {
   it("SCF conv_thr typed as 1e-12 reaches the job as 1e-12", SLOW_TEST, async () => {
     const { calls } = setup(true);
     await chooseHbn();
-    const field = screen.getByRole("textbox", { name: "SCF conv_thr" }) as HTMLInputElement;
+    await userEvent.click(await screen.findByRole("tab", { name: "SCF" }, SLOW));          // the SCF tab (1.0.1)
+    const field = screen.getByRole("textbox", { name: /^conv_thr/ }) as HTMLInputElement;
     await userEvent.clear(field);
     await userEvent.type(field, "1e-12");
     expect(field.value).toBe("1e-12");
@@ -244,5 +245,138 @@ describe("DFT module: number fields", () => {
     await userEvent.click(run);
     await waitFor(() => expect(calls.some((c) => c.path === "/jobs")).toBe(true), SLOW);
     expect(calls.find((c) => c.path === "/jobs")!.body.params.recipe.electrons.conv_thr).toBe(1e-12);
+  });
+});
+
+describe("QE run summary: the SCF convergence ladder", () => {
+  it("shows the accepted level against the target and the energy as mean ± std with its spread", async () => {
+    const { QeSummaryCard } = await import("./QeCalculation");
+    const summary: any = { qe_version: "7.5", kpoints_path: 100, bands: 40, electrons: 30, seconds: 3600, nprocs: 8, steps: {},
+      scf_convergence: { target_Ry: 1e-9, accepted_Ry: 1e-6, median_Ry: 2.0e-7, median_iterations: 40, iterations: 58, stopped: "stall",
+        energy_eV: -8331.4205, spread_meV: 0.217, mean_eV: -8331.42039, std_meV: 0.0884, tail_iterations: 40 } };
+    render(<MantineProvider><QueryClientProvider client={new QueryClient()}>
+      <QeSummaryCard summary={summary} files={{}} seed="toy" /></QueryClientProvider></MantineProvider>);
+    const t = screen.getByTestId("qe-scf-ladder").textContent ?? "";
+    expect(t).toContain("SCF accepted at 1.00e-6 Ry (target 1.00e-9 Ry): stalled after 58 iterations, median accuracy of the last 40 2.00e-7 Ry");
+    expect(screen.getByTestId("qe-scf-energy").textContent)
+      .toBe("Energy -8331.420390 eV ± 0.088 meV (mean ± std over 40 iterations) · spread 0.217 meV over the last 20");
+  });
+  it("says nothing more for an SCF that converged by itself", async () => {
+    const { QeSummaryCard } = await import("./QeCalculation");
+    const summary: any = { qe_version: "7.5", seconds: 60, nprocs: 4, steps: {},
+      scf_convergence: { target_Ry: 1e-9, accepted_Ry: 1e-9, iterations: 24, stopped: "converged" } };
+    render(<MantineProvider><QueryClientProvider client={new QueryClient()}>
+      <QeSummaryCard summary={summary} files={{}} seed="si" /></QueryClientProvider></MantineProvider>);
+    expect(screen.queryByTestId("qe-scf-ladder")).toBeNull();
+  });
+});
+
+describe("DFT module: a recipe pasted while continuing an SCF (L5 02, 27 Dec)", () => {
+  const FROM = { job_id: "j0", seed: "first", converged: false, accuracy_Ry: 1e-6 };
+  /** The page with "From this SCF -> Continue its SCF", a server whose /dft/parse returns ``pasted`` and whose check
+   * says the recipe matches run j0 only while its structure is hBN's. */
+  function continuing(pasted: typeof RECIPE) {
+    const calls: { method: string; path: string; body: any }[] = [];
+    const base = server(true, calls);
+    const json = (d: unknown) => new Response(JSON.stringify(d), { status: 200, headers: { "Content-Type": "application/json" } });
+    vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+      const path = url.replace(/^\/api/, "");
+      const body = init?.body ? JSON.parse(String(init.body)) : undefined;
+      if (path === "/dft/parse") {
+        calls.push({ method: "POST", path, body });
+        return json({ recipe: pasted, yaml: "pasted\n" });
+      }
+      if (path === "/dft/check" && body?.from_run) {
+        const r = await (await base(url, init)).json();
+        calls.pop();
+        calls.push({ method: "POST", path, body });
+        const same = JSON.stringify(body.recipe.structure) === JSON.stringify(RECIPE.structure);
+        return json({ ...r, scf_from: same ? { ok: true, job_id: body.from_run, mode: body.scf }
+          : { ok: false, job_id: body.from_run, mode: body.scf, message: "This recipe's SCF differs from run j0 (structure.atoms[1])" } });
+      }
+      return base(url, init);
+    }));
+    const project = { id: "p1", name: "hBN", product: "dft", settings: {}, files: [], jobs: [] } as unknown as ProjectDetail;
+    render(<MantineProvider><QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <QeCalculation project={project} mem={{ seed: "first_2", qe: { recipe: RECIPE, template: null, changed: true,
+        from_run: { ...FROM, mode: "continue" } } }} update={vi.fn()} remember={vi.fn()} job={undefined} views={null} />
+    </QueryClientProvider></MantineProvider>);
+    return calls;
+  }
+  async function paste(text: string, calls: { path: string }[]) {
+    await screen.findByTestId("qe-from-scf", {}, SLOW);
+    await userEvent.click(screen.getByRole("tab", { name: "Recipe (YAML)" }));
+    const area = screen.getByRole("textbox", { name: "Recipe (YAML)" });
+    await userEvent.clear(area);
+    await userEvent.click(area);
+    await userEvent.paste(text);
+    await waitFor(() => expect(calls.some((c) => c.path === "/dft/parse")).toBe(true), SLOW);
+  }
+
+  it("a settings-only change keeps continuing: the check is asked with from_run, the job continues run j0", SLOW_TEST, async () => {
+    const calls = continuing({ ...RECIPE, electrons: { ...RECIPE.electrons, mixing_beta: 0.1 } });
+    await paste("electrons: {mixing_beta: 0.1}\n", calls);
+    await waitFor(() => expect(calls.some((c) => c.path === "/dft/check" && c.body.recipe.electrons.mixing_beta === 0.1
+      && c.body.from_run === "j0" && c.body.scf === "continue")).toBe(true), SLOW);
+    expect(screen.getByTestId("qe-from-scf")).toHaveTextContent("runs again, starting from its charge density");
+    expect(screen.queryByTestId("qe-from-scf-off")).toBeNull();
+    const run = screen.getByTestId("qe-run");
+    await waitFor(() => expect(run).toBeEnabled(), SLOW);
+    await userEvent.click(run);
+    await waitFor(() => expect(calls.some((c) => c.path === "/jobs")).toBe(true), SLOW);
+    const sent = calls.find((c) => c.path === "/jobs")!.body.params;
+    expect(sent).toMatchObject({ from_run: "j0", scf: "continue" });
+    expect(sent.recipe.electrons.mixing_beta).toBe(0.1);
+  });
+
+  it("a change in the SCF tab keeps continuing (settings only)", SLOW_TEST, async () => {
+    const calls = continuing(RECIPE);
+    await screen.findByTestId("qe-from-scf", {}, SLOW);
+    await userEvent.click(screen.getByRole("tab", { name: "SCF" }));
+    await userEvent.click(screen.getByTestId("scf-preset-magnetic"));
+    await waitFor(() => expect(calls.some((c) => c.path === "/dft/check" && c.body.from_run === "j0"
+      && c.body.recipe.electrons.mixing_beta === 0.1)).toBe(true), SLOW);
+    expect(screen.queryByTestId("qe-from-scf-off")).toBeNull();
+    const run = screen.getByTestId("qe-run");
+    await waitFor(() => expect(run).toBeEnabled(), SLOW);
+    await userEvent.click(run);
+    await waitFor(() => expect(calls.some((c) => c.path === "/jobs")).toBe(true), SLOW);
+    const sent = calls.find((c) => c.path === "/jobs")!.body.params;
+    expect(sent).toMatchObject({ from_run: "j0", scf: "continue" });
+    expect(sent.recipe).toMatchObject({ electrons: { mixing_beta: 0.1 }, extra: { electrons: { mixing_ndim: 12 } },
+      convergence: { accept: [1e-8, 1e-7, 1e-6] } });
+  });
+
+  it("the SCF tab and the YAML tab are one recipe: a pasted mixing shows in the SCF tab", SLOW_TEST, async () => {
+    const calls = continuing({ ...RECIPE, electrons: { ...RECIPE.electrons, mixing_beta: 0.2 },
+      extra: { electrons: { mixing_mode: "local-TF", diagonalization: "cg" } }, convergence: { accept: [1e-7, 1e-6], max_iterations: 150 } } as typeof RECIPE);
+    await paste("electrons: {mixing_beta: 0.2}\n", calls);
+    await waitFor(() => expect(calls.some((c) => c.path === "/dft/check" && c.body.recipe.extra?.electrons?.mixing_mode === "local-TF")).toBe(true), SLOW);
+    await userEvent.click(screen.getByRole("tab", { name: /^SCF/ }));
+    const tab = await screen.findByTestId("scf-tab", {}, SLOW);
+    expect((within(tab).getByRole("textbox", { name: /^mixing_beta/ }) as HTMLInputElement).value).toBe("0.2");
+    expect(within(screen.getByTestId("scf-mixing-mode")).getByRole("radio", { name: "local-TF" })).toBeChecked();
+    expect(within(screen.getByTestId("scf-diagonalization")).getByRole("radio", { name: "cg" })).toBeChecked();
+    expect(screen.getByTestId("scf-ladder")).toBeChecked();
+    expect((screen.getByTestId("scf-ladder-accept") as HTMLInputElement).value).toBe("1e-7, 1e-6");
+    expect((within(tab).getByRole("textbox", { name: /^max_iterations/ }) as HTMLInputElement).value).toBe("150");
+    expect(screen.getByTestId("qe-from-scf")).toHaveTextContent("runs again");
+  });
+
+  it("another structure: says so plainly - continuing is off, the run has its own SCF", SLOW_TEST, async () => {
+    const moved = { ...RECIPE, structure: { ...RECIPE.structure, atoms: [RECIPE.structure.atoms[0], ["N", 0.7, 0.3, 0]] } };
+    const calls = continuing(moved as typeof RECIPE);
+    await paste("structure: ...\n", calls);
+    const off = await screen.findByTestId("qe-from-scf-off", {}, SLOW);
+    expect(off).toHaveTextContent("This recipe no longer matches run first; continuing is off");
+    expect(off).toHaveTextContent("structure.atoms[1]");
+    expect(screen.getByTestId("qe-from-scf")).toBeInTheDocument();          // the link is shown, not silently gone
+    const run = screen.getByTestId("qe-run");
+    await waitFor(() => expect(run).toBeEnabled(), SLOW);
+    await userEvent.click(run);
+    await waitFor(() => expect(calls.some((c) => c.path === "/jobs")).toBe(true), SLOW);
+    const sent = calls.find((c) => c.path === "/jobs")!.body.params;
+    expect("from_run" in sent).toBe(false);
+    expect("scf" in sent).toBe(false);
   });
 });

@@ -66,7 +66,7 @@ def full_qe():
 
 def test_every_table_is_found():
     want = {"qe", "qe.structure", "qe.structure.lattice", "qe.species", "qe.hubbard", "qe.occupations",
-            "qe.electrons", "qe.scf", "qe.bands", "qe.projwfc", "qe.dos", "qe.spin_texture", "qe.spin_texture.map",
+            "qe.electrons", "qe.scf", "qe.convergence", "qe.bands", "qe.projwfc", "qe.dos", "qe.spin_texture", "qe.spin_texture.map",
             "qe.relax", "qe.relax.cell", "qe.phonons", "qe.extra", "wannier", "wannier.source", "wannier.windows", "wannier.scdm",
             "wannier.postw90", "wannier.extra", "properties", "properties.source", "properties.calculation",
             "properties.check", "properties.calculators", "skfitter", "skfitter.source", "skfitter.model",
@@ -127,6 +127,7 @@ def test_wannier_recipe_fields():
     assert re.search(r'for key in \("outer", "frozen"\)', src) and 'win.get("projectability")' in src
     m = re.search(r"set\(scdm\) - \{([^}]*)\}", src)
     assert first_column(TABLES["wannier.scdm"]) == set(re.findall(r'"([^"]+)"', m.group(1)))
+    assert first_column(TABLES["qe.convergence"]) == set(Q.LADDER_KEYS)
     assert first_column(TABLES["wannier.postw90"]) == set(W.POSTW90_FLAGS)
     assert names(TABLES["wannier.extra"][0][1]) == set(W.EXTRA_KEYWORDS)
     assert set(W.DEFAULTS["iterations"]) == {"disentangle", "localise"}             # named in the top table

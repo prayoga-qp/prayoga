@@ -83,6 +83,9 @@ export interface QeCheck {
   /** Where the run goes, as the dispatcher sends it: the small or the main QE worker, its processes, the rough time
    * of the whole run (every part of a phonon run in parts). */
   lane?: QeLane | null;
+  /** With from_run: does the recipe (as edited - the form, the YAML tab, a file) still match that run's SCF? The same
+   * test the run makes; message: why not. */
+  scf_from?: { ok: boolean; job_id: string; mode: ScfMode; message?: string } | null;
 }
 
 export interface QeLane { queue: string; label: string; nprocs: number; seconds: number | null; parts: number | null }
@@ -222,6 +225,16 @@ export interface QeSummary {
   dos?: { points: number; emin_eV: number; emax_eV: number; spin: boolean; projections: string[]; kmesh: number[]; degauss_Ry: number } | null;
   relax?: RelaxSummary | null;
   phonons?: PhononSummary | null;
+  scf_convergence?: ScfLadder | null;
+}
+
+/** The SCF convergence ladder's record (recipe field convergence): the level accepted and the energy over the tail. */
+export interface ScfLadder {
+  target_Ry: number; accepted_Ry: number | null; median_Ry?: number | null;
+  /** the iterations the median is taken over: the stalled window, or the last 50 at max_iterations */
+  median_iterations?: number; iterations: number;
+  stopped: "converged" | "stall" | "max_iterations"; energy_eV?: number; spread_meV?: number; mean_eV?: number;
+  std_meV?: number; tail_iterations?: number; finishing_pass?: { seconds: number; returncode: number };
 }
 
 /** The relaxation of a run (recipe field relax; pw.x 'relax' before the SCF). */
@@ -363,8 +376,9 @@ export function useQeStatus() {
   return useQuery({ queryKey: ["qe-status"], queryFn: () => get<QeStatus>("/dft"), staleTime: 30_000 });
 }
 export const qeTemplate = (id: string) => get<{ id: string; recipe: Recipe; yaml: string }>(`/dft/templates/${id}`);
-export const qeCheck = (recipe: Recipe, projectId?: string) =>
-  post<QeCheck>("/dft/check", projectId ? { recipe, project_id: projectId } : { recipe });
+export const qeCheck = (recipe: Recipe, projectId?: string, fromRun?: { job_id: string; mode?: ScfMode } | null) =>
+  post<QeCheck>("/dft/check", { recipe, ...(projectId ? { project_id: projectId } : {}),
+    ...(fromRun ? { from_run: fromRun.job_id, scf: fromRun.mode ?? "reuse" } : {}) });
 export const qeProtocol = (recipe: Recipe, protocol: ProtocolId, library: string | null) =>
   post<{ recipe: Recipe; yaml: string; notes: string[] }>("/dft/protocol", { recipe, protocol, library });
 export const projectPseudos = (projectId: string) => get<UserPseudo[]>(`/dft/projects/${projectId}/pseudos`);

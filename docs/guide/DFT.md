@@ -82,6 +82,27 @@ ESPRESSO. For silicon: **0.575 eV, indirect** - the valence band top at Γ, the 
 the way to X. (PBE gives about half the measured 1.17 eV: the band-gap problem of semi-local functionals, not an
 error of the run.)
 
+**An SCF that will not reach conv_thr.** Some SCFs fall fast and then sit on a noise floor above conv_thr - spin-orbit
+runs of magnetic metals, for instance (below 1e-6 Ry by iteration ~20, then between 1e-8 and 1e-6 Ry for 280
+iterations, 4-10 hours each). The recipe's `convergence` field (recipe formats: "The
+convergence ladder") lists looser levels to accept, e.g. `{accept: [1e-8, 1e-7, 1e-6]}`: when the SCF stops improving
+(by default: not 10 x better in 40 iterations) the run stops pw.x and accepts the tightest level the median accuracy
+over those 40 iterations meets. The run succeeds with a warning, the card says **SCF accepted at 1.00e-6 Ry (target
+1.00e-9 Ry)**
+and gives the energy as **mean ± std over the tail** with its **spread** - the run's energy uncertainty. Use the tail
+mean, not the last energy, for energy differences, and compare the std with the difference you need. A run that meets
+no level fails as before and keeps its density: **Continue** its SCF with other settings (a smaller mixing_beta, more
+smearing).
+
+**The SCF tab** of the recipe holds the SCF's settings: conv_thr; the mixing (mixing_beta - lower, 0.1-0.2, for
+magnets and spin-orbit runs -, mixing_mode - local-TF for slabs, interfaces and junctions -, mixing_ndim); the
+diagonalisation (david, cg, ppcg); and the convergence ladder (off by default: an accepted run stops above conv_thr).
+Presets fill them in: **Default** (pw.x's own), **Magnetic / spin-orbit** (beta 0.1, ndim 12, the ladder at 1e-8 /
+1e-7 / 1e-6 Ry) and **Slab / interface** (local-TF, beta 0.2). The tab and the YAML tab edit the same recipe. After
+**From this SCF**, changes there (or settings-only edits in the YAML tab) keep the run linked; a recipe whose
+structure, pseudopotentials, cutoffs, spin, U or occupations no longer match that run says so - "this recipe no longer
+matches run …; continuing is off" - and then runs with its own SCF.
+
 **Download data (.zip)** holds every file the run made - the inputs, outputs, recipe, the bands and projections, the
 DOS, the charge density, the phonons with ph.x's matrices and force constants and matdyn.x's `<seed>.freq` /
 `.freq.gp`, SKFitter's read of the bands (`_dft_cache.npz`) - and the **provenance** record (programs, versions, the files with their checksums, what to cite);

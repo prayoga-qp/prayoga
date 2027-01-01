@@ -105,6 +105,8 @@ class RecipeIn(BaseModel):
     recipe: Optional[dict] = None
     template: Optional[str] = None
     project_id: Optional[str] = None            # check: with the project's own UPF files
+    from_run: Optional[str] = None              # check: a run from that run's SCF - does the recipe still match it?
+    scf: Optional[str] = None                   # with from_run: "reuse" (default) or "continue"
 
 
 @router.post("/check")
@@ -114,7 +116,7 @@ def check(body: RecipeIn, user: User = Depends(current_user), db: Session = Depe
     import prayoga_dft.qe as Q
     limits = _limits(user)
     try:
-        recipe, _ = KQ.load_request_recipe(body.model_dump(exclude={"project_id"}))
+        recipe, _ = KQ.load_request_recipe(body.model_dump(exclude={"project_id", "from_run", "scf"}))
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from None
     lib, _, problems = _project_lib(db, user, body.project_id)
@@ -128,6 +130,14 @@ def check(body: RecipeIn, user: User = Depends(current_user), db: Session = Depe
     ok = not Q.errors(issues)
     out = {"ok": ok, "issues": [i.to_dict() for i in issues], "estimate": None, "expected_outputs": None,
            "inputs": None, "allowed": bool(limits.get("dft.qe_run")), "yaml": Q.dump_recipe(recipe)}
+    if body.from_run:                  # the page's "From this SCF": the recipe as edited (a form, the YAML tab, a file)
+        from ..products.dft import scf_source   # against that run's SCF - the same test the run itself makes
+        mode = body.scf if body.scf in ("reuse", "continue") else "reuse"
+        try:
+            scf_source(db, user, body.from_run, recipe, mode)
+            out["scf_from"] = {"ok": True, "job_id": body.from_run, "mode": mode}
+        except ValueError as exc:
+            out["scf_from"] = {"ok": False, "job_id": body.from_run, "mode": mode, "message": str(exc)}
     valid = not [i for i in Q.errors(issues) if not i.code.startswith("limit.")]    # limits aside: a valid recipe
     ev = None
     if valid and body.project_id:                      # a magnet's moment for ph.x's time: an earlier run's SCF

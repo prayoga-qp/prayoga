@@ -245,6 +245,10 @@ class SchoolClass(Base):
     study_on: Mapped[bool] = mapped_column(Boolean, default=False, server_default=sa_false())
     study_requested_at: Mapped[Optional[datetime.datetime]] = mapped_column(DateTime, nullable=True)
     study_requested_by: Mapped[Optional[int]] = mapped_column(Integer, nullable=True)
+    # similar answers (1.0.1, 0028), None: the default (prayoga_server.similarity): T, the Jaccard score from which a
+    # pair is flagged for review; T_c, the containment ("of the shorter") from which it is
+    similarity_threshold: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
+    similarity_containment: Mapped[Optional[float]] = mapped_column(Float, nullable=True)
 
 
 class ClassMember(Base):

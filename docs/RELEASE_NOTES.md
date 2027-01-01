@@ -1,5 +1,17 @@
 # PRAYOGA release notes
 
+## v1.0.1 (not yet released)
+
+- **Similar answers for course staff:** on an assignment page the teacher and TAs can list pairs of students whose
+  free-text answers to a question share phrases (word 3-grams after normalising Markdown / LaTeX, without numbers, the
+  question's text or phrases in 70 % or more of the answers). A pair is flagged at Jaccard >= T or "of the shorter"
+  (containment) >= T_c (class settings, defaults 0.3 and 0.7); every pair from 0.1 is listed, flagged ones first. The
+  card reports the common phrases left out per question and warns when they were a lot. Side by side with links to
+  both snapshots, and a CSV. A flag for review only; students don't see it; each run is audited. New routes
+  `GET /assignments/{id}/similarity` and `GET /assignments/{id}/similarity.csv`; migration 0028 adds the class settings
+  `similarity_threshold` and `similarity_containment`; new server setting `PRAYOGA_SIMILARITY_COMMON_SHARE` (0.7).
+  See the classes guide.
+
 ## v1.0.0 (31 Dec 2026)
 
 The first public release of PRAYOGA: the source code under AGPL-3.0-or-later and the example and test data under

@@ -809,6 +809,25 @@ export interface ClassInfo {
   consent_released?: boolean;   // teacher / TAs: the study's choices are released (the roster shows them)
   study?: "on" | "paused" | null;   // the research study (members): null when it is off - nothing is shown then
   study_requested_at?: string | null;   // the teacher: when they asked for the research study
+  similarity_threshold?: number | null;          // teacher / TAs: similar answers' T (Jaccard; null: the default)
+  similarity_containment?: number | null;        // T_c ("of the shorter"; null: the default)
+  similarity_defaults?: { threshold: number; containment: number };
+}
+
+/** Similar answers (1.0.1): teacher and TAs only - a flag for review, never a verdict. */
+export interface SimilarSide {
+  student_id: number; student: string; roll_number: string; submission_id: number; submission: number; latest: boolean;
+  project_id: string | null; submitted_at: string | null; late: boolean; answer: string;
+}
+export interface SimilarPair {
+  score: number; containment: number; shared: number; same_values: string[]; flagged: boolean;
+  flagged_by: ("score" | "containment")[]; a: SimilarSide; b: SimilarSide;
+}
+export interface SimilarityResult {
+  threshold: number; containment: number; common_share: number; floor: number; defaults: boolean;
+  submissions: "latest" | "all"; pairs: number; flagged: number; method: string; note: string;
+  questions: { id: string; number: number; text: string; compared: number; skipped_short: number; common_dropped: number;
+    common_share_of_answer: number; common_heavy: boolean; flagged: number; pairs: SimilarPair[] }[];
 }
 
 export interface ClassList {

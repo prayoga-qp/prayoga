@@ -112,13 +112,13 @@ def create_app(init_db: bool = True) -> FastAPI:
         return site.info()
 
     from .api import (admin, admin_examples, admin_paramsets, admin_services, answers, classes, dft, examples, feedback,
-                      groups, jobs, marks, me, members, negf, packages, projects, properties, references, skfitter, study,
-                      wannier)
+                      groups, jobs, marks, me, members, negf, packages, projects, properties, references, similarity,
+                      skfitter, study, wannier)
     for r in (meta, me.router, projects.router, members.router, jobs.router, skfitter.router, dft.router,
               negf.router, properties.router, wannier.router,
               references.router, examples.router, admin.router, admin_paramsets.router, admin_examples.router,
               admin_services.router, feedback.router, classes.router, answers.router,
-              study.router, marks.router, groups.router, packages.router):
+              study.router, marks.router, groups.router, packages.router, similarity.router):
         app.include_router(r, prefix="/api")
     return app
 

@@ -110,6 +110,8 @@ CLASSES = {
     "GET /assignments/{assignment_id}/views": "object",
     "GET /assignments/{assignment_id}/marks.csv": "object",
     "GET /assignments/{assignment_id}/answers.csv": "object",
+    "GET /assignments/{assignment_id}/similarity": "object",                # similar answers (1.0.1): staff only
+    "GET /assignments/{assignment_id}/similarity.csv": "object",
     "PATCH /me": "self",
     "GET /classes/{class_id}/consent": "object",
     "PUT /classes/{class_id}/consent": "object",

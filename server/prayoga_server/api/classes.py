@@ -393,6 +393,11 @@ def class_view(db: Session, user: User, k: SchoolClass, full: bool = False) -> d
         g = db.get(Group, k.group_id) if k.group_id else None
         out["grantable_examples"] = sorted((g.allowed_examples or []) if g else [])
     out["next_due"] = next_due(db, user, k, acc["my_role"]) if acc["can"]["view"] else None
+    if staff_view:                                    # similar answers (1.0.1): staff only
+        from .. import similarity as SIM
+        out["similarity_threshold"] = k.similarity_threshold
+        out["similarity_containment"] = k.similarity_containment
+        out["similarity_defaults"] = {"threshold": SIM.DEFAULT_THRESHOLD, "containment": SIM.DEFAULT_CONTAINMENT}
     if acc["my_role"] == "student":
         mine = K.membership(db, user, k)
         out["my_roll_number"] = mine.roll_number if mine is not None else ""
@@ -501,6 +506,9 @@ class ClassPatch(BaseModel):
     title: Optional[str] = Field(None, min_length=1, max_length=200)
     term: Optional[str] = Field(None, max_length=80)
     status: Optional[str] = None
+    similarity_threshold: Optional[float] = Field(None, gt=0, le=1)     # similar answers (1.0.1): T
+    similarity_containment: Optional[float] = Field(None, gt=0, le=1)   # T_c
+    clear_similarity: bool = False                                       # both back to the defaults
 
 
 @router.patch("/classes/{class_id}")
@@ -511,6 +519,13 @@ def update_class(class_id: str, body: ClassPatch, user: User = Depends(current_u
         k.title = changes["title"] = body.title.strip()
     if body.term is not None and body.term.strip() != k.term:
         k.term = changes["term"] = body.term.strip()
+    for f in ("similarity_threshold", "similarity_containment"):
+        v = getattr(body, f)
+        if body.clear_similarity:
+            v = None
+        if (v is not None or body.clear_similarity) and v != getattr(k, f):
+            setattr(k, f, None if v is None else float(v))
+            changes[f] = getattr(k, f)
     students = []
     if body.status is not None and body.status != k.status:
         if body.status not in CLASS_STATUSES or (k.status, body.status) not in TRANSITIONS:

@@ -22,6 +22,7 @@ import { PackageLine } from "./Packages";
 import { GUIDES_TO_STUDENTS, type GuidesToStudents } from "../../lib/api";
 import { AnswersPanel, KIND_LABEL, QuestionsEditor, StudentAnswersModal, unanswered, useAnswers } from "./Answers";
 import { Markdown } from "../../components/Markdown";
+import { SimilarAnswers } from "./Similarity";
 
 export function AssignmentPage() {
   const { id = "" } = useParams();
@@ -209,6 +210,7 @@ function StaffView({ a, k }: { a: AssignmentInfo; k: ClassInfo }) {
         <Button size="xs" variant="default" onClick={() => setPreview(true)} data-testid="preview-student">Preview as student</Button>
       </Group>
       <ReleaseMarks a={a} />
+      <SimilarAnswers a={a} k={k} />
       <Table striped withTableBorder fz="sm" data-testid="assignment-students">
         <Table.Thead><Table.Tr><Table.Th>Roll</Table.Th><Table.Th>Student</Table.Th><Table.Th>Copy</Table.Th><Table.Th>Last calculation</Table.Th>
           <Table.Th>Submissions (newest first)</Table.Th></Table.Tr></Table.Thead>

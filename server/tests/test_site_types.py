@@ -15,7 +15,7 @@ import re
 import pytest
 from fastapi.testclient import TestClient
 
-CLASS_MODULES = {"classes", "answers", "marks", "study", "packages"}
+CLASS_MODULES = {"classes", "answers", "marks", "study", "packages", "similarity"}
 # routes of those modules that stay on a research site: withdrawing an illustrative-project grant (admins grant too)
 KEPT = {"/api/grants/{grant_id}"}
 

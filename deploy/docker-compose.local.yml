@@ -33,6 +33,7 @@ x-server: &server
     PRAYOGA_STORAGE_BACKEND: local
     PRAYOGA_STORAGE_DIR: /data/files
     PRAYOGA_WORK_DIR: /data/work
+    PRAYOGA_WORK_MAX_GB: ${WORK_MAX_GB:-0}            # the most /data/work may hold (GB; 0: no cap) - see docs/QE_SERVER.md
     PRAYOGA_PARAM_SETS_DIR: /data/files/param-sets     # SKFitter starting-value sets (admin changes; backed up)
     PRAYOGA_REQUIRE_APPROVAL: "false"
     PRAYOGA_BOOTSTRAP_ADMINS: '["admin@example.org"]'   # this login is always an administrator

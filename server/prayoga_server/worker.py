@@ -32,6 +32,7 @@ app.conf.update(
         "nightly-cleanup": {"task": "prayoga.cleanup", "schedule": crontab(hour=2, minute=0)},
         "reap-stale-jobs": {"task": "prayoga.reap_stale_jobs", "schedule": 60.0},
         "class-reminders": {"task": "prayoga.class_reminders", "schedule": 600.0},   # due in 24 h / 1 h
+        "sweep-work": {"task": "prayoga.sweep_work", "schedule": 600.0},     # folders of jobs that died (workdirs)
     },
 )
 
@@ -82,6 +83,15 @@ def reap() -> int:
         return reap_stale_jobs(db)
 
 
+@app.task(name="prayoga.sweep_work")
+def sweep_work() -> dict:
+    """The work folder: folders of jobs that are not queued or running (their worker died before removing them),
+    expired kept folders, how full it is (workdirs.py)."""
+    from .workdirs import run_sweep
+    out = run_sweep()
+    return {k: out[k] for k in ("removed_gb",)} | {"removed": len(out["removed"]), "gb": out["usage"]["gb"]}
+
+
 # COMPAT(prayog): jobs and beat entries queued under the names from before the PRAYOGA rename, one release
 app.task(name="prayog.run_job")(run_job.run)   # COMPAT(prayog)
 app.task(name="prayog.cleanup")(cleanup.run)   # COMPAT(prayog)
@@ -100,7 +110,16 @@ def close_jobs_of_previous_run(**_kw) -> None:
         with session_factory()() as db:
             reap_stale_jobs(db, worker=worker_name())
     except Exception:  # noqa: BLE001  (the worker must start even when the database is not reachable yet)
-        pass
+        return
+    import threading                       # then the folders those jobs (and any other dead job) left: in the
+    from .workdirs import run_sweep        # background, removing hundreds of GB takes a while
+
+    def _sweep():
+        try:
+            run_sweep()
+        except Exception:  # noqa: BLE001
+            pass
+    threading.Thread(target=_sweep, name="sweep-work", daemon=True).start()
 
 
 def close_killed_job(job_id: str, exception) -> bool:

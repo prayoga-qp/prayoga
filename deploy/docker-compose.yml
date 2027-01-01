@@ -44,6 +44,7 @@ x-server: &server
     PRAYOGA_STORAGE_BACKEND: ${PRAYOGA_STORAGE_BACKEND:-${PRAYOG_STORAGE_BACKEND:-local}}
     PRAYOGA_STORAGE_DIR: /data/files
     PRAYOGA_WORK_DIR: /data/work
+    PRAYOGA_WORK_MAX_GB: ${WORK_MAX_GB:-0}            # the most /data/work may hold (GB; 0: no cap) - see docs/QE_SERVER.md
     PRAYOGA_PARAM_SETS_DIR: /data/files/param-sets     # SKFitter starting-value sets (admin changes; backed up)
     PRAYOGA_QE_AVAILABLE: ${QE_AVAILABLE:-false}      # true once worker-qe runs (docker compose --profile qe)
     PRAYOGA_QE_PSEUDO_DIRS: '["/srv/pseudo"]'         # the pseudopotential library (read-only)

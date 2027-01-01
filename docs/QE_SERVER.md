@@ -133,6 +133,32 @@ the EuMn₂Bi₂ O1 Boltzmann run (128 spinor functions, 48 × 48 × 12) peaked 
 Windows stack - more than the everyday profile's 24g, so such runs need the big-QE profile (41g). A smaller model or
 mesh scales down accordingly (half the k-points, about half the memory; 64 functions, about a quarter).
 
+## The work folder and disk space (1.0.x, 29 Dec 2026)
+
+Every job works in a folder of its own under `/data/work` (`job_<id>_...`) and removes it when it ends. A worker
+process that is killed - out of memory, the hard time limit, a container restart or crash - never gets there: on the
+desktop stack 14 such folders of failed jobs (4 dft.qe, 2 wannier.qe the largest) held ~325 GB (Oct-Dec 2026) and
+helped fill the host drive. Now **the sweep** (prayoga_server/workdirs.py) removes every job folder whose job is no
+longer queued or running: at each worker's start, every 10 minutes (beat) and in the nightly clean-up. A job folder
+younger than 10 minutes is kept whatever its job's status (a grace period, in case a job's folder appears before its
+status says so). By hand:
+
+    docker compose ... exec worker python -m prayoga_server.workdirs --dry-run      # what would go, what is kept
+
+**Kept folders** (`/data/work/kept/<name>`) outlive their job on purpose (a run that a later job continues). Each has
+`KEPT.json`: the job that made it and the jobs that used it, why, its last use and how many days it is kept after
+that. The sweep removes one only when it has expired and none of its jobs is queued or running; the work that made it
+removes it when it is done. Kept charge densities, a transport chain's region files and the T(k||) passed between its
+pwcond.x stages, and a run's results are stored files (the `files` volume), not work folders: the retention clean-up
+handles them.
+
+**Disk space.** Inside Docker Desktop (Windows, Mac) `df` in a container shows Docker's virtual disk (~1 TB), not the
+host drive's free space, so the server cannot see the host drive filling. Set `WORK_MAX_GB` in deploy/.env below the
+host drive's free space (minus what the database and stored files need): new QE jobs are refused above it, and the
+administrators get a notice at 90 % (once a day). `python -m prayoga_server.live_check` prints the folder's size,
+its kept part and the cap. Check the host drive itself from Windows (e.g. `Get-PSDrive C`), and keep Docker's disk
+image (`docker_data.vhdx`) on a drive with room.
+
 ## Charge-density formats (.dat / .hdf5, 29 Nov 2026)
 
 A run that starts from an earlier SCF (bands or DOS from a saved density, a Wannier run from a DFT run) unpacks that

@@ -101,6 +101,24 @@ question's version and the version answered, the frozen value or file with its r
 number of freezes and removals and the minutes from the last freeze to the submission (for checking by hand, e.g.
 identical values from different runs).
 
+**Similar answers (from v1.0.1).** On the assignment page, the teacher and the TAs can **Run the check**: for each
+question, the pairs of students whose free-text answers share phrases. It is a flag for you to review, never a verdict
+or a penalty, and students never see it. The answers are compared as word 3-grams after removing Markdown and LaTeX
+markup, numbers, the question's own text and phrases that 70 % or more of the answers use; very short answers are
+skipped. A pair is **flagged** when its similarity (Jaccard: the share of their phrases in common) reaches the class's
+T, or when "of the shorter" (how much of the shorter answer is in the other) reaches T_c - defaults 30 % and 70 %,
+to be calibrated in the pilot; lightly paraphrased copying often scores 20-40 %. Every pair from 10 % up is listed,
+the flagged ones first and marked, so you can also look below the flag. Per question the card says how many common
+phrases were left out, and warns when they were a large part of the answers: if a large group copied from one source,
+those phrases count as common and the check does not show it - read those answers directly. Identical frozen values
+are only a note - the same calculation gives the same number. The latest submissions are compared by default; **All
+submissions** includes earlier ones (a student is not compared with themselves). **Side by side** shows the two
+answers with links to both snapshots, and **CSV** exports the list. The teacher sets T and T_c there; the 70 % cut for
+common phrases is a site setting (`PRAYOGA_SIMILARITY_COMMON_SHARE`). Each run and export, with its settings, is in
+the audit log. Tell students in the course policy, for example: *"Answers submitted on PRAYOGA may be compared with
+each other by the course staff to support academic integrity; a similarity flag is reviewed by a person and is never
+a verdict on its own."*
+
 **Looking at students' work is recorded.** When a teacher or TA opens or downloads a student's copy or submission, or
 reads their answers or frozen outputs, it goes to the audit log (once per ten minutes and kind of look). The student
 sees the list under **Who has looked at my work**.

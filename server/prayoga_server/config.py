@@ -144,6 +144,10 @@ class Settings(BaseSettings):
     smtp_password: Optional[str] = None
     smtp_from: str = "PRAYOGA <no-reply@localhost>"
 
+    # similar answers (1.0.1): a phrase in this share of a question's answers or more is common phrasing and is left out
+    # (prayoga_server.similarity; the classes guide). 0.7: lower hides copying by a large group from one source
+    similarity_common_share: float = 0.7
+
     def check(self) -> "Settings":
         if self.env == "prod":
             problems = []
@@ -165,6 +169,8 @@ class Settings(BaseSettings):
             raise RuntimeError("PRAYOGA_AUTH_MODE must be 'oidc' or 'dev'")
         if self.site not in ("research", "edu", "both"):
             raise RuntimeError("PRAYOGA_SITE must be 'research', 'edu' or 'both'")
+        if not 0 < self.similarity_common_share <= 1:
+            raise RuntimeError("PRAYOGA_SIMILARITY_COMMON_SHARE must be above 0 and at most 1")
         if self.storage_backend not in ("local", "s3"):
             raise RuntimeError("PRAYOGA_STORAGE_BACKEND must be 'local' or 's3'")
         return self

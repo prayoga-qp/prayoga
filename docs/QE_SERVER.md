@@ -392,6 +392,7 @@ answers are free). The server needs outbound HTTPS to the databases' sites.
 | `dft.qe_hours_month` QE hours a month (wall time, UTC month; DFT and Wannier runs) | 0 | 20 |
 | `dft.density_retention_days` days a run's charge density is kept | 30 | 30 |
 | `dft.phonons` phonons (the recipe's `phonons` block) | off | on |
+| `dft.queue_choice` choose the queue (Main / Small) in the Run section | off | on |
 
 As with every limit, an admin can raise them for single users.
 
@@ -453,7 +454,14 @@ As with every limit, an admin can raise them for single users.
    so short runs (examples, tests) need not wait behind a long one; each worker runs one job at a time. The Check
    names the lane the run will take ("small queue, 4 processes" or "main queue, 24 processes") and gives that lane's
    time; a phonon run counts ph.x in it, and all its parts go to the lane chosen for the first. Give the
-   user `dft.max_active` 2 or more (Admin -> limits) to have one of each running. Size it with the main worker:
+   user `dft.max_active` 2 or more (Admin -> limits) to have one of each running.
+   **Choosing the queue (1.0.1):** the Run section's Queue - Automatic (the rule above, the default), Main or Small,
+   with each queue's load next to it (running / waiting). Small is refused when the run's memory estimate (with the
+   margin of 1.2) is over `QE_SMALL_MEMORY`, with the reason; a long run on Small is the user's choice (it still has
+   the plan's time per job). No choice changes another limit. Who may choose: the plan limit `dft.queue_choice` (on
+   for Advanced) and site admins; `QE_QUEUE_CHOICE=false` switches it off for everyone, and without a small worker
+   (`QE_SMALL_MINUTES=0`) there is nothing to choose. Without it the control is not shown and Automatic applies (a
+   choice sent anyway is refused). The run card says the queue used and whether it was chosen. Size it with the main worker:
    `QE_CPUS` + `QE_SMALL_NPROCS` + the other workers' cores within the machine.
    `QE_MEMORY` caps the QE worker: a run that needs more is stopped instead of using up the machine (see "Memory"
    below). **`WORKER_MEMORY` is the other worker's** (Properties, SKFitter, WannierBerri): it does not change what a

@@ -23,18 +23,22 @@ const RECIPE = {
 const option = (file: string, element: string, recommended: boolean) => ({ file, element, source: "SSSP", ecutwfc: 40, ecutrho: 320,
   relativistic: "scalar", pseudo_type: "PAW", functional: "PBE", z_valence: 3, orbitals: "2S 2P", projections: true, recommended, notes: [] });
 
-function server(allowed: boolean, calls: { method: string; path: string; body: any }[], libraryFiles = 6) {
+interface Extra { status?: object; check?: (body: any) => object | null }
+
+function server(allowed: boolean, calls: { method: string; path: string; body: any }[], libraryFiles = 6, extra: Extra = {}) {
   return vi.fn(async (url: string, init?: RequestInit) => {
     const path = url.replace(/^\/api/, "");
     const body = init?.body ? JSON.parse(String(init.body)) : undefined;
     calls.push({ method: init?.method ?? "GET", path, body });
     const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
-    if (path === "/dft") return json({ available: true, allowed, limits: {}, nprocs: 4, queue: { running: 1, queued: 0 }, my_jobs: [],
+    if (path === "/dft") return json({ ...extra.status, available: true, allowed, limits: {}, nprocs: 4, queue: { running: 1, queued: 0 }, my_jobs: [],
       library: { files: libraryFiles, elements: libraryFiles ? ["B", "C", "N"] : [], sources: libraryFiles ? ["SSSP"] : [] },
       templates: [{ id: "hbn", name: "Monolayer hBN", description: "Hexagonal boron nitride", file: "hbn.yaml" }] });
     if (path === "/dft/templates/hbn") return json({ id: "hbn", recipe: RECIPE, yaml: "name: Monolayer hBN\n" });
     if (path.startsWith("/dft/pseudos")) return json({ spin: "none", missing: [], recommended_cutoffs: { ecutwfc: 40, ecutrho: 320 },
       options: { B: [option("B.pbe-n-kjpaw_psl.1.0.0.UPF", "B", true)], N: [option("N.pbe-n-kjpaw_psl.1.0.0.UPF", "N", true)] } });
+    const over = path === "/dft/check" && extra.check ? extra.check(body) : null;
+    if (over) return json(over);
     if (path === "/dft/check") return json({ ok: true, allowed, yaml: "name: Monolayer hBN\n",
       issues: [{ level: "note", code: "structure.vacuum", where: "structure", message: "vacuum along lattice vector(s) 3" }],
       estimate: { atoms: 2, volume_A3: 108, plane_waves: 5751, fft_grid: [34, 34, 265], kpoints_scf: 576, kpoints_bands: 129, bands: 12,
@@ -48,9 +52,9 @@ function server(allowed: boolean, calls: { method: string; path: string; body: a
   });
 }
 
-function setup(allowed: boolean, libraryFiles = 6, mem: DftMemory = { seed: "hbn" }) {
+function setup(allowed: boolean, libraryFiles = 6, mem: DftMemory = { seed: "hbn" }, extra: Extra = {}) {
   const calls: { method: string; path: string; body: any }[] = [];
-  vi.stubGlobal("fetch", server(allowed, calls, libraryFiles));
+  vi.stubGlobal("fetch", server(allowed, calls, libraryFiles, extra));
   const remember = vi.fn();
   const update = vi.fn();
   const project = { id: "p1", name: "hBN", product: "dft", settings: {}, files: [], jobs: [] } as unknown as ProjectDetail;
@@ -216,6 +220,66 @@ describe("QE run summary: the moments of a DFT+U(+V) run", () => {
     expect(screen.getByTestId("qe-hubbard-moments").textContent)
       .toBe("Moments on the Hubbard projectors (ortho-atomic): Ni1 1.65, Ni2 -1.65 μB");
     expect(screen.getByTestId("qe-hubbard-v").textContent).toContain("24 atom pairs written, the same as pw.x's table");
+  });
+});
+
+// the Run section's Queue (1.0.1): Automatic / Main / Small for a plan with dft.queue_choice
+describe("DFT module: choosing the queue", () => {
+  const QUEUES = { queue_choice: true, queues: { main: { running: 1, queued: 2 }, small: { running: 0, queued: 1 } } };
+
+  it("a plan without the limit: no Queue control, and the job sends no choice", SLOW_TEST, async () => {
+    const { calls } = setup(true, 6, { seed: "hbn" }, { status: { queue_choice: false, queues: QUEUES.queues } });
+    await chooseHbn();
+    expect(screen.queryByTestId("qe-queue-choice")).toBeNull();
+    const run = screen.getByTestId("qe-run");
+    await waitFor(() => expect(run).toBeEnabled(), SLOW);
+    await userEvent.click(run);
+    await waitFor(() => expect(calls.find((c) => c.path === "/jobs")).toBeTruthy(), SLOW);
+    expect(calls.find((c) => c.path === "/jobs")!.body.params).not.toHaveProperty("queue");
+    expect(calls.filter((c) => c.path === "/dft/check").every((c) => !("queue" in c.body))).toBe(true);
+  });
+
+  it("with it: each queue's load, Small checked and sent; Automatic sends nothing", SLOW_TEST, async () => {
+    const { calls } = setup(true, 6, { seed: "hbn" }, { status: QUEUES });
+    await chooseHbn();
+    const box = await screen.findByTestId("qe-queue-choice", {}, SLOW);
+    expect(within(box).getByTestId("qe-queue-loads").textContent).toBe("Main: 1 running, 2 waiting · Small: 0 running, 1 waiting");
+    await userEvent.click(within(box).getByText("Small"));
+    await waitFor(() => expect(calls.some((c) => c.path === "/dft/check" && c.body.queue === "small")).toBe(true), SLOW);
+    const run = screen.getByTestId("qe-run");
+    await waitFor(() => expect(run).toBeEnabled(), SLOW);
+    await userEvent.click(run);
+    await waitFor(() => expect(calls.find((c) => c.path === "/jobs")).toBeTruthy(), SLOW);
+    expect(calls.find((c) => c.path === "/jobs")!.body.params).toEqual({ template: "hbn", seed: "hbn", queue: "small" });
+  });
+
+  it("Small refused on memory: the Check's error, and Run off", SLOW_TEST, async () => {
+    const reason = "the small queue cannot take this run: it needs about 7.2 GB (with a margin of 1.2), more than the small "
+      + "queue's 6.0 GB (QE_SMALL_MEMORY). Choose Main or Automatic.";
+    setup(true, 6, { seed: "hbn" }, { status: QUEUES, check: (b) => b.queue === "small" ? { ok: false, allowed: true, yaml: "",
+      issues: [{ level: "error", code: "queue.small_memory", where: "queue", message: reason }], estimate: null,
+      expected_outputs: null, inputs: null } : null });
+    await chooseHbn();
+    const run = screen.getByTestId("qe-run");
+    await waitFor(() => expect(run).toBeEnabled(), SLOW);
+    await userEvent.click(within(await screen.findByTestId("qe-queue-choice", {}, SLOW)).getByText("Small"));
+    const checks = screen.getByTestId("qe-checks");
+    await waitFor(() => expect(within(checks).getByText(/QE_SMALL_MEMORY/)).toBeInTheDocument(), SLOW);
+    expect(screen.getByTestId("qe-run")).toBeDisabled();
+  });
+
+  it("the run card says the queue used and whether it was chosen", async () => {
+    const { QeSummaryCard } = await import("./QeCalculation");
+    const base: any = { qe_version: "7.5", kpoints_path: 100, bands: 12, electrons: 8, seconds: 60, nprocs: 4, steps: {} };
+    const { unmount } = render(<MantineProvider><QueryClientProvider client={new QueryClient()}>
+      <QeSummaryCard summary={{ ...base, queue: { queue: "qe-small", label: "small queue", chosen: true } }} files={{}} seed="si" />
+    </QueryClientProvider></MantineProvider>);
+    expect(screen.getByTestId("qe-queue").textContent).toBe("Queue: small queue (chosen)");
+    unmount();
+    render(<MantineProvider><QueryClientProvider client={new QueryClient()}>
+      <QeSummaryCard summary={{ ...base, queue: { queue: "qe", label: "main queue", chosen: false } }} files={{}} seed="si" />
+    </QueryClientProvider></MantineProvider>);
+    expect(screen.getByTestId("qe-queue").textContent).toBe("Queue: main queue (automatic)");
   });
 });
 

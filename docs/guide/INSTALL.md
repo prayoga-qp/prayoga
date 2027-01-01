@@ -151,6 +151,7 @@ again. The DFT checks warn when a run needs more than its worker's memory, and s
 | `QE_SPARE_CPUS` | cores a QE run leaves free (it uses fewer processes than `QE_NPROCS` if needed) | 2 |
 | `QE_SMALL_NPROCS` | processes (and cores) of `worker-qe-small` | 4 |
 | `QE_SMALL_MINUTES` | runs estimated at most this long on the small worker go there; `0`: none (all on `worker-qe`) | 90 |
+| `QE_QUEUE_CHOICE` | `false`: nobody chooses the queue (the Run section's Queue; plan limit `dft.queue_choice`) | true |
 | `WORKER_CONCURRENCY` | jobs at the same time on `worker` | 2 |
 | `WB_THREADS` | BLAS threads per WannierBerri job; keep `WB_THREADS` x `WORKER_CONCURRENCY` at most the cores | 2 |
 

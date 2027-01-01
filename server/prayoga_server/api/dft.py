@@ -55,6 +55,8 @@ def status(user: User = Depends(current_user), db: Session = Depends(get_db)):
         "nprocs": CFG.qe_processes(s)[0],                  # the processes a run will get (QE_NPROCS within QE_CPUS)
         "budget": KQ.qe_budget(db, user, limits),
         "queue": KQ.queue_status(db),
+        "queues": KQ.queue_loads(db),                      # each queue's load, next to the Run section's Queue
+        "queue_choice": KQ.queue_choice_allowed(user, limits),
         "my_jobs": mine,
     }
 
@@ -107,6 +109,7 @@ class RecipeIn(BaseModel):
     project_id: Optional[str] = None            # check: with the project's own UPF files
     from_run: Optional[str] = None              # check: a run from that run's SCF - does the recipe still match it?
     scf: Optional[str] = None                   # with from_run: "reuse" (default) or "continue"
+    queue: Optional[str] = None                 # the Run section's Queue: auto | main | small
 
 
 @router.post("/check")
@@ -143,9 +146,20 @@ def check(body: RecipeIn, user: User = Depends(current_user), db: Session = Depe
     if valid and body.project_id:                      # a magnet's moment for ph.x's time: an earlier run's SCF
         project = A.project_for(db, user, body.project_id, "view")
         ev = KQ.phonon_evidence(db, project, recipe) if project.product == "dft" else None
-    lane = KQ.qe_lane(recipe, lib, limits, evidence=ev) if valid else None   # the worker, its processes, the time
+    forced = None
+    if body.queue not in (None, "auto"):               # a chosen queue: only for who may choose (else Automatic)
+        if body.queue not in KQ.QUEUE_CHOICES:
+            raise HTTPException(422, f"queue: one of {', '.join(KQ.QUEUE_CHOICES)}")
+        if KQ.queue_choice_allowed(user, limits):
+            forced = KQ.QUEUE_CHOICES[body.queue]
+    lane = KQ.qe_lane(recipe, lib, limits, evidence=ev, queue=forced) if valid else None   # the worker, the time
     if lane is not None:
         out["lane"] = {k: lane[k] for k in ("queue", "label", "nprocs", "seconds", "parts")}
+        out["lane"]["chosen"] = forced is not None
+        if lane.get("refused"):
+            issues.append(Q.Issue("error", "queue.small_memory", "queue", lane["refused"]))
+            out["issues"].append(issues[-1].to_dict())
+            ok = out["ok"] = False
     plan = lane["phonons"] if lane else None
     if plan is not None:                       # phonons (P3): the time, the parts of whole q-points (D2), the plan (D7)
         qnote = next((i for i in issues if i.code in ("phonons.qmesh", "phonons.supercell") and i.level == "note"), None)

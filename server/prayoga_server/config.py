@@ -109,6 +109,8 @@ class Settings(BaseSettings):
     qe_small_nprocs: int = 4
     qe_small_minutes: float = 0
     qe_small_memory: str = ""                         # the small QE worker's memory cap ("6g"; empty: not checked)
+    qe_queue_choice: bool = True                       # QE_QUEUE_CHOICE: false hides the Run section's Queue choice for
+                                                       # everyone (plan limit dft.queue_choice; site admins)
     qe_memory: str = ""                                # the QE worker's memory ("6g", "6000m"; empty: not known)
     qe_bin_dir: str = ""                               # folder with pw.x and projwfc.x (empty: found on PATH)
     qe_natx: int = 0                                   # the QE build's natx (most atoms with a HUBBARD card); 0: the

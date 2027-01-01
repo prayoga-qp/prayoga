@@ -87,14 +87,14 @@ and put it into `pseudo/`, or point `PSEUDO_DIR` to your folder.
 
 ## 3. Run
 
-Work inside the Linux file system (the OneDrive folder is slow and would sync the large temporary files):
+Work inside the Linux file system (a cloud-synced folder is slow and would sync the large temporary files):
 
 ```bash
-cp -r "/mnt/c/Users/sunde/OneDrive - Harvard University/Research/NQM/PRAYOG-Code/tools/qe_2d" ~/
+cp -r "/mnt/c/Users/<you>/<path to>/prayoga/tools/qe_2d" ~/
 cd ~/qe_2d
 conda activate qe
 bash run_qe_2d.sh graphene_soc          # or: graphene_efield, hbn, graphene_hbn
-cp graphene_soc_skfitter.zip /mnt/c/Users/sunde/Downloads/
+cp graphene_soc_skfitter.zip /mnt/c/Users/<you>/Downloads/
 ```
 
 It runs a fully relativistic SCF (24×24 k-points), the bands along Γ-M-K-Γ (113 points, K exactly on the path)

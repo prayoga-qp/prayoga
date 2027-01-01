@@ -64,10 +64,10 @@ files. For spin-orbit (`SOC=1`, optional) a *fully relativistic* Ce pseudopotent
 
 ## 3. Run
 
-Work inside the Linux file system (fast; the OneDrive folder is slow and would try to sync the large temporary files):
+Work inside the Linux file system (fast; a cloud-synced folder is slow and would try to sync the large temporary files):
 
 ```bash
-cp -r "/mnt/c/Users/sunde/OneDrive - Harvard University/Research/NQM/PRAYOG-Code/tools/qe_f_material" ~/
+cp -r "/mnt/c/Users/<you>/<path to>/prayoga/tools/qe_f_material" ~/
 cd ~/qe_f_material
 mkdir -p pseudo && cp /path/to/Ce*.UPF /path/to/O*.UPF pseudo/     # your pseudopotentials
 bash run_qe_f.sh ce              # then, if you like:  bash run_qe_f.sh ceo2
@@ -86,7 +86,7 @@ Options: `NP=8` (MPI processes; default: the number of cores, at most 8), `PSEUD
 
 ## 4. Check it in SKFitter
 
-Copy the zip to Windows, e.g. `cp ce_skfitter.zip /mnt/c/Users/sunde/Downloads/`, unpack it, and
+Copy the zip to Windows, e.g. `cp ce_skfitter.zip /mnt/c/Users/<you>/Downloads/`, unpack it, and
 
 * **web**: new Quantum Materials project → upload the four files → DFT data: *Quantum ESPRESSO* (the files are
   recognised by their names) → Read the DFT data. With "colour by orbital family" the f band shows in its own colour.

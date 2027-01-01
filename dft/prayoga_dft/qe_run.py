@@ -729,8 +729,8 @@ def compiled_limits(pw_cmd=None) -> dict:
 def dos_failed_warning(why: str) -> str:
     """The warning of a run whose DOS projections failed (the step after the SCF, the bands and the band projections:
     those are kept, the run succeeds without the DOS). projwfc.x's "d_matrix: D_S ... not orthogonal" on the DOS
-    k-mesh stopped the CrSb / MnTe runs of 23 Dec 2026: hexagonal cells written as rounded ibrav 0 vectors, and
-    ferromagnetic CrSb even as ibrav 4."""
+    k-mesh stopped hexagonal runs of Dec 2026: cells written as rounded ibrav 0 vectors, and a ferromagnetic
+    hexagonal cell even as ibrav 4."""
     hint = (" A cell written as rounded ibrav 0 vectors is a known cause: write it with its ibrav (the Check warns)."
             if "d_matrix" in why or "not orthogonal" in why else "")
     return (f"density of states: projwfc.x on the DOS k-mesh failed ({why}); the run kept the SCF, the bands and "

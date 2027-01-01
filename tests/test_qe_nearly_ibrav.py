@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Indian Institute of Technology Bombay
 """The recipe Check warns when ibrav 0 vectors are nearly - not exactly - a cubic, hexagonal, tetragonal or
-orthorhombic lattice, and names the ibrav to use (lattice.nearly_ibrav). Found in the CrSb / MnTe runs of 23 Dec 2026:
-hexagonal cells written as rounded vectors stopped projwfc.x in the DOS projections ("d_matrix: D_S not
+orthorhombic lattice, and names the ibrav to use (lattice.nearly_ibrav). Found in research runs
+(Dec 2026): hexagonal cells written as rounded vectors stopped projwfc.x in the DOS projections ("d_matrix: D_S not
 orthogonal"); the same cells as ibrav 4 ran."""
 import copy
 import math
@@ -12,7 +12,7 @@ import pytest
 import _paths  # noqa: F401
 import prayoga_dft.qe as Q
 
-A, C = 4.1844, 5.373                       # CrSb, the MTJ runs
+A, C = 4.2517, 5.5613                      # a made-up hexagonal (NiAs-type) cell
 
 
 def _with_vectors(vectors):
@@ -38,7 +38,7 @@ def test_rounded_hexagonal_vectors_warn_and_name_ibrav_4():
     w = issues["lattice.nearly_ibrav"]
     assert w.level == "warning" and w.where == "structure.lattice.vectors"
     assert "nearly but not exactly hexagonal" in w.message and "ibrav 4" in w.message
-    assert "a = 4.1844, c = 5.373 A" in w.message and "d_matrix" in w.message
+    assert "a = 4.2517, c = 5.5613 A" in w.message and "d_matrix" in w.message
     assert not Q.errors(Q.check_recipe(_with_vectors(hexagonal(digits=4))))         # a warning, not an error
 
 

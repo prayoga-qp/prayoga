@@ -385,7 +385,7 @@ def main():
             if os.path.exists(os.path.join(DATA, "qe_projwfc_down")):
                 shutil.copyfile(os.path.join(DATA, "qe_projwfc_down"), nl["filproj"] + ".projwfc_down")
             if "filpdos" in nl:
-                if "dosfail" in MODE:                     # projwfc.x on the DOS k-mesh (the CrSb runs, 23 Dec 2026)
+                if "dosfail" in MODE:                     # projwfc.x on the DOS k-mesh (hexagonal runs, Dec 2026)
                     box = " " + "%" * 78
                     say("", box, "     Error in routine d_matrix (2):",
                         "     D_S (l=3) for this symmetry operation is not orthogonal", box, "")

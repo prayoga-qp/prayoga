@@ -213,8 +213,8 @@ def test_a_recipe_adds_its_check_energies():
 
 
 # -- the runs on the Windows stack (opt-in: the result zips are not in the repository) ---------------------------------
-O0_ZIP = os.environ.get("PRAYOGA_EUMN2BI2_O0_RESULT_ZIP")          # Results-Final\o0_aa04415.zip
-O2_SHC_ZIP = os.environ.get("PRAYOGA_EUMN2BI2_O2_SHC_ZIP")         # Results-Final\o2_shc_48_1e-3.zip
+O0_ZIP = os.environ.get("PRAYOGA_EUMN2BI2_O0_RESULT_ZIP")          # the O0 result zip (o0_aa04415.zip)
+O2_SHC_ZIP = os.environ.get("PRAYOGA_EUMN2BI2_O2_SHC_ZIP")         # the O2 SHC result zip (o2_shc_48_1e-3.zip)
 
 
 def _result(zpath, name):

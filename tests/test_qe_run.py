@@ -81,7 +81,7 @@ class FakeRuns(unittest.TestCase):
         self.run_hbn(keep_pdos=True)                    # a work folder of an earlier run: no stale qe_pdos left over
 
     def test_failed_dos_projections_keep_the_run(self):
-        """projwfc.x on the DOS k-mesh stops ("d_matrix: D_S not orthogonal", the CrSb / MnTe runs of 23 Dec 2026) or
+        """projwfc.x on the DOS k-mesh stops ("d_matrix: D_S not orthogonal", hexagonal runs of Dec 2026) or
         writes no DOS: the SCF, bands and band projections are kept, the run succeeds with a warning and no DOS."""
         r = Q.load_template("hbn")
         r["dos"] = True

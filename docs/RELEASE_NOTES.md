@@ -482,8 +482,8 @@ a note in the job). Later jobs read the new cache as before. Nothing needs doing
 ## v1.0.0rc3 (25 Dec 2026)
 
 The third release candidate of v1.0.0, tagged in the development repository only, like rc1 and rc2 (nothing
-published until IIT Bombay's copyright filing is approved). It is rc2 with the two fixes below, both found in the
-CrSb / MnTe / CrSb tunnel-junction runs; everything else is as in rc2 and in the v1.0.0 section.
+published until IIT Bombay's copyright filing is approved). It is rc2 with the two fixes below, both found in
+research runs of hexagonal magnetic cells; everything else is as in rc2 and in the v1.0.0 section.
 
 - **Fix - the Recipe Check warns about a nearly-Bravais lattice (#228):** lattice vectors (ibrav 0) that are nearly,
   but not exactly, cubic, hexagonal, tetragonal or orthorhombic (within 1e-3 relative / 0.05 deg, not 1e-8; rounded

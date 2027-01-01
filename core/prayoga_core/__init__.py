@@ -5,4 +5,4 @@
 ``__version__`` is the version of the prayoga-core distribution (and of PRAYOGA): written here by
 tools/release/version.py together with pyproject.toml, so it is right in a source checkout too."""
 
-__version__ = "1.0.0"
+__version__ = "1.0.1.dev0"

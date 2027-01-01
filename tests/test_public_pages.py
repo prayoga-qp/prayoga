@@ -154,9 +154,11 @@ def test_one_wording_for_the_free_plan():
 
 
 def test_placeholders_are_marked():
-    """Before a release (a .dev or rc version), what changes at the release (repository links, the DOI) sits next to a
-    PLACEHOLDER comment; at a release (X.Y.Z) no PLACEHOLDER is left, and the DOI is the one thing written at the last
-    moment, by tools/release/set_doi.py - PRAYOGA_RELEASE=1 (test_no_placeholders_for_a_release) fails until it is."""
+    """Before the first release (a .dev or rc version with no DOI yet), what changes at the release (repository links,
+    the DOI) sits next to a PLACEHOLDER comment; at a release (X.Y.Z) no PLACEHOLDER is left, and the DOI is the one
+    thing written at the last moment, by tools/release/set_doi.py - PRAYOGA_RELEASE=1 (test_no_placeholders_for_a_release)
+    fails until it is. Between releases (X.Y.Z.devN after a release) both keep citing the last release: its version
+    and its real DOI, no placeholder."""
     sys.path.insert(0, os.path.join(R, "core"))
     from prayoga_core import __version__
     html = _read(ABOUT)
@@ -167,6 +169,10 @@ def test_placeholders_are_marked():
         assert re.fullmatch(r"doi: 10\.5281/zenodo\.(\d+|XXXXXXX)", cff[i])
         assert any(line == f"date-released: {line.split(': ', 1)[-1]}" and re.fullmatch(
             r"date-released: \d{4}-\d{2}-\d{2}", line) for line in cff)
+        return
+    if re.fullmatch(r"doi: 10\.5281/zenodo\.\d+", cff[i]):          # after a release: the last one is cited
+        assert "PLACEHOLDER" not in html and not any("PLACEHOLDER" in line for line in cff)
+        assert cff[i].split("doi: ", 1)[1] in html and "zenodo.XXXXXXX" not in html
         return
     assert "zenodo.XXXXXXX" in html and html.count("PLACEHOLDER") >= 3
     assert "PLACEHOLDER" in cff[i - 1] or "XXXXXXX" not in cff[i]
@@ -206,14 +212,18 @@ def test_set_doi_writes_both_places(tmp_path, eol):
 
 
 def test_citation_cff():
-    """CITATION.cff: the software at the release version, its two authors at IIT Bombay, the licence, the repository;
-    no e-mail (the public contact is support@prayoga-qp.in)."""
+    """CITATION.cff: the software at the release version (between releases: the last release, with its DOI), its two
+    authors at IIT Bombay, the licence, the repository; no e-mail (the public contact is support@prayoga-qp.in)."""
     import yaml
     sys.path.insert(0, os.path.join(R, "core"))
     from prayoga_core import __version__
     c = yaml.safe_load(_read(os.path.join(R, "CITATION.cff")))
     assert c["cff-version"] == "1.2.0" and c["type"] == "software" and c["title"].startswith("PRAYOGA")
-    assert c["version"] == re.sub(r"(\.dev\d+|rc\d+)$", "", __version__) == "1.0.0"
+    target = re.sub(r"(\.dev\d+|rc\d+)$", "", __version__)
+    key = lambda v: tuple(int(x) for x in v.split("."))
+    assert re.fullmatch(r"\d+\.\d+\.\d+", str(c["version"])) and key(str(c["version"])) <= key(target)
+    if str(c["version"]) != target:                     # between releases: the last release, with its real DOI
+        assert __version__ != target and re.fullmatch(r"10\.5281/zenodo\.\d+", str(c["doi"]))
     assert c["license"] == "AGPL-3.0-or-later" and c["repository-code"] == "https://github.com/prayoga-qp/prayoga"
     assert [(a["given-names"], a["family-names"]) for a in c["authors"]] == [("Sundeep", "Kapila"),
                                                                            ("Bhaskaran", "Muralidharan")]

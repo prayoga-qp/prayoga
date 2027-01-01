@@ -27,7 +27,7 @@ except ImportError:
 from .core.calculator import Calculator, Cost, Issue, Requires, Result
 from .core.runner import FORMAT, load_result, prepare, run, run_many, save_result
 
-__version__ = "1.0.0"
+__version__ = "1.0.1.dev0"
 FAMILIES = {
     "electronic": "Electronic structure",
     "geometric": "Berry phase and topology",

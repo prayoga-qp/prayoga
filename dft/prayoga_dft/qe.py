@@ -29,7 +29,7 @@ import math
 import os
 import re
 from dataclasses import dataclass, asdict
-from typing import Mapping, Optional
+from typing import Mapping, Optional, Sequence
 
 import numpy as np
 from prayoga_branding.formats import same_format
@@ -125,6 +125,8 @@ CELL_DEFAULTS = {"cell_dofree": "all", "press": 0.0, "press_conv_thr": 0.5, "cel
 PULAY_FACTOR = 1.3                  # a cell relaxation wants ecutwfc about this x the files' suggested (Pulay stress)
 CELL_CONV_THR = 1e-10               # SCF conv_thr (Ry, per atom) for converged stresses
 DEFECT_MAX_BYTES = 20_000          # the informative defect field (prayoga_dft.qe_defects) as JSON
+STARTING_CHARGE_TOL = 1e-3         # e: a file whose atomic charge differs from its valence by more gets a correction
+STARTING_CHARGE_MODES = ("auto", "off")
 SURFACE_MAX_BYTES = 40_000         # the informative surface field (prayoga_dft.qe_surfaces) as JSON
 # accuracy presets (prayoga_dft.qe_library.apply_protocol applies one to a recipe): which library kind of the server's
 # (SSSP efficiency / precision), which cutoff level of the library (a level it does not have: the normal cutoffs x
@@ -363,7 +365,7 @@ def normalize(recipe: Mapping) -> tuple:
         out.err("format.version", "version", f"recipe version {ver!r} is not supported (this program reads {VERSION})")
     known = {"format", "version", "name", "description", "protocol", "structure", "species", "spin", "hubbard",
              "cutoffs", "occupations", "electrons", "scf", "bands", "projwfc", "dos", "relax", "defect", "surface",
-             "spin_texture", "phonons", "extra"}
+             "spin_texture", "phonons", "starting_charge", "extra"}
     for k in r:
         if k not in known:
             out.err("unknown_field", str(k), f"unknown field {k!r} (fields: {', '.join(sorted(known))})")
@@ -409,7 +411,8 @@ def normalize(recipe: Mapping) -> tuple:
             out.err("species.duplicate", where, f"species {label!r} is listed twice")
         seen.add(label)
         for k in sp:
-            if k not in ("label", "element", "mass", "pseudo", "starting_magnetization", "angle1", "angle2"):
+            if k not in ("label", "element", "mass", "pseudo", "starting_magnetization", "angle1", "angle2",
+                         "starting_charge"):
                 out.err("species.unknown_field", f"{where}.{k}", f"unknown species field {k!r}")
         pseudo = sp.get("pseudo")
         if not pseudo:
@@ -424,11 +427,26 @@ def normalize(recipe: Mapping) -> tuple:
         if mag is not None and not -1.0 <= mag <= 1.0:
             out.err("species.magnetization", f"{where}.starting_magnetization",
                     f"starting_magnetization is a fraction between -1 and 1 (got {mag})")
+        sc = sp.get("starting_charge", "auto")
+        if isinstance(sc, str) and sc.lower() in STARTING_CHARGE_MODES:
+            sc = sc.lower()
+        elif sc is not False:
+            sc = _num(sc, f"{where}.starting_charge", out, code="species.starting_charge")
+        else:
+            sc = "off"
         species.append({"label": label, "element": el, "mass": mass, "pseudo": pseudo,
-                        "starting_magnetization": mag,
+                        "starting_magnetization": mag, "starting_charge": sc,
                         "angle1": _num(sp.get("angle1"), f"{where}.angle1", out, allow_none=True),
                         "angle2": _num(sp.get("angle2"), f"{where}.angle2", out, allow_none=True)})
     n["species"] = species
+    mode = r.get("starting_charge", "auto")
+    if mode is False:
+        mode = "off"
+    if not isinstance(mode, str) or mode.lower() not in STARTING_CHARGE_MODES:
+        out.err("starting_charge", "starting_charge", "starting_charge: auto (each species' atomic charge made its "
+                                                      "valence where its file holds less or more) or off")
+        mode = "auto"
+    n["starting_charge"] = mode.lower()
     labels = [s["label"] for s in species]
 
     # ---------------------------------------------------------------------------------- structure
@@ -1351,7 +1369,40 @@ def read_upf_info(source) -> dict:
             info["wavefunctions"].append({"label": "", "l": -1})
     if info["has_so"] and info["relativistic"] in (None, "scalar"):
         info["relativistic"] = "full"
+    info["rhoatom_charge"] = rhoatom_charge(text)
     return info
+
+
+def _upf_numbers(text: str, tag: str) -> Optional[list]:
+    m = re.search(rf"<{tag}\b[^>]*>(.*?)</{tag}>", text, flags=re.S)
+    if not m:
+        return None
+    try:
+        return [float(x.replace("D", "E").replace("d", "e")) for x in m.group(1).split()]
+    except ValueError:
+        return None
+
+
+def simpson(f: Sequence[float], rab: Sequence[float]) -> float:
+    """Quantum ESPRESSO's simpson (upflib/simpsn.f90): the integral of f on a radial mesh with weights rab; an even
+    number of points drops the last one, as pw.x does."""
+    n = min(len(f), len(rab))
+    total, f3 = 0.0, f[0] * rab[0] / 3.0
+    for i in range(1, n - 1, 2):
+        f1 = f3
+        f2 = f[i] * rab[i] / 3.0
+        f3 = f[i + 1] * rab[i + 1] / 3.0
+        total += f1 + 4.0 * f2 + f3
+    return total
+
+
+def rhoatom_charge(text: str) -> Optional[float]:
+    """The charge of a UPF file's atomic density, Q = integral of PP_RHOATOM over the mesh (PP_RAB), as pw.x starts
+    from it; None when the file has no PP_RHOATOM or PP_RAB (UPF v1 and v2)."""
+    rho, rab = _upf_numbers(text, "PP_RHOATOM"), _upf_numbers(text, "PP_RAB")
+    if not rho or not rab:
+        return None
+    return simpson(rho, rab)
 
 
 def scalar_twin(pseudos, name):
@@ -1386,6 +1437,35 @@ def valence_electrons(norm: Mapping, pseudos) -> Optional[float]:
         zs[s["label"]] = float(info["z_valence"])
     nel = sum(zs.get(a["species"], 0.0) for a in norm["structure"]["atoms"])
     return nel - float(norm["extra"]["system"].get("tot_charge", 0.0))
+
+
+def starting_charges(norm: Mapping, pseudos) -> tuple:
+    """({label: pw.x starting_charge}, [why for each automatic one]) for the inputs that start from atomic charges.
+    A UPF file whose atomic density holds Q electrons, Q != its valence zp by more than 1e-3, gets
+    starting_charge = zp - zp^2 / Q: pw.x then scales that species' atomic charge to zp, so every species starts with
+    its own valence instead of the total being scaled uniformly (which, in a cell that mixes materials, puts electrons
+    on the wrong side - a metal / semiconductor junction started 3 electrons off with ultrasoft files that hold about
+    one electron less than their valence). A species' own number overrides; "off" (a species' or the recipe's) leaves
+    it out; files without PP_RHOATOM are skipped."""
+    out, why = {}, []
+    if norm.get("starting_charge", "auto") == "off":
+        return out, why
+    for s in norm["species"]:
+        sc = s.get("starting_charge", "auto")
+        if sc == "off":
+            continue
+        if isinstance(sc, (int, float)):
+            out[s["label"]] = float(sc)
+            continue
+        info = _pseudo_lookup(pseudos, s["pseudo"]) or {}
+        q, zp = info.get("rhoatom_charge"), info.get("z_valence")
+        if q is None or zp is None or q <= 0:
+            continue
+        if abs(q - zp) > STARTING_CHARGE_TOL:
+            out[s["label"]] = zp - zp * zp / q
+            why.append({"label": s["label"], "pseudo": s["pseudo"], "charge": q, "valence": zp,
+                        "starting_charge": out[s["label"]]})
+    return out, why
 
 
 def occupied_bands(norm: Mapping, nelec: Optional[float]) -> Optional[int]:
@@ -1635,9 +1715,30 @@ def _check_pseudos(norm, out, pseudos):
         if (info.get("pseudo_type") or "").upper() in ("US", "PAW") and ecutrho < 8 * ecutwfc - 1e-9:
             out.warn("cutoff.ratio", "cutoffs.ecutrho", f"{s['pseudo']} is {info['pseudo_type']}: ecutrho is "
                      f"usually 8-12 x ecutwfc ({8 * ecutwfc:g}-{12 * ecutwfc:g} Ry)")
+    _note_starting_charges(norm, out, pseudos)
     if len(functionals) > 1:
         out.warn("pseudo.functionals", "species", "the pseudopotentials were made with different functionals ("
                  + ", ".join(sorted(functionals)) + "): pw.x stops unless extra.system.input_dft is set")
+
+
+def _note_starting_charges(norm, out, pseudos) -> None:
+    """The Check's notes on the starting charges: the species corrected (and why), and the files that could not be
+    checked (no PP_RHOATOM)."""
+    if norm.get("starting_charge") == "off":
+        return
+    _, why = starting_charges(norm, pseudos)
+    if why:
+        out.note("pseudo.starting_charge", "species", "starting charges set so each species starts from its own "
+                 "valence (pw.x scales the total otherwise): " + "; ".join(
+                     f"{w['label']} - {w['pseudo']} holds {w['charge']:.4f} of {w['valence']:g} electrons, "
+                     f"starting_charge {w['starting_charge']:.4f}" for w in why)
+                 + " (species.<label>.starting_charge overrides; starting_charge: off leaves them out)")
+    skipped = [s["label"] for s in norm["species"] if s.get("starting_charge", "auto") == "auto"
+               and (_pseudo_lookup(pseudos, s["pseudo"]) or {}).get("z_valence") is not None
+               and (_pseudo_lookup(pseudos, s["pseudo"]) or {}).get("rhoatom_charge") is None]
+    if skipped:
+        out.note("pseudo.no_rhoatom", "species", f"{', '.join(skipped)}: the file has no atomic density "
+                 "(PP_RHOATOM) - its starting charge is not checked")
 
 
 def _library_cutoffs(pseudos, name):
@@ -1881,7 +1982,10 @@ def render_inputs(recipe, *, prefix: str = "pwscf", outdir: str = "./tmp", pseud
         lines += [f"  {k} = {_fortran(v)}" for k, v in norm["extra"]["control"].items()]
         return "&CONTROL\n" + "\n".join(lines) + "\n/\n"
 
-    def system(nbnd):
+    charges = starting_charges(norm, pseudos)[0] if pseudos is not None else {}
+    from_file = str(norm["extra"]["electrons"].get("startingpot", "")).strip("'\"").lower() == "file"
+
+    def system(nbnd, atomic_start=False):
         lat = st["lattice"]
         lines = [f"  ibrav = {lat['ibrav']}"]
         if lat["style"] == "celldm":
@@ -1905,6 +2009,10 @@ def render_inputs(recipe, *, prefix: str = "pwscf", outdir: str = "./tmp", pseud
                     for ang in ("angle1", "angle2"):
                         if s[ang] is not None:
                             lines.append(f"  {ang}({i}) = {_fortran(float(s[ang]))}")
+        if atomic_start and not from_file:          # the runs that start from atomic charges (scf, relax)
+            for i, s in enumerate(norm["species"], 1):
+                if s["label"] in charges:
+                    lines.append(f"  starting_charge({i}) = {_fortran(float(round(charges[s['label']], 8)))}")
         cut = norm["cutoffs"]
         lines.append(f"  ecutwfc = {_fortran(cut['ecutwfc'])}")
         if cut["ecutrho"] is not None:
@@ -1957,7 +2065,7 @@ def render_inputs(recipe, *, prefix: str = "pwscf", outdir: str = "./tmp", pseud
         k_path.append("  " + " ".join(_coord(x) for x in p["k"]) + f" {p['n']}" + (f" ! {p['label']}" if p["label"]
                                                                                     else ""))
     k_bands = "\n".join(k_path) + "\n"
-    scf = control("scf") + system(norm["scf"]["nbnd"]) + electrons("scf") + cards() + k_scf
+    scf = control("scf") + system(norm["scf"]["nbnd"], True) + electrons("scf") + cards() + k_scf
     bands = control("bands") + system(norm["bands"]["nbnd"]) + electrons("bands") + cards() + k_bands
     proj = ("&PROJWFC\n" + f"  prefix = '{prefix}'\n" + f"  outdir = '{outdir}'\n" + "  filproj = 'qe_proj'\n"
             + f"  lsym = {_fortran(norm['projwfc']['lsym'])}\n" + f"  DeltaE = {_fortran(float(norm['projwfc']['deltae']))}\n"
@@ -1970,11 +2078,11 @@ def render_inputs(recipe, *, prefix: str = "pwscf", outdir: str = "./tmp", pseud
                        + f"  press = {_fortran(float(cell['press']))}\n"
                        + f"  press_conv_thr = {_fortran(float(cell['press_conv_thr']))}\n"
                        + f"  cell_factor = {_fortran(float(cell['cell_factor']))}\n/\n")
-            out[RELAX_INPUT] = (control("vc-relax") + system(norm["scf"]["nbnd"]) + electrons("scf")
+            out[RELAX_INPUT] = (control("vc-relax") + system(norm["scf"]["nbnd"], True) + electrons("scf")
                                 + "&IONS\n  ion_dynamics = 'bfgs'\n/\n" + cell_nl + cards(set(relax_fixed_atoms(norm)))
                                 + k_scf)
         else:
-            out[RELAX_INPUT] = (control("relax") + system(norm["scf"]["nbnd"]) + electrons("scf")
+            out[RELAX_INPUT] = (control("relax") + system(norm["scf"]["nbnd"], True) + electrons("scf")
                                 + "&IONS\n  ion_dynamics = 'bfgs'\n/\n" + cards(set(relax_fixed_atoms(norm))) + k_scf)
     if norm["dos"]:                      # pw.x nscf on a uniform mesh after the path (its XML is copied by then)
         dkm = dos_kmesh(norm)
@@ -2443,7 +2551,7 @@ def recipe_from_pw_inputs(scf_text: str, bands_text: Optional[str] = None, *, na
                 out.note("import.if_pos", "ATOMIC_POSITIONS", "fixed-coordinate flags ignored (no relaxation here)")
     labels = list(species)
     for key, v in sysn.items():
-        m = re.match(r"(starting_magnetization|angle1|angle2)\((\d+)\)", key)
+        m = re.match(r"(starting_magnetization|angle1|angle2|starting_charge)\((\d+)\)", key)
         if m and 1 <= int(m.group(2)) <= len(labels):
             species[labels[int(m.group(2)) - 1]][m.group(1)] = v
     rec["structure"] = {"lattice": lat, "positions": units, "atoms": atoms}
@@ -2508,7 +2616,7 @@ def recipe_from_pw_inputs(scf_text: str, bands_text: Optional[str] = None, *, na
                                    ("system", sysn, handled),
                                    ("electrons", ele, {"conv_thr", "mixing_beta", "diago_full_acc"})):
         for k, v in entries.items():
-            if k in skip or re.match(r"(celldm|starting_magnetization|angle1|angle2|hubbard_\w+)\(", k):
+            if k in skip or re.match(r"(celldm|starting_magnetization|angle1|angle2|starting_charge|hubbard_\w+)\(", k):
                 continue
             if k in EXTRA_KEYS[nl_name]:
                 extra[nl_name][k] = v

@@ -2,7 +2,7 @@
   "name": "prayoga-web",
   "private": true,
   "license": "AGPL-3.0-or-later",
-  "version": "1.0.0",
+  "version": "1.0.1-dev.0",
   "description": "PRAYOGA (Platform for Research and Academia: Yoga of Gyana and Application) web front end: login, workspace, jobs, admin panel",
   "type": "module",
   "engines": {

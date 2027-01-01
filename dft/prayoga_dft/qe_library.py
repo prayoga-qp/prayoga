@@ -44,7 +44,7 @@ from typing import Iterable, Optional
 
 import prayoga_dft.qe as Q
 
-INDEX_VERSION = 2                    # 2: beta_l (the projectors, for the memory estimate)
+INDEX_VERSION = 3                    # 2: beta_l (the projectors, for the memory estimate); 3: rhoatom_charge
 _UPF = re.compile(r".+\.upf$", re.IGNORECASE)
 
 

@@ -119,6 +119,7 @@ bands:
 | `relax` | relax the atoms (and the cell) first (below), or `true` | none |
 | `spin_texture` | the spin texture of the bands (`spin: soc` or `noncollinear`; below), or `true` | none |
 | `phonons` | phonons after the SCF - by DFPT (ph.x, q2r.x, matdyn.x) or by finite displacements (phonopy; below) -, or `true` for the defaults | none |
+| `starting_charge` | `auto`: a species whose pseudopotential file's atomic density holds more or less charge than its valence (by more than 1e-3) starts from its own valence (pw.x's `starting_charge`, set per species); `off` leaves it to pw.x, which scales the total (in a cell that mixes materials that puts electrons on the wrong side) | `auto` |
 | `defect` | what the defect builder made (informative; not read by pw.x) | none |
 | `surface` | what the surface builder made (informative; a slab also gets the work function from pp.x) | none |
 | `extra` | expert pw.x keywords from an allowed list (below) | none |
@@ -148,6 +149,7 @@ bands:
 | `label` | the species label (when species are given as a list; the key otherwise). A label is an element symbol plus an optional one-character tag: `Fe1`, `Mn_` |
 | `starting_magnetization` | −1 … 1, as pw.x (spin `collinear`, `noncollinear`, `soc`) |
 | `angle1`, `angle2` | direction of the starting moment in degrees (non-collinear), as pw.x |
+| `starting_charge` | this species' pw.x `starting_charge`: a number overrides the automatic one, `off` leaves it out, `auto` (the default) as the recipe's `starting_charge` |
 
 <!-- fields: qe.hubbard -->
 | `hubbard.` | Meaning |

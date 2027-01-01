@@ -145,10 +145,13 @@ SCF_MODES = ("reuse", "continue")         # a run from an earlier SCF: its densi
 _STARTINGPOT = re.compile(r"^\s*startingpot\s*=.*\n", re.M | re.I)
 
 
+_STARTING_CHARGE = re.compile(r"^\s*starting_charge\(\d+\)\s*=.*\n", re.M | re.I)
+
+
 def start_from_density(scf_in: str) -> str:
     """An SCF input that starts from the charge density in its outdir (pw.x startingpot = 'file'): any startingpot of
-    the recipe's replaced."""
-    text = _STARTINGPOT.sub("", scf_in)
+    the recipe's replaced, the starting charges (for atomic charges only) left out."""
+    text = _STARTING_CHARGE.sub("", _STARTINGPOT.sub("", scf_in))
     m = re.search(r"^&ELECTRONS[^\n]*\n", text, re.M | re.I)
     if not m:
         raise ValueError("the SCF input has no &ELECTRONS namelist")

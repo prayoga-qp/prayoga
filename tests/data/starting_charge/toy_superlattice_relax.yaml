@@ -1,0 +1,70 @@
+format: prayoga-qe-recipe
+version: 1
+name: Toy hexagonal superlattice (V / Ga, Se interfaces, Co / Se), relaxation
+description: 'Synthetic test fixture for the starting charges: a made-up [0001] superlattice with two magnetic species pairs
+  and made-up stand-in pseudopotential files (tests/test_qe_starting_charge.py). Not a studied material; the positions and
+  the Hubbard U are made up.'
+structure:
+  lattice: {ibrav: 4, a: 4.0, c: 36.0}
+  positions: crystal
+  atoms:
+  - [V1, 0.0, 0.0, 0.0]
+  - [Ga, 0.333333333333, 0.666666666667, 0.041666666667]
+  - [V2, 0.0, 0.0, 0.083333333333]
+  - [Ga, 0.666666666667, 0.333333333333, 0.125]
+  - [V1, 0.0, 0.0, 0.166666666667]
+  - [Ga, 0.333333333333, 0.666666666667, 0.208333333333]
+  - [V2, 0.0, 0.0, 0.25]
+  - [Se, 0.666666666667, 0.333333333333, 0.291666666667]
+  - [Co1, 0.0, 0.0, 0.333333333333]
+  - [Se, 0.333333333333, 0.666666666667, 0.375]
+  - [Co2, 0.0, 0.0, 0.416666666667]
+  - [Se, 0.666666666667, 0.333333333333, 0.458333333333]
+  - [Co1, 0.0, 0.0, 0.5]
+  - [Se, 0.333333333333, 0.666666666667, 0.541666666667]
+  - [Co2, 0.0, 0.0, 0.583333333333]
+  - [Se, 0.666666666667, 0.333333333333, 0.625]
+  - [V1, 0.0, 0.0, 0.666666666667]
+  - [Ga, 0.333333333333, 0.666666666667, 0.708333333333]
+  - [V2, 0.0, 0.0, 0.75]
+  - [Ga, 0.666666666667, 0.333333333333, 0.791666666667]
+  - [V1, 0.0, 0.0, 0.833333333333]
+  - [Ga, 0.333333333333, 0.666666666667, 0.875]
+  - [V2, 0.0, 0.0, 0.916666666667]
+  - [Ga, 0.666666666667, 0.333333333333, 0.958333333333]
+species:
+  V1: {pseudo: v_toy.uspp.UPF, starting_magnetization: 0.6}
+  V2: {pseudo: v_toy.uspp.UPF, starting_magnetization: -0.6}
+  Co1: {pseudo: co_toy.uspp.UPF, starting_magnetization: 0.6}
+  Co2: {pseudo: co_toy.uspp.UPF, starting_magnetization: -0.6}
+  Ga: {pseudo: ga_toy.uspp.UPF}
+  Se: {pseudo: se_toy.uspp.UPF}
+spin: collinear
+cutoffs: {ecutwfc: 60, ecutrho: 720}
+occupations: {kind: smearing, smearing: mv, degauss: 0.01}
+electrons: {conv_thr: 1.0e-09, mixing_beta: 0.15}
+scf:
+  kmesh: [10, 10, 1]
+hubbard:
+  projector: ortho-atomic
+  u: {Co1-3d: 4.0, Co2-3d: 4.0}
+  source: made up (test fixture)
+bands:
+  nbnd: auto
+  path:
+    units: crystal_b
+    points:
+    - [0.0, 0.0, 0.0, 12, G]
+    - [0.5, 0.0, 0.0, 7, M]
+    - [0.333333, 0.333333, 0.0, 14, K]
+    - [0.0, 0.0, 0.0, 1, G]
+projwfc: {deltae: 0.02}
+dos:
+  kmesh: [12, 12, 2]
+relax:
+  forc_conv_thr: 0.001
+  etot_conv_thr: 1.0e-05
+  nstep: 40
+  cell: {cell_dofree: z, press: 0.0, press_conv_thr: 0.5}
+extra:
+  electrons: {mixing_mode: local-TF, mixing_ndim: 12, electron_maxstep: 200}

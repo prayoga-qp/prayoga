@@ -29,6 +29,11 @@ dependencies = [
     "fortio>=0.4",
 ]
 
+[project.urls]
+Homepage = "https://prayoga-qp.in"
+Repository = "https://github.com/prayoga-qp/prayoga"
+Source = "https://github.com/prayoga-qp/prayoga/tree/main/wbdriver"
+
 [project.scripts]
 prayoga-wb = "prayoga_wb.server:main"
 

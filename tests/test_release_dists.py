@@ -27,13 +27,15 @@ DEPS = {"prayoga-core": ["numpy>=1.21", "skfitter==1.1.5", 'pytest; extra == "te
         "prayoga": ["prayoga-core==1.0.0"], "prayoga-wb": ["numpy>=2.0", "wannierberri==26.11"]}
 
 
-def _meta(name, version, deps):
+def _meta(name, version, deps, urls=True):
     head = [f"Metadata-Version: 2.4", f"Name: {name}", f"Version: {version}", f"License-Expression: {LIC[name]}",
             "Description-Content-Type: text/markdown"] + [f"Requires-Dist: {d}" for d in deps]
+    if urls:
+        head += ["Project-URL: Homepage, https://prayoga-qp.in", "Project-URL: Repository, " + C.REPOSITORY]
     return "\n".join(head) + "\n\n# " + name + "\n"
 
 
-def make(folder, version="1.0.0", deps=None, extra=(), drop=()):
+def make(folder, version="1.0.0", deps=None, extra=(), drop=(), no_urls=()):
     """The six files of a release; extra: "<project>|wheel|<file>" / "<project>|sdist|<file>" added, drop: files of
     MUST left out of the wheels."""
     deps = {**DEPS, **(deps or {})}
@@ -43,10 +45,11 @@ def make(folder, version="1.0.0", deps=None, extra=(), drop=()):
         with zipfile.ZipFile(os.path.join(folder, f"{mod}-{version}-py3-none-any.whl"), "w") as z:
             for f in [m for m in must if m not in drop] + more["wheel"]:
                 z.writestr(f, b"x")
-            z.writestr(f"{mod}-{version}.dist-info/METADATA", _meta(name, version, deps[name]))
+            z.writestr(f"{mod}-{version}.dist-info/METADATA", _meta(name, version, deps[name], name not in no_urls))
             z.writestr(f"{mod}-{version}.dist-info/licenses/LICENSE", "licence")
         with tarfile.open(os.path.join(folder, f"{mod}-{version}.tar.gz"), "w:gz") as t:
-            sd = {"PKG-INFO": _meta(name, version, deps[name]).encode(), "LICENSE": b"licence", "pyproject.toml": b""}
+            sd = {"PKG-INFO": _meta(name, version, deps[name], name not in no_urls).encode(), "LICENSE": b"licence",
+                  "pyproject.toml": b""}
             sd.update({f: b"x" for f in more["sdist"]})
             for n, data in sd.items():
                 info = tarfile.TarInfo(f"{mod}-{version}/{n}")
@@ -58,6 +61,22 @@ def test_a_good_release_passes(tmp_path):
     make(tmp_path)
     summary, problems = C.check(str(tmp_path), "1.0.0")
     assert problems == [] and len(summary) == 6
+
+
+def test_every_distribution_links_to_the_repository(tmp_path):
+    """prayoga-wb 1.0.0 went to PyPI without "Project links" (no [project.urls]): each file must name the repository."""
+    make(tmp_path, no_urls=("prayoga-wb",))
+    _, problems = C.check(str(tmp_path), "1.0.0")
+    assert len(problems) == 2 and all("prayoga_wb-1.0.0" in p and "no project link" in p for p in problems), problems
+
+
+def test_the_pyprojects_have_the_links():
+    import tomllib
+    for rel in ("pyproject.toml", os.path.join("packaging", "meta-prayoga", "pyproject.toml"),
+                os.path.join("wbdriver", "pyproject.toml")):
+        with open(os.path.join(ROOT, rel), "rb") as fh:
+            urls = tomllib.load(fh)["project"].get("urls") or {}
+        assert C.REPOSITORY in urls.values() and urls.get("Homepage") == "https://prayoga-qp.in", rel
 
 
 def test_git_dependency_is_refused(tmp_path):

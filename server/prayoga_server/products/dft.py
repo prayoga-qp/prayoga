@@ -989,6 +989,10 @@ def admit_qe(db, user, limits: dict) -> None:
     s = get_settings()
     if not s.qe_available:
         raise ValueError("Quantum ESPRESSO is not installed on this server yet.")
+    from ..workdirs import full_message
+    full = full_message()                               # the work folder at its cap (PRAYOGA_WORK_MAX_GB)
+    if full:
+        raise ValueError(full)
     b = qe_budget(db, user, limits)
     if b["used"] >= b["hours"]:
         if b["hours"] <= 0:

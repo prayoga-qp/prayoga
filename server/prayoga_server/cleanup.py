@@ -13,6 +13,8 @@
    their files are deleted.
 3. Uploads that were started but never completed are removed after ``pending_upload_ttl_hours``.
 4. Jobs left "running" by a worker that died are marked failed (also every few minutes: ``reap_stale_jobs``).
+5. The work folder: folders of jobs that are not queued or running and expired kept folders are removed (also every
+   10 minutes and at each worker's start: ``workdirs.sweep``).
 """
 from __future__ import annotations
 
@@ -149,6 +151,16 @@ def run_cleanup(factory=None, storage: Optional[Storage] = None, now: Optional[d
 
         if not dry_run:
             report["stale_jobs"] = reap_stale_jobs(db, now)
+        try:
+            from .workdirs import notify_admins, sweep
+            w = sweep(db, dry_run=dry_run)
+            report["work_removed"], report["work_removed_gb"] = len(w["removed"]), w["removed_gb"]
+            report["work_gb"] = w["usage"]["gb"]
+            if not dry_run:
+                notify_admins(db, w["usage"])
+        except Exception as exc:  # noqa: BLE001  (the retention clean-up must not stop on the work folder)
+            log.warning("work folder sweep failed: %s", exc)
+        if not dry_run:
             audit(db, None, "cleanup.run", "", **{k: v for k, v in report.items() if k != "dry_run"})
         db.commit()
     report["deleted_mb"] = round(report["deleted_mb"], 3)

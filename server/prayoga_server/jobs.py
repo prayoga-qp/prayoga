@@ -195,6 +195,8 @@ def execute_job(job_id: str, factory=None, storage: Optional[Storage] = None, wo
         beat.stop()
         cpu = time.process_time() - cpu0 + ctx.extra_cpu_seconds
         shutil.rmtree(workdir, ignore_errors=True)
+        if os.path.exists(workdir):          # a file still open (a child program): the sweep removes it later
+            logging.getLogger(__name__).warning("job %s: its work folder %s could not be removed now", job_id, workdir)
 
     result, error, log_text = clean_text(result), clean_text(error), clean_text(ctx.log_text())
     try:

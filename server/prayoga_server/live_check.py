@@ -64,6 +64,7 @@ def checks(send_test: str = "", now: datetime.datetime | None = None) -> List[Tu
             current = db.execute(sa.text("SELECT version_num FROM alembic_version")).scalar()
         except Exception as exc:  # noqa: BLE001
             current = f"unreadable ({type(exc).__name__})"
+            db.rollback()                    # PostgreSQL aborts the transaction on an error: the other checks need a new one
         head = _head()
         out.append(("OK" if current == head else "FAIL", "database migration", f"{current} (newest {head})"))
         from .site import LABELS, class_data, switch_problem
@@ -107,6 +108,15 @@ def checks(send_test: str = "", now: datetime.datetime | None = None) -> List[Tu
                 out.append(("OK" if ok else "WARN", "Keycloak", f"issuer {s.oidc_issuer} answers"))
             except Exception as exc:  # noqa: BLE001
                 out.append(("FAIL", "Keycloak", f"issuer {s.oidc_issuer} does not answer ({type(exc).__name__})"))
+        from .workdirs import usage, WARN_SHARE
+        u = usage()
+        cap = u.get("cap_gb") or 0
+        level = "FAIL" if cap and u["gb"] >= cap else "WARN" if (cap and u["gb"] >= WARN_SHARE * cap) or not cap else "OK"
+        out.append((level, "work folder", f"{u['gb']:.3g} GB (kept folders {u['kept_gb']:.3g} GB, measured "
+                    f"{u.get('measured_at') or 'not yet'})" + (f" of {cap:g} GB allowed" if cap else
+                    "; no cap: set PRAYOGA_WORK_MAX_GB below the host drive's free space (inside Docker Desktop the "
+                    "containers see a virtual disk)") + (f"; the containers' disk: {u['free_gb']:.0f} GB free"
+                                                        if u.get("free_gb") is not None else "")))
         students = db.query(User).filter(User.student_signup.is_(True)).count()
         if s.site == "research":                      # no tick boxes: the registration form leaves them out
             out.append(("OK", "sign-up tick boxes", "not used on a research site"))

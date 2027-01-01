@@ -78,6 +78,10 @@ class Settings(BaseSettings):
     s3_public_endpoint_url: Optional[str] = None       # endpoint browsers use for presigned links, if different
     upload_url_ttl_s: int = 900
     work_dir: str = "./data/work"                      # scratch space of the workers
+    # the most the work folder may hold, GB (0: no cap). Inside Docker Desktop the containers see a virtual disk
+    # (df there shows its size, ~1 TB, not the host drive's free space), so set this below the host drive's free space:
+    # new QE jobs are refused above it, and administrators are told at 90 % (workdirs.py)
+    work_max_gb: float = 0.0
     # model files the API reads itself (Properties / NEGF checks; model_files.py): uploads larger than this are
     # refused (models made or imported on this server are not: they are the server's own); the memory one read may
     # take (0: half of what is free now); how many models stay loaded

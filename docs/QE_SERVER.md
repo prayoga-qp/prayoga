@@ -12,7 +12,7 @@ is general (`dft`): each run names its code (`qe` today), so another code can be
 
 Optional steps after the band projections do not fail a run: the spin texture (bands.x), the work function (pp.x),
 the moments per atom and the **density of states** (projwfc.x on the DOS k-mesh: "d_matrix: D_S not orthogonal"
-stopped the CrSb / MnTe runs of 23 Dec 2026) end with a warning, and the run succeeds with what it has.
+stopped hexagonal runs of Dec 2026) end with a warning, and the run succeeds with what it has.
 
 A failed run keeps, in its project, `<seed>_qe_failed.zip`: every input and output file, the programs' error
 streams, Quantum ESPRESSO's CRASH file(s) (the message of the process that stopped), the recipe and the job log; and,

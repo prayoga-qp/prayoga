@@ -15,7 +15,7 @@ depth (a job's params, a project export, a run's recipe.json); `.zip` files are 
 read. Two ways to run it:
 
     # a folder (recursively): recipe files, exports, run zips
-    python tools/wb_audit/wannier_recipe_fields.py --folder "H:/Shared drives/Research Data/EuMn2Bi2"
+    python tools/wb_audit/wannier_recipe_fields.py --folder "<folder of the EuMn2Bi2 data set>"
     # a server's stored Wannier jobs (jobs table, product 'wannier'), in the API container: copy the script in, then
     # run it (tools/wb_audit/README.md; a server from before the rename: the same commands, its compose project)
     docker compose -f deploy/docker-compose.yml --env-file deploy/.env cp tools/wb_audit/wannier_recipe_fields.py api:/tmp/wannier_recipe_fields.py

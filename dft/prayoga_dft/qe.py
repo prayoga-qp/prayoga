@@ -937,7 +937,7 @@ def spin_map_points(cell, sm: Mapping) -> list:
 
 # ibrav 0 vectors close to a Bravais lattice but not on it (rounded or hand-written vectors): pw.x then finds fewer
 # symmetries than the crystal has, or nearly-symmetric operations that projwfc.x refuses ("d_matrix: D_S not
-# orthogonal", the CrSb / MnTe runs of 23 Dec 2026). Close: lengths within NEAR_REL, angles within NEAR_DEG of the
+# orthogonal", hexagonal cells in runs of Dec 2026). Close: lengths within NEAR_REL, angles within NEAR_DEG of the
 # lattice's; exact: within EXACT_REL / EXACT_DEG (no warning).
 NEAR_REL, NEAR_DEG = 1e-3, 0.05
 EXACT_REL, EXACT_DEG = 1e-8, 1e-6

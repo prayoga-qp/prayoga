@@ -35,7 +35,7 @@ folder): set variables with `$env:QE_AVAILABLE="true"` (they last for that windo
 All commands below run in a WSL terminal, in the repository folder:
 
 ```bash
-cd "/mnt/c/Users/sunde/OneDrive - Harvard University/Research/NQM/PRAYOG-Code"
+cd "/mnt/c/Users/<you>/<path to>/prayoga"
 git checkout main && git pull            # or pull in GitHub Desktop first
 mkdir -p build/qe5-results/wsl
 ```
@@ -138,7 +138,7 @@ export QE_NPROCS=4 QE_CPUS=4; docker compose -f deploy/docker-compose.local.yml 
 **A9. Collect the results and make the report.**
 
 ```bash
-mv /mnt/c/Users/sunde/Downloads/*_qe_run*.zip build/qe5-results/wsl/
+mv /mnt/c/Users/<you>/Downloads/*_qe_run*.zip build/qe5-results/wsl/
 docker compose -f deploy/docker-compose.local.yml --profile qe logs --no-color worker-qe > build/qe5-results/wsl/worker-qe.log
 python3 tools/qe_pilot/report.py build/qe5-results/wsl --out build/qe5-results/wsl
 ```
@@ -212,7 +212,7 @@ docker stats --no-stream            # during a run: worker-qe near 400 % CPU, me
 
 ```bash
 mkdir -p build/qe5-results/azure && scp azureuser@<server>:/tmp/worker-qe.log build/qe5-results/azure/
-mv /mnt/c/Users/sunde/Downloads/*_qe_run*.zip build/qe5-results/azure/
+mv /mnt/c/Users/<you>/Downloads/*_qe_run*.zip build/qe5-results/azure/
 python3 tools/qe_pilot/report.py build/qe5-results/azure --out build/qe5-results/azure
 ```
 

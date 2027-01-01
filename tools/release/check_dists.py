@@ -38,6 +38,7 @@ MUST = {
 NEVER = re.compile(r"(^|/)(tests?|examples|server|web|deploy|node_modules|Claude outputs)/|\.env$|\.pyc$")
 NOT_IN_WB = re.compile(r"^(irrep|ray)\b", re.IGNORECASE)
 BIG = 5 * 1024 * 1024
+REPOSITORY = "https://github.com/prayoga-qp/prayoga"      # every distribution links to it (PyPI's Project links)
 DIRECT = re.compile(r"^\s*[A-Za-z0-9._-]+(\[[^\]]*\])?\s*@")          # PEP 508 direct reference: name @ url
 
 
@@ -96,6 +97,10 @@ def check(folder, version):
         if name == "prayoga-wb":
             problems += [f"{f}: prayoga-wb must not depend on {r!r} (WannierBerri boundary)"
                          for r in reqs if NOT_IN_WB.match(r) and "extra ==" not in r]
+        urls = [u.split(",", 1)[-1].strip() for u in meta.get_all("Project-URL") or []]
+        if REPOSITORY not in urls:
+            problems.append(f"{f}: no project link to {REPOSITORY} (pyproject.toml [project.urls]; PyPI's "
+                            f"\"Project links\")")
         if not meta.get("Description") and not meta.get_payload():
             problems.append(f"{f}: no description (README) for its PyPI page")
         problems += [f"{f}: {n} is {s / 1024 / 1024:.1f} MB (more than 5 MB)" for n, s in names if s > BIG]

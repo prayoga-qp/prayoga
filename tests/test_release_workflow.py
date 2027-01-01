@@ -5,6 +5,7 @@ publishers are registered with (workflow file, environments, repository), what m
 import os
 import re
 
+import pytest
 import yaml
 
 import _paths
@@ -104,3 +105,72 @@ def test_release_notes():
         N.notes("1.1.0rc1", strict=True, text=text)
     assert N.notes("1.0.0").startswith("v1.0.0")                       # docs/RELEASE_NOTES.md itself
     assert os.path.isfile(os.path.join(ROOT, "deploy", "notices", "qe-worker.md"))
+
+
+def test_the_github_release_survives_a_partial_re_run():
+    """1.0.0: after "Re-run failed jobs" of an image job the release job was skipped. It reads no output of another
+    job, checks the results of the jobs before it itself (so a re-run job that succeeds counts), and takes its
+    version from the tag."""
+    job = _wf()["jobs"]["github-release"]
+    text = yaml.safe_dump(job)
+    assert "outputs" not in text, "the release job must not read other jobs' outputs"
+    cond = job["if"]
+    assert "!cancelled()" in cond and "refs/tags/v" in cond and "github.repository == 'prayoga-qp/prayoga'" in cond
+    for need in ("verify", "publish-pypi", "from-index", "images"):
+        assert need in job["needs"] and f"needs.{need}.result == 'success'" in cond, need
+    run = "\n".join(s.get("run", "") for s in job["steps"])
+    assert 'version.py --tag "$GITHUB_REF_NAME"' in run and "gh release create" in run
+
+
+def test_an_image_push_is_tried_again():
+    """GHCR's "manifest blob unknown" on the first push of a new package (prayoga-web, 1.0.0): two more tries."""
+    step = next(s for s in _wf()["jobs"]["images"]["steps"] if s.get("name", "").startswith("Push"))
+    run = step["run"]
+    assert re.search(r"for wait in 30 90 0; do\s+docker push \"\$1\" && return 0", run), run
+    assert '&& push "$REF:$t"' in run and 'docker push "$REF:$t"' not in run
+
+
+def test_the_guide_has_the_fallbacks():
+    doc = _doc()
+    assert "tools/release/github_release.py" in doc and "Re-run failed jobs" in doc
+    assert "public packages" in doc.lower() and "Connect repository" in doc
+
+
+def test_the_github_release_by_hand(tmp_path):
+    """tools/release/github_release.py: the six files checked against PyPI's SHA-256, SHA256SUMS, the notes, and the
+    gh command printed (nothing is created)."""
+    import hashlib
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("prayoga_release_github_release",
+                                                  os.path.join(ROOT, "tools", "release", "github_release.py"))
+    G = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(G)
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    files = {}
+    for p in G.PROJECTS:
+        mod = p.replace("-", "_")
+        for f in (f"{mod}-1.0.0-py3-none-any.whl", f"{mod}-1.0.0.tar.gz"):
+            (dist / f).write_bytes(f.encode())
+            files.setdefault(p, []).append(f)
+
+    def fetch(url, bad=None):
+        p = url.split("/pypi/")[1].split("/")[0]
+        return {"urls": [{"filename": f, "url": "https://x/" + f,
+                          "digests": {"sha256": "0" * 64 if f == bad else hashlib.sha256(f.encode()).hexdigest()}}
+                         for f in files[p]]}
+
+    def download(url, path):
+        with open(path, "wb") as fh:
+            fh.write(url.rsplit("/", 1)[1].encode())
+
+    cmd = G.prepare("1.0.0", str(tmp_path / "out"), fetch=fetch, download=download)
+    sums = (tmp_path / "out" / "SHA256SUMS").read_text().splitlines()
+    assert len(sums) == 6 and all(len(line.split("  ")[0]) == 64 for line in sums)
+    assert (tmp_path / "out" / "notes.md").read_text(encoding="utf-8").startswith("v1.0.0 (")
+    assert cmd[:6] == ["gh", "release", "create", "v1.0.0", "--repo", "prayoga-qp/prayoga"] and "--verify-tag" in cmd
+    assert "--prerelease" not in cmd and len([c for c in cmd if c.endswith((".whl", ".tar.gz"))]) == 6
+    G.prepare("1.0.0", str(tmp_path / "out2"), dist=str(dist), fetch=fetch)          # a run's artifact, checked
+    with pytest.raises(SystemExit, match="not PyPI's"):
+        G.prepare("1.0.0", str(tmp_path / "out3"), dist=str(dist),
+                  fetch=lambda u: fetch(u, bad="prayoga_wb-1.0.0.tar.gz"))

@@ -57,8 +57,10 @@ owner, repository, workflow and environment, so each project has an environment 
   2026).
 - **Tags**: a ruleset protecting `v*` tags (only the release manager may create them; no update or deletion): a tag
   push is what starts a release.
-- **Packages**: after the first push, make the three ghcr.io packages public (package settings -> visibility) and
-  link them to the repository.
+- **Packages**: the organisation must allow public packages first (prayoga-qp -> Settings -> Packages -> package
+  creation: public allowed; at 1.0.0 it did not, and the packages stayed private until the setting was changed).
+  After the first push, make the three ghcr.io packages public (each package's settings -> Change visibility ->
+  Public) and link each to the repository (Connect repository -> prayoga-qp/prayoga). Later versions keep both.
 - **Zenodo** (v1.0.0, decided 31 Dec 2026): a draft upload made by hand, with its DOI reserved first, so the DOI is
   in the tagged files (`tools/release/set_doi.py`); after the GitHub release, its source archive of the tag
   (`prayoga-1.0.0.zip`, "Source code (zip)") goes into that draft and it is published. Leave Zenodo's GitHub
@@ -153,7 +155,28 @@ repository root.
    https://prayoga-qp.in/site/public-release answers `true` and the about page's links open.
 
 A job that failed after the upload (images, GitHub release) can be re-run from the run's page ("Re-run failed jobs"):
-the upload is not repeated. A wrong distribution on PyPI cannot be replaced, only yanked: fix it in a new version.
+the upload is not repeated, and the GitHub release job runs after the re-run jobs succeed (since 1.0.1 it reads its
+version from the tag and checks the earlier jobs' results itself; at 1.0.0 it was skipped after the re-run of
+prayoga-web). An image push that GHCR refuses ("manifest blob unknown: blob unknown to registry", usually the first
+push to a new package) is tried twice more by the job, after 30 s and 90 s. A wrong distribution on PyPI cannot be
+replaced, only yanked: fix it in a new version.
+
+### The GitHub release by hand
+
+If the GitHub release job does not run (skipped, or failing after PyPI and the images are done), make the release
+from the files on PyPI - as for 1.0.0:
+
+```
+python tools/release/github_release.py X.Y.Z --out release-X.Y.Z
+```
+
+It downloads the six files (wheel and sdist of prayoga-core, prayoga and prayoga-wb), checks each against PyPI's
+SHA-256, writes `SHA256SUMS` and `notes.md` (`tools/release/notes.py X.Y.Z --strict`) and prints the `gh release
+create vX.Y.Z --verify-tag ...` command; it creates nothing itself. Run that command (GitHub CLI, logged in with
+write access), then check the release page: title "PRAYOGA X.Y.Z", the notes, 6 files + SHA256SUMS (9 assets with
+GitHub's source archives), "Latest" for a release that is not a pre-release. `--dist <folder>` takes the files from a
+run's `dists` artifact instead (still checked against PyPI). Zenodo takes the release's "Source code (zip)" as
+before.
 
 ## NEGF wheels (Kwant + MUMPS) for pip installs
 

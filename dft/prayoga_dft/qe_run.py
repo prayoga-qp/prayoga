@@ -20,7 +20,9 @@ their density of states (total, per element and orbital) is read into qe_dos.jso
 The work folder afterwards holds the three inputs, the program outputs and SKFitter's files; the scratch data of
 pw.x (wavefunctions, <outdir>) and the copied pseudopotentials are removed unless keep_scratch=True.
 Cancelling or running out of time first asks the programs to stop (a <prefix>.EXIT file, which pw.x checks), then
-stops the process group. No Qt, no pymatgen; verify_with_skfitter() (optional) loads the result as SKFitter does.
+stops the process group; a stopped SCF's charge density is kept as qe_density.zip. A recipe with `convergence` (the
+convergence ladder, prayoga_dft.qe_ladder) has a stalled SCF stopped the same way and accepted at the tightest
+looser level its last iterations meet (summary["scf_convergence"], a warning). No Qt, no pymatgen; verify_with_skfitter() (optional) loads the result as SKFitter does.
 
 Command line (e.g. in WSL with Quantum ESPRESSO installed):
     python -m prayoga_dft.qe_run graphene_quick --library ~/qe/pseudo ~/qe_2d/pseudo --out ~/qe_runs/graphene_quick --np 4
@@ -46,6 +48,7 @@ from typing import Mapping, Callable, Optional
 import numpy as np
 
 import prayoga_dft.qe as Q
+import prayoga_dft.qe_ladder as LADDER
 
 HARTREE_EV = 27.211386245988
 RY_EV = HARTREE_EV / 2
@@ -538,6 +541,19 @@ def scf_convergence_hint(text: str) -> str:
             "'local-TF' for an inhomogeneous cell (surfaces, defects)")
 
 
+LADDER_MORE = ("or, if it was still improving, more iterations (convergence.max_iterations, a longer convergence.stall "
+               "window) or a looser level (convergence.accept)")
+
+
+def ladder_failure_hint(text: str) -> str:
+    """The advice when the convergence ladder accepted no level. The mixing first (in a stack test, mixing_beta 0.2 -> 0.1
+    lowered a magnetic run's floor ~25 x); the iterations are convergence.max_iterations - the recipe check refuses
+    extra.electrons.electron_maxstep with `convergence`, so the plain SCF advice must not name it."""
+    hint = (scf_convergence_hint(text) or explain("convergence NOT achieved")).replace(
+        "extra.electrons.electron_maxstep", "convergence.max_iterations")
+    return hint if "convergence.max_iterations" in hint else f"{hint}; {LADDER_MORE}"
+
+
 def _crash_text(workdir: str) -> str:
     """Quantum ESPRESSO's CRASH file(s) - in the work folder, or where a process wrote it (the scratch folder)."""
     texts = [_read(os.path.join(d, "CRASH")) for d in (workdir, os.path.join(workdir, OUTDIR[2:]))]
@@ -574,6 +590,8 @@ class _Watch:
         self.iter = 0
         self.acc0 = None
         self.acc = None
+        self.acc_iter = 0                        # the iteration that accuracy belongs to (the progress message)
+        self.accs = []
         self.nks = None
         self.kpt = 0
         self.memory_text = ""                    # pw.x's start-up lines about memory (qe_memory_report reads them)
@@ -600,12 +618,17 @@ class _Watch:
                 self.memory_text += "\n"
             for m in re.finditer(r"number of k points=\s*(\d+)", lines):
                 self.nks = int(m.group(1))
-            for m in re.finditer(r"iteration #\s*(\d+)", lines):
-                self.iter = int(m.group(1))
-            for m in re.finditer(r"estimated scf accuracy\s*<\s*([-+0-9.eEdD]+)", lines):
-                a = float(m.group(1).replace("D", "E").replace("d", "e"))
+            # in the order printed: the accuracy belongs to the iteration whose header came before it (a chunk may
+            # end with the next iteration's header, which must not relabel the last accuracy)
+            for m in re.finditer(r"iteration #\s*(\d+)|estimated scf accuracy\s*<\s*([-+0-9.eEdD]+)", lines):
+                if m.group(1) is not None:
+                    self.iter = int(m.group(1))
+                    continue
+                a = float(m.group(2).replace("D", "E").replace("d", "e"))
                 if a > 0:
                     self.acc = a
+                    self.acc_iter = self.iter
+                    self.accs.append(a)                  # the SCF's history (the convergence ladder)
                     if self.acc0 is None:
                         self.acc0 = max(a, self.conv * 10)
             self.qpts += len(re.findall(r"Calculation of q\s*=", lines))
@@ -629,7 +652,7 @@ class _Watch:
                 return 0.02, "SCF: starting" + (f" ({self.nks} k-points)" if self.nks else "")
             span = math.log10(self.acc0) - math.log10(self.conv)
             f = (math.log10(self.acc0) - math.log10(max(self.acc, 1e-300))) / span if span > 0 else 0.0
-            return min(0.98, max(0.05, f)), f"SCF iteration {self.iter}: accuracy {self.acc:.1e} Ry " \
+            return min(0.98, max(0.05, f)), f"SCF iteration {self.acc_iter or self.iter}: accuracy {self.acc:.1e} Ry " \
                                             f"(target {self.conv:.0e})"
         if self.step == "phonons":
             if self.reps:
@@ -951,6 +974,7 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
     if scf_from:
         summary["scf_from"] = {k: v for k, v in scf_from.items() if k not in ("density_zip", "scf_out")} \
             | {"mode": scf_mode}
+    ladder = norm.get("convergence")                    # the SCF convergence ladder (qe_ladder), or None
     conv = {"scf": float(norm["scf"]["conv_thr"] or norm["electrons"]["conv_thr"]),
             "bands": float(norm["bands"]["conv_thr"] or norm["electrons"]["conv_thr"])}
     conv["dos"] = conv["bands"]
@@ -1017,6 +1041,12 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
                         stop_reason = "cancelled"
                     elif deadline and time.monotonic() > deadline:
                         stop_reason = "time"
+                    elif ladder and step == "scf" and LADDER.stalled(watch.accs, ladder["stall"]["iterations"],
+                                                                    ladder["stall"]["factor"]):
+                        stop_reason = "ladder"
+                        log(f"[{step}] the SCF stalled: the best accuracy of the last "
+                            f"{ladder['stall']['iterations']} iterations is not {ladder['stall']['factor']:g} x "
+                            f"better than before ({min(watch.accs[-ladder['stall']['iterations']:]):.1e} Ry)")
                     if stop_reason:
                         log(f"[{step}] stopping ({stop_reason}): asking {prog} to stop")
                         for d in (workdir, os.path.join(workdir, OUTDIR[2:])):
@@ -1106,6 +1136,8 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
                              "processes", _tail(out_path))
         if stop_reason == "crashed" and rc == 0:
             rc = 1
+        if stop_reason in ("cancelled", "time") and step == "scf":
+            save_density(workdir, prefix)                  # a stopped SCF's density: a later run can continue it
         if stop_reason == "cancelled":
             _cleanup(workdir, prefix, keep_scratch=False)
             raise Cancelled(f"cancelled during the {STEP_NAMES[step]}")
@@ -1120,6 +1152,17 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
             raise QERunError(step, f"the time limit ({timeout_s:g} s) ran out",
                              "a smaller k-mesh, cutoff or number of bands, or a plan with more time")
         text = _read(out_path) + "\n" + _read(err_path) + ("\n" + crash_text if crash_text else "")
+        accepted = None
+        if step == "scf" and ladder:
+            accepted = _ladder_decision(workdir, prefix, out_path, text, rc, stop_reason, ladder, conv["scf"], summary,
+                                        log, lambda o, e, c: run_once("scf", "pw.x", c, o, e),
+                                        launch + progs["pw.x"] + (["-nk", str(int(pools))] if launch and pools > 1
+                                                                  else []))
+            if accepted:
+                rc = 0
+                text = _read(out_path)
+                if accepted.get("finishing_pass"):          # its output holds the Fermi energy, the moments
+                    text += "\n" + _read(os.path.join(workdir, FINISH_OUTPUT))
         if rc != 0 and step == "moments":                 # optional: the run goes on without the Lowdin moments
             why = qe_error_message(text) or f"exit code {rc}"
             summary["warnings"].append(f"moments per atom: projwfc.x on the SCF failed ({why}); the defect's "
@@ -1176,7 +1219,7 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
                              "killed - probably out of memory" if rc in (137, -9) else f"exit code {rc}")
             hint = (memory_advice(mem, nprocs=summary["nprocs"]) if rc in (137, -9) else explain(text))
             raise QERunError(step, reason, hint, tail)
-        if step in ("relax", "scf", "bands", "dos"):
+        if step in ("relax", "scf", "bands", "dos") and not accepted:
             if "JOB DONE" not in text and re.search(r"stopped by user request|Maximum CPU time exceeded", text, re.I):
                 raise QERunError(step, "pw.x stopped before the end", "", _tail(out_path))
         if step == "relax":
@@ -1206,6 +1249,8 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
                 f"{info['cell']['pressure_kbar']} kbar" if info.get("cell") else ""))
         if step == "scf":
             m = re.search(r"convergence has been achieved in\s+(\d+)\s+iterations", text)
+            if accepted:
+                m = re.match(r"(\d+)", str(accepted["iterations"]))
             if not m:
                 raise QERunError(step, qe_error_message(text) or "the SCF did not converge",
                                  explain(text) or explain("convergence NOT achieved"), _tail(out_path))
@@ -1368,7 +1413,7 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
     missing = [n for n, p in files.items() if not os.path.isfile(p) or os.path.getsize(p) == 0]
     if missing:
         raise QERunError("projwfc", "missing result files: " + ", ".join(missing))
-    summary.update(inspect_outputs(workdir, recipe))
+    summary.update(inspect_outputs(workdir, recipe, summary.get("scf_convergence")))
     if spin_done:                                          # the spin texture, with the run's Fermi energy
         import prayoga_dft.qe_results as QR
         try:
@@ -1650,6 +1695,66 @@ def _unpack_dyn(zip_path: str, workdir: str, prefix: str) -> int:
     return n
 
 
+FINISH_INPUT = "scf_finish.in"              # the convergence ladder's finishing pass (one iteration from the density)
+FINISH_OUTPUT = "qe_scf_finish.out"
+_MAXSTEP = re.compile(r"^\s*electron_maxstep\s*=.*\n", re.M | re.I)
+
+
+def save_complete(workdir: str, prefix: str) -> bool:
+    """True when pw.x's save folder holds what the later steps read: the charge density and a data file with the
+    band structure (the Fermi energy) - which a soft exit may not have written."""
+    save = os.path.join(workdir, OUTDIR[2:], prefix + ".save")
+    dens = any(os.path.isfile(os.path.join(save, f)) for f in ("charge-density.dat", "charge-density.hdf5"))
+    xml = _read(os.path.join(save, "data-file-schema.xml"))
+    return dens and "<band_structure" in xml
+
+
+def finish_input(scf_in: str) -> str:
+    """The finishing pass's input: the SCF from the saved density (startingpot 'file') for one iteration, so pw.x
+    writes a complete save at the accuracy the ladder accepted."""
+    text = start_from_density(_MAXSTEP.sub("", scf_in))
+    m = re.search(r"^&ELECTRONS[^\n]*\n", text, re.M | re.I)
+    return text[:m.end()] + "  electron_maxstep = 1\n" + text[m.end():]
+
+
+def _ladder_decision(workdir, prefix, out_path, text, rc, stop_reason, ladder, conv_thr, summary, log, run, pw_cmd):
+    """The convergence ladder after the SCF step: None when pw.x converged by itself (the record kept) - else the
+    accepted record, or QERunError when no level is met. A stall stop's save is completed by a finishing pass when
+    the soft exit left it incomplete."""
+    hist = LADDER.history(_read(out_path))
+    for d in (workdir, os.path.join(workdir, OUTDIR[2:])):           # the soft exit's file: not for the next steps
+        p = os.path.join(d, f"{prefix}.EXIT")
+        if os.path.exists(p):
+            os.remove(p)
+    if re.search(r"convergence has been achieved", text) and stop_reason != "ladder":
+        summary["scf_convergence"] = LADDER.converged_record(hist, ladder, conv_thr)
+        return None
+    if stop_reason not in ("ladder", None):
+        return None
+    if stop_reason is None and rc != 0:
+        return None
+    stopped = "stall" if stop_reason == "ladder" else "max_iterations"
+    rec = LADDER.decide(hist, ladder, conv_thr, stopped)
+    summary["scf_convergence"] = rec
+    if rec["accepted_Ry"] is None:
+        raise QERunError("scf", LADDER.failed_text(rec), ladder_failure_hint(text), _tail(out_path))
+    if not save_complete(workdir, prefix):
+        scf_in = _read(os.path.join(workdir, "scf.in"))
+        with open(os.path.join(workdir, FINISH_INPUT), "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(finish_input(scf_in))
+        log("[scf] the soft exit left no complete save: one more iteration from the saved density (finishing pass)")
+        fo = os.path.join(workdir, FINISH_OUTPUT)
+        rc2, secs2, why2 = run(fo, fo + ".err", pw_cmd + ["-in", FINISH_INPUT])
+        rec["finishing_pass"] = {"seconds": round(secs2, 1), "returncode": rc2}
+        if rc2 != 0 or why2 or not save_complete(workdir, prefix):
+            raise QERunError("scf", "the convergence ladder accepted the SCF, but its finishing pass (one iteration "
+                             "from the saved density) did not write a complete save", explain(_read(fo)), _tail(fo))
+    msg = LADDER.warning(rec)
+    summary["warnings"].append(msg)
+    log(f"[scf] {msg}")
+    return rec
+
+
 def _cleanup(workdir: str, prefix: str, keep_scratch: bool, keep_pdos: bool = False):
     for name in (f"{prefix}.EXIT",):
         p = os.path.join(workdir, name)
@@ -1687,10 +1792,14 @@ def _fermi(text: str):
     return (best[1], best[2]) if best else (None, None)
 
 
-def scf_fermi(workdir: str):
+def scf_fermi(workdir: str, ladder: Optional[Mapping] = None):
     """(Fermi energy in eV, where it came from) of the run in ``workdir``: the SCF output's line, else - for an SCF that
     pw.x stopped unconverged (it then prints no Fermi energy, but writes it into its XML) - the XML: the bands run's
-    qe_bands.xml, else the SCF's data-file-schema.xml kept with the density."""
+    qe_bands.xml, else the SCF's data-file-schema.xml kept with the density. ``ladder``: the run's scf_convergence
+    record - an SCF the convergence ladder stopped and accepted is said to be that, not "stopped unconverged"."""
+    why = "an SCF stopped unconverged"
+    if ladder and ladder.get("stopped") in ("stall", "max_iterations") and ladder.get("accepted_Ry") is not None:
+        why = f"stopped by the convergence ladder (accepted at {LADDER.sci(ladder['accepted_Ry'])} Ry)"
     ef, src = _fermi(_read(os.path.join(workdir, "qe_scf.out")))
     if ef is not None:
         return ef, src
@@ -1704,12 +1813,11 @@ def scf_fermi(workdir: str):
         for tag, what in (("fermi_energy", "Fermi energy"), ("highestOccupiedLevel", "highest occupied level")):
             v = bs.findtext(tag) if bs is not None else None
             if v:
-                return float(v) * HARTREE_EV, f"{what} (from {os.path.basename(p)}: the SCF output has none - an " \
-                    "SCF stopped unconverged)"
+                return float(v) * HARTREE_EV, f"{what} (from {os.path.basename(p)}: the SCF output has none - {why})"
     return None, None
 
 
-def inspect_outputs(workdir: str, recipe=None) -> dict:
+def inspect_outputs(workdir: str, recipe=None, ladder: Optional[Mapping] = None) -> dict:
     """What the result files say (no SKFitter needed): k-points, bands, electrons, spins, Fermi energy, the gap along
     the path; 'problems' lists contradictions (with the recipe, or between the files)."""
     out = {"problems": []}
@@ -1722,7 +1830,7 @@ def inspect_outputs(workdir: str, recipe=None) -> dict:
     nelec = float(bs.findtext("nelec") or 0)
     nb_total = len(eig[0]) if eig else 0
     nb = nb_total // 2 if lsda else nb_total
-    ef, src = scf_fermi(workdir)
+    ef, src = scf_fermi(workdir, ladder)
     out.update({"kpoints_path": len(ks), "bands": nb, "electrons": nelec, "lsda": lsda, "noncolin": noncolin,
                 "spinorbit": flag("spinorbit"), "fermi_energy_eV": ef, "fermi_source": src})
     if ef is None:

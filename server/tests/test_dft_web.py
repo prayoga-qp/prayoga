@@ -6,6 +6,7 @@ on a queue of its own with its position, the result's band plot and run zip, CPU
 errors, the helper routes (recipes, pseudopotential table, check, import of pw.x inputs), and the way into SKFitter:
 the finished runs, "Import from a DFT project" and "Use in SKFitter". Also: the QE limits that were SKFitter's
 (skfitter.qe_*) move to dft.* with the admin's values, and the old job kind is refused with a pointer."""
+import copy
 import io
 import json
 import os
@@ -299,6 +300,67 @@ def test_scf_state():
     assert "8.6e-07 Ry (target 1e-08 Ry)" in scf_note(st)
     assert scf_state("convergence has been achieved in 9 iterations")["converged"] is True
     assert scf_note({"converged": True}) == "" and scf_state("")["converged"] is None
+
+
+def test_scf_state_of_a_stopped_or_accepted_scf():
+    from prayoga_server.products.dft import scf_note, scf_state
+    st = scf_state("     convergence threshold     =       1.0E-09\n"
+                   "     estimated scf accuracy    <       3.0E-07 Ry\n     Program stopped by user request\n")
+    assert st["converged"] is False and st["accuracy_Ry"] == pytest.approx(3e-7)
+    note = scf_note({"converged": False, "accepted_Ry": 1e-6, "accuracy_Ry": 2e-7, "conv_thr_Ry": 1e-9,
+                     "iterations": 58})
+    assert note.startswith("its SCF was accepted at 1.00e-06 Ry by the convergence ladder (target 1.00e-09 Ry")
+
+
+LADDER = {"accept": [1e-8, 1e-7, 1e-6], "max_iterations": 200, "stall": {"iterations": 20, "factor": 10}}
+
+
+def test_convergence_ladder_runs(qe, client, advanced, monkeypatch):
+    """The convergence ladder on the server: an SCF that stalls is accepted at a looser level - the run succeeds with
+    the ladder's record and warning, and a run from it says the SCF was accepted, not converged; one that meets no
+    level fails as before and keeps its density (pw.x's soft exit wrote it), which a run can continue."""
+    h = advanced
+    pid = project(client, h)
+    recipe = client.get("/api/dft/templates/hbn", headers=h).json()["recipe"]
+    recipe["electrons"] = dict(recipe.get("electrons") or {}, conv_thr=1e-9)
+    recipe["convergence"] = LADDER
+    monkeypatch.setenv("FAKE_QE_DELAY", "0.002")
+    monkeypatch.setenv("FAKE_QE", "ladder_stall")
+    job = submit(client, h, pid, {"recipe": recipe, "seed": "floor"}).json()
+    assert job["status"] == "succeeded", job.get("error")
+    rec = job["result"]["qe"]["scf_convergence"]
+    assert rec["stopped"] == "stall" and rec["accepted_Ry"] in (1e-7, 1e-6) and rec["tail_iterations"] == 20
+    assert any("SCF: accepted at" in w and "mean +- std over 20 iterations" in w for w in job["result"]["warnings"])
+    fs = job["result"]["qe"].get("fermi_source") or job["result"].get("fermi_source") or ""
+    assert "unconverged" not in fs                       # L5 02: an accepted SCF is said to be that
+    if "has none" in fs:
+        assert "stopped by the convergence ladder (accepted at" in fs
+    monkeypatch.setenv("FAKE_QE", "")
+    plain = dict(recipe)
+    del plain["convergence"]
+    # the page's check of a recipe edited after "From this SCF -> Continue its SCF" (L5 02): settings only -> still
+    # linked; another structure -> said so, with the server's reason
+    pre = {"recipe": dict(plain, electrons=dict(plain["electrons"], mixing_beta=0.1)), "project_id": pid,
+           "from_run": job["id"], "scf": "continue"}
+    ok = client.post("/api/dft/check", json=pre, headers=h).json()["scf_from"]
+    assert ok == {"ok": True, "job_id": job["id"], "mode": "continue"}
+    moved = copy.deepcopy(plain)
+    moved["structure"]["atoms"][0][3] = 0.05
+    no = client.post("/api/dft/check", json=dict(pre, recipe=moved), headers=h).json()["scf_from"]
+    assert no["ok"] is False and "differs from run" in no["message"] and "structure" in no["message"]
+    assert "scf_from" not in client.post("/api/dft/check", json={"recipe": plain, "project_id": pid}, headers=h).json()
+    after = submit(client, h, pid, {"recipe": plain, "seed": "after", "from_run": job["id"]}).json()
+    assert after["status"] == "succeeded", after.get("error")
+    assert after["params"]["scf_from"]["accepted_Ry"] == rec["accepted_Ry"]
+    assert any("accepted at" in w and "convergence ladder" in w for w in after["result"]["warnings"])
+    monkeypatch.setenv("FAKE_QE", "ladder_fail")
+    bad = submit(client, h, pid, {"recipe": recipe, "seed": "stuck"}).json()
+    assert bad["status"] == "failed" and "accepted no level" in bad["error"]
+    assert "stuck_qe_density.zip" in bad["error"]
+    monkeypatch.setenv("FAKE_QE", "")
+    cont = submit(client, h, pid, {"recipe": plain, "seed": "finish", "from_run": bad["id"], "scf": "continue"}).json()
+    assert cont["status"] == "succeeded", cont.get("error")
+    assert cont["result"]["qe"]["scf_from"]["converged"] is False
 
 
 def test_spin_texture(qe, client, advanced, monkeypatch):

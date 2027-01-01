@@ -127,6 +127,12 @@ CELL_CONV_THR = 1e-10               # SCF conv_thr (Ry, per atom) for converged 
 DEFECT_MAX_BYTES = 20_000          # the informative defect field (prayoga_dft.qe_defects) as JSON
 STARTING_CHARGE_TOL = 1e-3         # e: a file whose atomic charge differs from its valence by more gets a correction
 STARTING_CHARGE_MODES = ("auto", "off")
+# the SCF convergence ladder (`convergence`, 1.0.x): accept a looser level when pw.x's SCF reaches a noise floor
+LADDER_KEYS = ("max_iterations", "accept", "stall")
+LADDER_DEFAULTS = {"max_iterations": 300, "stall": {"iterations": 40, "factor": 10.0}}
+LADDER_LOOSEST = 1e-4              # Ry: no accept level looser than this
+LADDER_WARN = 1e-6                 # Ry: a looser level warns when bands or a DOS follow (energies near E_F may move)
+LADDER_MAX_ITERATIONS = (10, 2000)
 SURFACE_MAX_BYTES = 40_000         # the informative surface field (prayoga_dft.qe_surfaces) as JSON
 # accuracy presets (prayoga_dft.qe_library.apply_protocol applies one to a recipe): which library kind of the server's
 # (SSSP efficiency / precision), which cutoff level of the library (a level it does not have: the normal cutoffs x
@@ -365,7 +371,7 @@ def normalize(recipe: Mapping) -> tuple:
         out.err("format.version", "version", f"recipe version {ver!r} is not supported (this program reads {VERSION})")
     known = {"format", "version", "name", "description", "protocol", "structure", "species", "spin", "hubbard",
              "cutoffs", "occupations", "electrons", "scf", "bands", "projwfc", "dos", "relax", "defect", "surface",
-             "spin_texture", "phonons", "starting_charge", "extra"}
+             "spin_texture", "phonons", "starting_charge", "convergence", "extra"}
     for k in r:
         if k not in known:
             out.err("unknown_field", str(k), f"unknown field {k!r} (fields: {', '.join(sorted(known))})")
@@ -896,7 +902,85 @@ def normalize(recipe: Mapping) -> tuple:
     # -------------------------------------------------------------------------------- phonons (optional, P3)
     from . import qe_phonons as PH
     n["phonons"] = PH.normalize(r.get("phonons"), out)
+    n["convergence"] = _normalize_ladder(r, n, out)
     return n, out
+
+
+def _normalize_ladder(r: Mapping, n: dict, out: "_Collector"):
+    """The SCF convergence ladder (`convergence`), normalised: {max_iterations, accept (tightest first), stall:
+    {iterations, factor}}, or None when the recipe has none. pw.x then runs with electron_maxstep = max_iterations and
+    scf_must_converge = .false.; the runner (prayoga_dft.qe_run) stops a stalled SCF and accepts the tightest level
+    the median of its estimated accuracies over the stalled window
+    (stall.iterations; at max_iterations the last 50) meets."""
+    lad = r.get("convergence")
+    if lad is None:
+        return None
+    where = "convergence"
+    if not isinstance(lad, Mapping):
+        out.err("convergence.format", where, "convergence is {max_iterations, accept: [levels in Ry], stall: "
+                                             "{iterations, factor}}")
+        return None
+    for k in lad:
+        if k not in LADDER_KEYS:
+            out.err("convergence.unknown", f"{where}.{k}", f"unknown field {k!r} ({', '.join(LADDER_KEYS)})")
+    lo, hi = LADDER_MAX_ITERATIONS
+    mx = _num(lad.get("max_iterations", LADDER_DEFAULTS["max_iterations"]), f"{where}.max_iterations", out,
+              integer=True, positive=True, code="convergence.max_iterations")
+    if mx is not None and not lo <= mx <= hi:
+        out.err("convergence.max_iterations", f"{where}.max_iterations", f"max_iterations: {lo} to {hi}")
+    conv = (n.get("scf") or {}).get("conv_thr") or (n.get("electrons") or {}).get("conv_thr")
+    acc_in = lad.get("accept")
+    levels = []
+    if not isinstance(acc_in, (list, tuple)) or not acc_in:
+        out.err("convergence.accept", f"{where}.accept", "accept: a list of looser conv_thr levels in Ry, e.g. "
+                                                         "[1e-8, 1e-7, 1e-6]")
+    else:
+        for i, v in enumerate(acc_in):
+            x = _num(v, f"{where}.accept[{i}]", out, positive=True, code="convergence.accept")
+            if x is None:
+                continue
+            if conv is not None and x <= float(conv):
+                out.err("convergence.accept", f"{where}.accept[{i}]", f"{x:g} Ry is not looser than conv_thr "
+                                                                      f"{float(conv):g} Ry")
+            elif x > LADDER_LOOSEST:
+                out.err("convergence.accept", f"{where}.accept[{i}]", f"{x:g} Ry is looser than {LADDER_LOOSEST:g} "
+                                                                      "Ry: that is not a converged SCF")
+            else:
+                levels.append(float(x))
+        levels = sorted(set(levels))
+        if levels and levels[-1] > LADDER_WARN:
+            out.warn("convergence.loose", f"{where}.accept", f"the loosest level, {levels[-1]:g} Ry, is above "
+                     f"{LADDER_WARN:g} Ry: band energies near E_F may move by about a meV; the run reports the level "
+                     "it reached")
+    st_in = lad.get("stall", LADDER_DEFAULTS["stall"])
+    stall = None
+    if not isinstance(st_in, Mapping) or set(st_in) - {"iterations", "factor"}:
+        out.err("convergence.stall", f"{where}.stall", "stall is {iterations, factor}: stopped when the best accuracy "
+                                                       "of the last `iterations` is not `factor` x better than before")
+    else:
+        it = _num(st_in.get("iterations", LADDER_DEFAULTS["stall"]["iterations"]), f"{where}.stall.iterations", out,
+                  integer=True, positive=True, code="convergence.stall")
+        fa = _num(st_in.get("factor", LADDER_DEFAULTS["stall"]["factor"]), f"{where}.stall.factor", out,
+                  positive=True, code="convergence.stall")
+        if it is not None and (it < 10 or (mx is not None and it >= mx)):
+            out.err("convergence.stall", f"{where}.stall.iterations", "stall.iterations: at least 10 and fewer than "
+                                                                      "max_iterations")
+        elif fa is not None and fa <= 1:
+            out.err("convergence.stall", f"{where}.stall.factor", "stall.factor: more than 1")
+        elif it is not None and fa is not None:
+            stall = {"iterations": int(it), "factor": float(fa)}
+    if "electron_maxstep" in ((n.get("extra") or {}).get("electrons") or {}):
+        out.err("convergence.electron_maxstep", "extra.electrons.electron_maxstep",
+                "give the SCF's iterations as convergence.max_iterations, not extra.electrons.electron_maxstep")
+    if n.get("relax"):
+        out.err("convergence.relax", where, "the convergence ladder is not for relaxations (BFGS on loosely converged "
+                                            "SCFs gets noisy forces): leave out relax or convergence")
+    if n.get("phonons"):
+        out.err("convergence.phonons", where, "the convergence ladder is not for phonons (DFPT and finite "
+                                              "displacements need a converged SCF): leave out phonons or convergence")
+    if mx is None or not levels or stall is None:
+        return None
+    return {"max_iterations": int(mx), "accept": levels, "stall": stall}
 
 
 def _spin_map(m, out) -> Optional[dict]:
@@ -2038,6 +2122,9 @@ def render_inputs(recipe, *, prefix: str = "pwscf", outdir: str = "./tmp", pseud
             lines.append(f"  diagonalization = {_fortran(diag)}")
         lines += [f"  {k} = {_fortran(v)}" for k, v in norm["extra"]["electrons"].items()
                   if not (diag and k == "diagonalization")]
+        lad = norm.get("convergence")
+        if lad and run == "scf":                       # the ladder: pw.x keeps going; the runner decides
+            lines += [f"  electron_maxstep = {int(lad['max_iterations'])}", "  scf_must_converge = .false."]
         return "&ELECTRONS\n" + "\n".join(lines) + "\n/\n"
 
     def cards(fixed=()):

@@ -18,7 +18,8 @@ available and goes on); bands.x
 (prog bandsx) writes qe_spin and qe_spin.1-3 in its format, nodos (projwfc.x writes no density of states), dosfail (projwfc.x on the DOS k-mesh stops with d_matrix's "D_S not orthogonal"), momfail (projwfc.x on
 the SCF - the moments step - fails), momstall (it stops writing), nodensread (an SCF with startingpot 'file' does not
 print that it read the density), relaxmax (a relaxation
-stops at its maximum number of steps, not converged). A 'relax' run moves every atom not held fixed (0 0 0 after its
+stops at its maximum number of steps, not converged), ladder_converge / ladder_stall / ladder_maxsteps / ladder_fail
+(the convergence ladder's SCF traces: ladder_scf; ladder_exitfull: a soft exit leaves a complete save). A 'relax' run moves every atom not held fixed (0 0 0 after its
 coordinates) by 0.001 per BFGS step along x of the positions' units, over three steps, as pw.x prints it. FAKE_QE_DELAY: seconds
 per printed step (default 0.01). With filpdos (the DOS step) projwfc writes made-up DOS files in projwfc.x's format,
 for the atoms of FAKE_QE_DATA's qe_bands.xml (s and p of each atom; spin up / down if that run is spin-polarised).
@@ -226,6 +227,78 @@ def forces(p):
     say("", f"     Total force = {float(np.linalg.norm(f_ry)):12.6f}     Total SCF correction =     0.000001")
 
 
+LADDER_MODES = {"ladder_converge", "ladder_stall", "ladder_maxsteps", "ladder_fail"}
+LADDER_FLOOR = {"ladder_stall": (1e-8, 1e-6), "ladder_maxsteps": (2e-8, 8e-8), "ladder_fail": (5e-5, 2e-4)}
+
+
+def _save(outdir, prefix, complete):
+    """pw.x's save folder: the charge density, and the data file - with the band structure when ``complete`` (a
+    finished SCF), without it as a soft exit may leave it."""
+    save = os.path.join(outdir, prefix + ".save")
+    os.makedirs(save, exist_ok=True)
+    with open(os.path.join(save, "charge-density.dat"), "wb") as fh:
+        fh.write(b"fake charge density\n")
+    xml = os.path.join(save, "data-file-schema.xml")
+    if complete:
+        shutil.copyfile(os.path.join(DATA, "qe_bands.xml"), xml)
+    else:
+        with open(xml, "w") as fh:
+            fh.write("<qes:espresso><output></output></qes:espresso>\n")
+
+
+def ladder_scf(p, prefix, outdir, el):
+    """The convergence ladder's SCF traces (FAKE_QE ladder_*): the accuracy falls by ~10 x every 2.5 iterations;
+    ladder_converge goes on below conv_thr (converged), ladder_stall reaches a floor of 1e-8..1e-6 Ry by ~iteration 17
+    and stays there (seeded noise, the energy jittering by ~50 ueV) until electron_maxstep or <prefix>.EXIT,
+    ladder_maxsteps a floor of 2e-8..8e-8 Ry until electron_maxstep, ladder_fail a floor of 5e-5..2e-4 Ry. A soft exit
+    writes the density and a data file without the band structure (as a stopped pw.x may); electron_maxstep reached
+    or converged writes a complete save. An SCF from a saved density with electron_maxstep = 1 is the runner's
+    finishing pass: one iteration, a complete save (refused when there is no density)."""
+    import math
+    import random
+    conv = float(str(el.get("conv_thr", "1e-9")).replace("d", "e").replace("D", "e"))
+    maxstep = int(el.get("electron_maxstep", 100))
+    finishing = str(el.get("startingpot", "")).strip("'\"").lower() == "file" and maxstep == 1
+    say("     number of k points=    29  Gaussian smearing", "     Self-consistent Calculation")
+    e0 = -719.6715
+    if finishing:
+        if not os.path.isfile(os.path.join(outdir, prefix + ".save", "charge-density.dat")):
+            say(BOX, "     Error in routine read_rhog (1):", "     error opening file charge-density", BOX)
+            sys.exit(1)
+        say("     iteration #  1     ecut=    50.00 Ry     beta= 0.30", f"     total energy              =  {e0:.8f} Ry",
+            "     estimated scf accuracy    <       5.0E-07 Ry",
+            "     convergence NOT achieved after   1 iterations: stopping")
+        _save(outdir, prefix, True)
+        say("     the Fermi energy is    -1.0000 ev", "     JOB DONE.")
+        return
+    mode = next(iter(MODE & LADDER_MODES))
+    rnd = random.Random(7)
+    lo, hi = LADDER_FLOOR.get(mode, (0.0, 0.0))
+    for it in range(1, maxstep + 1):
+        acc = 10.0 ** (-it / 2.5) * 2.0
+        if mode != "ladder_converge":
+            floor = 10 ** rnd.uniform(math.log10(lo), math.log10(hi))
+            acc = max(acc, floor)
+        energy = e0 + 1e-3 * 10.0 ** (-it / 3.0) + rnd.uniform(-3.7e-6, 3.7e-6)
+        say(f"     iteration #{it:3d}     ecut=    50.00 Ry     beta= 0.30",
+            f"     total energy              =  {energy:.8f} Ry",
+            f"     Harris-Foulkes estimate   =  {energy - 1e-6:.8f} Ry",
+            f"     estimated scf accuracy    <       {acc:.8E} Ry")
+        if acc < conv:
+            say(f"     convergence has been achieved in {it:3d} iterations", "",
+                f"!    total energy              =  {energy:.8f} Ry")
+            _save(outdir, prefix, True)
+            say("     the Fermi energy is    -1.0000 ev", "     JOB DONE.")
+            return
+        if wait(prefix, outdir):
+            _save(outdir, prefix, "ladder_exitfull" in MODE)
+            say("     Program stopped by user request")
+            sys.exit(0)
+    say(f"     convergence NOT achieved after {maxstep:3d} iterations: stopping")
+    _save(outdir, prefix, True)
+    say("     JOB DONE.")
+
+
 def main():
     prog, inp = sys.argv[1], sys.argv[sys.argv.index("-in") + 1]
     if prog == "bandsx":
@@ -310,6 +383,8 @@ def main():
             relax(p, prefix, outdir, cell=calc == "vc-relax")
             say("     JOB DONE.")
             return
+        if calc == "scf" and MODE & LADDER_MODES:
+            return ladder_scf(p, prefix, outdir, el)
         if calc == "scf":
             say("     number of k points=    29  Gaussian smearing")
             n = 400 if ("slow" in MODE or "ignore_exit" in MODE) else 8

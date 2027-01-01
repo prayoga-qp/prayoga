@@ -18,9 +18,10 @@ import { download, post, type Job, type ProjectDetail } from "../../lib/api";
 import { MakeFigures } from "../../components/RunCard";
 import { qeRuns, cutoffsFor, fmtEstimate, fmtPhononPlan, notesBySection, roughFromSeconds, getIn, groupIssues, pathLabels, pathPoints, qeCheck, qeImport, qeParse, qePseudos, qeTemplate,
   recipeProtocol, relaxModeOf, roughTime, fromRunParams, withRelax, type ScfMode, setIn, setPseudo, withDos, withSpinTexture, SPIN_TEXTURE_SPINS, SMEARINGS, speciesRows, SPIN_MODES, uniqueElements, useQeStatus, type DftMemory, type PseudoOption,
-  type PhononPart, type QeIssue, type QeCheck, type QeSummary, type Recipe } from "../../lib/qe";
+  type PhononPart, type QeIssue, type QeCheck, type QeSummary, type ScfLadder, type Recipe } from "../../lib/qe";
 
 import { HubbardPanel, MagnetismPanel, PathEditor } from "./PhysicsTools";
+import { ScfPanel } from "./ScfTools";
 import { DefectsPanel } from "./DefectTools";
 import { RelaxationPanel } from "./RelaxTools";
 import { SurfacesPanel } from "./SurfaceTools";
@@ -58,7 +59,8 @@ export function QeCalculation({ project, mem, update, remember, job, views }: {
 
   const change = (r: Recipe) => { setRecipe(r); setPristine(false); };
   const load = (r: Recipe, tpl: string | null, issues: QeIssue[] = [], structureFile?: DftMemory["structure_file"]) => {
-    setRecipe(r); setTemplate(tpl); setPristine(!!tpl); setImportIssues(issues); setLoadError(null); setFromRun(null);
+    // a run from an earlier SCF stays linked: the server's check says whether the new recipe still matches it (L5 02)
+    setRecipe(r); setTemplate(tpl); setPristine(!!tpl); setImportIssues(issues); setLoadError(null);
     // a recipe taken from a source is kept in the project at once (edits are kept when it runs)
     remember({ qe: { recipe: r, template: tpl }, structure_file: structureFile });
   };
@@ -76,13 +78,18 @@ export function QeCalculation({ project, mem, update, remember, job, views }: {
 
   // -- the server's checks (debounced): issues, size, the inputs, the recipe as YAML ---------------------------------
   const [debounced] = useDebouncedValue(recipe ? JSON.stringify(recipe) : "", 400);
+  const fromKey = fromRun ? `${fromRun.job_id}:${fromRun.mode ?? "reuse"}` : "";
   const check = useQuery({
-    queryKey: ["qe-check", debounced, project.id],
-    queryFn: () => qeCheck(JSON.parse(debounced), project.id),
+    queryKey: ["qe-check", debounced, project.id, fromKey],
+    queryFn: () => qeCheck(JSON.parse(debounced), project.id, fromRun),
     enabled: !!debounced,
     placeholderData: (p) => p,
   });
 
+  // the recipe no longer matches the earlier run's SCF (another structure, pseudopotentials, cutoffs, ...): said so, and
+  // the run has its own SCF - never a quiet switch
+  const fromOff = !!fromRun && check.data?.scf_from?.job_id === fromRun.job_id && check.data.scf_from.ok === false
+    ? check.data.scf_from.message ?? "it differs" : null;
   const busy = !!job && RUN_KINDS.includes(job.kind) && (job.status === "queued" || job.status === "running");
   // the project's runs' seednames: a new run with the same one would save files under the same names
   const seeds = useQuery({ queryKey: ["qe-run-seeds", project.id, job?.id], queryFn: () => qeRuns(project.id), staleTime: 30_000 });
@@ -91,10 +98,10 @@ export function QeCalculation({ project, mem, update, remember, job, views }: {
   const runNote = roleNote(useProjectAccess(), "run");     // a viewer: off, with the reason
   const run = useMutation({
     mutationFn: () => post<Job>("/jobs", { kind: QE_KIND, project_id: project.id,
-      params: fromRun ? { recipe, seed: mem.seed, ...fromRunParams(fromRun) }
+      params: fromRun && !fromOff ? { recipe, seed: mem.seed, ...fromRunParams(fromRun) }
         : pristine && template ? { template, seed: mem.seed } : { recipe, seed: mem.seed } }),
     onSuccess: (j) => {
-      remember({ job: j.id, qe: { recipe: recipe!, template, changed: !pristine, from_run: fromRun } });
+      remember({ job: j.id, qe: { recipe: recipe!, template, changed: !pristine, from_run: fromOff ? null : fromRun } });
       qc.invalidateQueries({ queryKey: ["project", project.id] });
       qc.invalidateQueries({ queryKey: ["qe-status"] });
     },
@@ -214,6 +221,9 @@ export function QeCalculation({ project, mem, update, remember, job, views }: {
                   : <Text size="sm">Runs start from the SCF of <b>{fromRun.seed ?? fromRun.job_id}</b>: no SCF again. Change only the band
                     path, bands, diagonalisation, DOS or projections - the structure, pseudopotentials, cutoffs, spin and U must stay
                     as they were (the server checks).</Text>}
+                {fromOff && <Text size="sm" c="red.8" fw={500} mt={4} data-testid="qe-from-scf-off">
+                  This recipe no longer matches run {fromRun.seed ?? fromRun.job_id}; {fromRun.mode === "continue" ? "continuing is off"
+                    : "using its density is off"}: Run starts with its own SCF. ({fromOff})</Text>}
                 {recipe?.relax != null && <Group gap="xs" mt={4} data-testid="qe-from-scf-relax">
                   <Text size="sm" c="red.8">This recipe relaxes the atoms: a run from an earlier SCF cannot (it uses that run's structure).</Text>
                   <Button size="compact-xs" color="red" variant="light" onClick={() => change(withRelax(recipe, null))}>Remove the relaxation</Button>
@@ -360,8 +370,7 @@ function Settings({ recipe, onChange }: { recipe: Recipe; onChange: (r: Recipe) 
       <SimpleGrid cols={2} spacing="xs">
         <NumberField size="xs" label="Bands (nbnd)" description={nbnd == null || nbnd === "auto" ? "auto" : undefined}
           value={typeof nbnd === "number" ? nbnd : ""} min={1} onChange={(v) => set(["bands", "nbnd"], typeof v === "number" ? v : "auto")} />
-        <NumberField size="xs" label="SCF conv_thr" positive data-testid="qe-conv-thr" value={num(getIn(recipe, ["electrons", "conv_thr"])) ?? ""}
-          onChange={(v) => set(["electrons", "conv_thr"], v === "" ? undefined : v)} />
+        <Text size="xs" c="dimmed" mt={22}>conv_thr, mixing and the convergence ladder: the SCF tab.</Text>
       </SimpleGrid>
     </Stack>
   );
@@ -480,6 +489,7 @@ function CheckTabs({ recipe, check, nprocs, onYaml, projectId, scfFrom, pending 
         <Tabs.Tab value="structure">Structure</Tabs.Tab>
         <Tabs.Tab value="magnetism">Magnetism</Tabs.Tab>
         <Tabs.Tab value="hubbard">DFT+U</Tabs.Tab>
+        <Tabs.Tab value="scf" rightSection={recipe.convergence ? <Badge size="xs" color="gray">ladder</Badge> : undefined}>SCF</Tabs.Tab>
         <Tabs.Tab value="relaxation" rightSection={relaxModeOf(recipe) !== "off"
           ? <Badge size="xs" color="gray">{relaxModeOf(recipe)}</Badge> : undefined}>Relaxation</Tabs.Tab>
         <Tabs.Tab value="path">Band path</Tabs.Tab>
@@ -537,6 +547,7 @@ function CheckTabs({ recipe, check, nprocs, onYaml, projectId, scfFrom, pending 
       </Tabs.Panel>
       <Tabs.Panel value="magnetism" pt="xs"><MagnetismPanel recipe={recipe} onChange={onYaml} /></Tabs.Panel>
       <Tabs.Panel value="hubbard" pt="xs"><HubbardPanel recipe={recipe} onChange={onYaml} /></Tabs.Panel>
+      <Tabs.Panel value="scf" pt="xs"><ScfPanel recipe={recipe} onChange={onYaml} /></Tabs.Panel>
       <Tabs.Panel value="relaxation" pt="xs"><RelaxationPanel recipe={recipe} onChange={onYaml} scfFrom={scfFrom} /></Tabs.Panel>
       <Tabs.Panel value="path" pt="xs"><PathEditor recipe={recipe} onChange={onYaml} /></Tabs.Panel>
       <Tabs.Panel value="phonons" pt="xs"><PhononsPanel recipe={recipe} onChange={onYaml} plan={c?.phonons} issues={c?.issues} /></Tabs.Panel>
@@ -582,6 +593,21 @@ export function runFileName(key: string, seed: string): string {
 }
 
 /** What the run reported, and its files. */
+/** The convergence ladder's verdict on the run card: the level reached against the target, and the energy as mean +-
+ *  std over the tail with its spread (the run's energy uncertainty). */
+function ScfLadderLine({ rec }: { rec: ScfLadder }) {
+  const lv = (x: number | null | undefined) => (x == null ? "?" : x.toExponential(2));   // 3 digits: 1.04e-6 is not 1e-6
+  const why = rec.stopped === "stall" ? "stalled" : "max_iterations reached";
+  return (
+    <Stack gap={0} data-testid="qe-scf-ladder">
+      <Text size="xs" c="orange">SCF accepted at {lv(rec.accepted_Ry)} Ry (target {lv(rec.target_Ry)} Ry): {why} after {rec.iterations} iterations
+        {rec.median_Ry != null ? `, median accuracy of the last ${rec.median_iterations ?? "?"} ${lv(rec.median_Ry)} Ry` : ""}</Text>
+      {rec.mean_eV != null && <Text size="xs" data-testid="qe-scf-energy">Energy {rec.mean_eV.toFixed(6)} eV ± {rec.std_meV?.toFixed(3)} meV
+        (mean ± std over {rec.tail_iterations} iterations) · spread {rec.spread_meV?.toFixed(3)} meV over the last {Math.min(20, rec.iterations)}</Text>}
+    </Stack>
+  );
+}
+
 export function QeSummaryCard({ summary, files, seed, figures, job, part, stopped, cache }: { summary: QeSummary; files: Record<string, string>; seed: string;
   figures?: string | null; job?: Job; part?: PhononPart; stopped?: string;
   /** SKFitter's read of the run (<seed>_dft_cache.npz), a file of the run too */
@@ -627,6 +653,7 @@ export function QeSummaryCard({ summary, files, seed, figures, job, part, stoppe
           {" "}{summary.phonons.gamma_cm1.map((v) => v.toFixed(1)).join(", ")} cm⁻¹
           {summary.phonons.epsilon_inf != null ? ` · ε∞ ${summary.phonons.epsilon_inf.toFixed(3)}` : ""}
           {summary.phonons.imaginary ? ` · imaginary modes down to ${summary.phonons.imaginary.min_cm1.toFixed(1)} cm⁻¹` : ""}</Text>}
+        {summary.scf_convergence && summary.scf_convergence.stopped !== "converged" && <ScfLadderLine rec={summary.scf_convergence} />}
         {summary.relax && <Text size="xs" data-testid="qe-relax">Relaxation: {summary.relax.bfgs_steps} steps
           {summary.relax.converged ? "" : " (not converged)"}, energy {summary.relax.energy_change_eV >= 0 ? "+" : ""}{summary.relax.energy_change_eV.toFixed(3)} eV,
           {" "}largest move {summary.relax.max_displacement_A.toFixed(3)} Å{summary.relax.displacements[0] ? ` (atom ${summary.relax.displacements[0].atom})` : ""}</Text>}

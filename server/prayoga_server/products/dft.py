@@ -654,7 +654,7 @@ def scf_state(text: str) -> dict:
     thr = re.search(r"convergence threshold\s*=\s*([-+0-9.EeDd]+)", text)
     num = lambda v: float(v.replace("D", "E").replace("d", "e"))  # noqa: E731
     converged = True if re.search(r"convergence has been achieved", text) else \
-        False if re.search(r"convergence NOT achieved", text) else None
+        False if re.search(r"convergence NOT achieved|stopped by user request", text, re.I) else None
     return {"converged": converged, "accuracy_Ry": num(acc[-1]) if acc else None, "iterations": len(acc),
             "conv_thr_Ry": num(thr.group(1)) if thr else None}
 
@@ -668,6 +668,11 @@ def scf_note(state: dict) -> str:
     if not state or state.get("converged") is not False:
         return ""
     acc, thr = state.get("accuracy_Ry"), state.get("conv_thr_Ry")
+    if state.get("accepted_Ry") is not None:          # the convergence ladder accepted it
+        return (f"its SCF was accepted at {state['accepted_Ry']:.2e} Ry by the convergence ladder (target "
+                + (f"{thr:.2e} Ry" if thr is not None else "?") + f"; median accuracy over its stalled iterations "
+                + (f"{acc:.2e} Ry" if acc is not None else "?") + f" after {state.get('iterations') or '?'} "
+                "iterations), not converged to its conv_thr")
     return ("its SCF did not converge: it stopped after " + str(state.get("iterations") or "?") + " iterations at an "
             "estimated accuracy of " + (f"{acc:.1e} Ry" if acc is not None else "?")
             + (f" (target {thr:.0e} Ry)" if thr is not None else "")
@@ -711,6 +716,11 @@ def scf_source(db, user, job_id: str, recipe: dict, mode: str = "reuse") -> dict
                              "occupations and the expert system settings stay." if mode == "continue" else
                              "only the bands, DOS and projections settings may change for a run from an earlier SCF."))
     out = {"job_id": job.id, "seed": seed, "density_file": dens.id, "scf_out_file": scf.id}
+    lad = ((res.get("qe") or {}).get("scf_convergence") or {}) if isinstance(res.get("qe"), dict) else {}
+    if job.status == "succeeded" and lad.get("stopped") in ("stall", "max_iterations"):
+        # an SCF the convergence ladder accepted at a looser level: said so, and a continue finishes it
+        out.update(converged=False, accuracy_Ry=lad.get("median_Ry"), conv_thr_Ry=lad.get("target_Ry"),
+                   iterations=lad.get("iterations"), accepted_Ry=lad.get("accepted_Ry"))
     if job.status != "succeeded":                      # a failed run's SCF: did it converge?
         from ..storage import get_storage
         try:
@@ -824,7 +834,7 @@ def check_qe(params: dict, limits: dict) -> dict:
         out["scf_from"] = {k: str(sf[k]) for k in ("job_id", "seed", "density_file", "scf_out_file")}
         if sf.get("converged") is False:               # an SCF that stopped unconverged (scf_source)
             out["scf_from"]["converged"] = False
-            for k in ("accuracy_Ry", "conv_thr_Ry"):
+            for k in ("accuracy_Ry", "conv_thr_Ry", "accepted_Ry"):        # accepted_Ry: the convergence ladder
                 if isinstance(sf.get(k), (int, float)):
                     out["scf_from"][k] = float(sf[k])
             if isinstance(sf.get("iterations"), int):
@@ -1225,8 +1235,13 @@ def save_failure(ctx, work: str, seed: str, recipe: dict, prefix: str) -> list:
         ctx.log(f"the failed run's files could not be kept: {type(exc).__name__}: {exc}")
     try:
         dens = R.save_density(work, prefix)
+        if dens is None and os.path.isfile(os.path.join(work, R.DENSITY_FILE)):     # kept by the runner when it
+            dens = os.path.join(work, R.DENSITY_FILE)                              # stopped the SCF (time, cancel)
         scf_out = os.path.join(work, R.STEPS[0][3])
-        if dens and os.path.isfile(scf_out) and "JOB DONE" in R._read(scf_out):
+        scf_text = R._read(scf_out) if os.path.isfile(scf_out) else ""
+        # a finished SCF (converged or not), or one stopped through pw.x's soft exit (the convergence ladder, the
+        # time limit): pw.x wrote its density before stopping
+        if dens and ("JOB DONE" in scf_text or re.search(r"stopped by user request", scf_text, re.I)):
             ctx.save_file(f"{seed}{DENSITY_SUFFIX}", dens, "application/zip")
             ctx.save_file(f"{seed}_qe_scf.out", scf_out, "text/plain")       # with the density: a later run's SCF
             kept += [f"{seed}{DENSITY_SUFFIX}", f"{seed}_qe_scf.out"]
@@ -1240,7 +1255,8 @@ def save_failure(ctx, work: str, seed: str, recipe: dict, prefix: str) -> list:
 SUMMARY_KEYS = ("qe_version", "fermi_energy_eV", "fermi_source", "gap_eV", "kpoints_path", "bands", "electrons", "lsda",
                 "noncolin", "spinorbit", "seconds", "steps", "warnings", "nprocs", "dos", "gap_direct", "band_overlap",
                 "vbm_point", "cbm_point", "total_magnetization", "absolute_magnetization", "site_moments", "relax",
-                "defect_states", "total_energy_eV", "surface", "scf_from", "spin_texture", "phonons")
+                "defect_states", "total_energy_eV", "surface", "scf_from", "spin_texture", "phonons",
+                "scf_convergence")
 
 
 BAND_WINDOW_EV = (-6.0, 6.0)                       # the figures' energy range around E_F (as the compare view)
@@ -1496,8 +1512,8 @@ def save_and_read(ctx, params: dict, recipe: dict, seed: str, files: dict, summa
         out["warnings"].append(f"Started from run {sf.get('seed') or sf.get('job_id')}'s SCF; "
                                + scf_note({**sf, "converged": False}))
         if isinstance(out.get("qe"), dict) and isinstance(out["qe"].get("scf_from"), dict):
-            out["qe"]["scf_from"].update({k: sf[k] for k in ("converged", "accuracy_Ry", "conv_thr_Ry", "iterations")
-                                          if k in sf})
+            out["qe"]["scf_from"].update({k: sf[k] for k in ("converged", "accuracy_Ry", "conv_thr_Ry", "iterations",
+                                                             "accepted_Ry") if k in sf})
     ctx.progress(1.0, "done", force=True)
     return out
 

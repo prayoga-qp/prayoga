@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Copyright (C) 2026 Indian Institute of Technology Bombay
 cff-version: 1.2.0
-message: "If you use PRAYOGA, please cite it as below, and also the codes it runs for you (Quantum ESPRESSO, Wannier90, SKFitter, Kwant, WannierBerri): the References page of the web app lists them."
+message: "If you use PRAYOGA, please cite the PRAYOGA paper (preferred-citation, arXiv:2612.51106) and the software version you used (below), and also the codes it runs for you (Quantum ESPRESSO, Wannier90, SKFitter, Kwant, WannierBerri): the References page of the web app lists them. The EuMn2Bi2 paper (arXiv:2612.51151, in references) applies PRAYOGA's Wannier and Berry-phase workflow."
 title: "PRAYOGA: Platform for Research and Academia: Yoga of Gyana and Application"
 abstract: "A web platform and Python package for research and teaching in quantum materials and devices: density-functional calculations (Quantum ESPRESSO), Wannier functions, Slater-Koster tight-binding fits (SKFitter), materials properties and quantum transport (NEGF)."
 type: software
@@ -28,3 +28,38 @@ keywords:
   - Berry curvature
   - quantum transport
   - NEGF
+# the papers (docs/RELEASE_NOTES.md v1.0.1): PRAYOGA itself, and its first application
+preferred-citation:
+  type: article
+  title: "PRAYOGA: an open, reproducible web platform from density functional theory and phonons to Berry-phase and transport properties"
+  authors:
+    - family-names: Kapila
+      given-names: Sundeep
+      affiliation: "Indian Institute of Technology Bombay"
+    - family-names: Muralidharan
+      given-names: Bhaskaran
+      affiliation: "Indian Institute of Technology Bombay"
+  year: 2026
+  journal: "arXiv preprint"
+  url: "https://arxiv.org/abs/2612.51106"
+  identifiers:
+    - type: doi
+      value: 10.48550/arXiv.2612.51106
+      description: "arXiv:2612.51106"
+references:
+  - type: article
+    title: "Magnetic-order control of spin and anomalous Hall transport in the layered antiferromagnet EuMn2Bi2"
+    authors:
+      - family-names: Kapila
+        given-names: Sundeep
+        affiliation: "Indian Institute of Technology Bombay"
+      - family-names: Muralidharan
+        given-names: Bhaskaran
+        affiliation: "Indian Institute of Technology Bombay"
+    year: 2026
+    journal: "arXiv preprint"
+    url: "https://arxiv.org/abs/2612.51151"
+    identifiers:
+      - type: doi
+        value: 10.48550/arXiv.2612.51151
+        description: "arXiv:2612.51151"

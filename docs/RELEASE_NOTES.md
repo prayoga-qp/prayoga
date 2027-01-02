@@ -2,6 +2,15 @@
 
 ## v1.0.1 (not yet released)
 
+- **k-point pools and calibrated times (QE):** pw.x / ph.x get `-nk` pools by step (the largest divisor of the
+  processes within the step's k-points and the worker's memory), also for the Wannier nscf; the Check shows them. Each
+  QE and Wannier route-A run records its rough time, and the Check scales later estimates by this server's own runs on
+  that queue ("calibrated on N runs here"). The rough time now includes projwfc.x. See QE_SERVER.md.
+- **Wannier page: the Queue (Automatic / Main / Small)** as on the DFT page, with a real Automatic rule on the whole
+  route-A run and the time of each step (DFT, nscf, pw2wannier90.x, wannier90.x) in the Run step. Phonons by finite
+  displacements follow the DFT page's Queue.
+- **Wannier page: one time zone.** Times the server sends without a zone are read as UTC (the queued time and the
+  runs list showed the same moment in IST and UTC).
 - **Similar answers for course staff:** on an assignment page the teacher and TAs can list pairs of students whose
   free-text answers to a question share phrases (word 3-grams after normalising Markdown / LaTeX, without numbers, the
   question's text or phrases in 70 % or more of the answers). A pair is flagged at Jaccard >= T or "of the shorter"

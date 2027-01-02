@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Indian Institute of Technology Bombay
-import { atomRows, cutoffsFor, elementOf, fmtEstimate, getIn, groupIssues, pathLabels, pathPoints, roughSeconds, roughTime, setIn, setPseudo, speciesRows, uniqueElements,
+import { atomRows, fmtCalibration, fmtPools, cutoffsFor, elementOf, fmtEstimate, getIn, groupIssues, pathLabels, pathPoints, roughSeconds, roughTime, setIn, setPseudo, speciesRows, uniqueElements,
   withAtoms, type PseudoOption } from "./qe";
 
 const hbn = {
@@ -78,5 +78,18 @@ describe("the atoms of a recipe", () => {
     expect(swapped.species.B).toEqual({ pseudo: "B.UPF" });
     expect(swapped.structure.atoms).toEqual([["B", 0.333, 0.667, 0], ["C", 0.667, 0.333, 0]]);
     expect(swapped.structure.positions).toBe("crystal");
+  });
+});
+
+describe("the Check's run line (1.0.1)", () => {
+  it("k-point pools per step, only those over 1", () => {
+    expect(fmtPools({ scf: 4, bands: 2, dos: 1 })).toBe(" · k-point pools: scf 4, bands 2");
+    expect(fmtPools({ scf: 1 })).toBe("");
+    expect(fmtPools(undefined)).toBe("");
+  });
+  it("the calibration on this server's runs", () => {
+    expect(fmtCalibration({ factor: 1.43, runs: 12, queue: "qe" })).toBe(" (calibrated on 12 runs here: ×1.4)");
+    expect(fmtCalibration({ factor: 0.5, runs: 3, queue: "qe-small" })).toBe(" (calibrated on 3 runs here: ×0.50)");
+    expect(fmtCalibration(null)).toBe("");
   });
 });

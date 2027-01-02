@@ -791,7 +791,7 @@ def check_qe(params: dict, limits: dict) -> dict:
     if not isinstance(params, dict):
         raise ValueError("params must be an object")
     unknown = set(params) - {"recipe", "template", "seed", "pseudo_files", "_user_pseudo_paths", "from_run", "scf_from",
-                             "scf", "phonon_continue", "phonon_part", "magnetic", "queue"}
+                             "scf", "phonon_continue", "phonon_part", "magnetic", "queue", "time_estimate"}
     if unknown:
         raise ValueError(f"unknown field(s): {', '.join(sorted(unknown))}")
     recipe, template = load_request_recipe(params)
@@ -812,6 +812,15 @@ def check_qe(params: dict, limits: dict) -> dict:
         if forced or Q.normalize(recipe)[0].get("phonons") else None
     if lane is not None and lane.get("refused"):
         raise ValueError(lane["refused"][0].upper() + lane["refused"][1:])
+    est_lane = lane
+    if est_lane is None:                               # the time it is queued with, for the calibration
+        try:
+            est_lane = qe_lane(recipe, lib, limits, scf_reuse=reuse)
+        except Exception:  # noqa: BLE001  (no estimate: nothing recorded)
+            est_lane = None
+    if est_lane and est_lane.get("seconds") and not (est_lane.get("parts") or 0) > 1:     # one job: the whole run
+        out["time_estimate"] = {"seconds": est_lane["seconds"], "queue": est_lane["queue"],
+                                "nprocs": est_lane["nprocs"]}
     if forced:
         out["queue"] = params["queue"]
     plan = lane["phonons"] if lane else None
@@ -873,6 +882,39 @@ def _active_query(db):
 
 LANES = {QE_SMALL_QUEUE: "small queue", QE_QUEUE: "main queue"}
 QUEUE_CHOICES = {"auto": None, "main": QE_QUEUE, "small": QE_SMALL_QUEUE}   # the Run section's Queue (params "queue")
+# the Check's time, calibrated on this server (1.0.1): each QE run records the estimate it was queued with
+# (params["time_estimate"]); the Check scales its estimate by the median of actual / estimated over the last
+# CALIBRATION_RUNS finished runs of that queue - at least CALIBRATION_MIN of them, each estimated at CALIBRATION_MIN_S
+# or more (shorter runs are mostly start-up) - the factor kept within CALIBRATION_RANGE.
+CALIBRATION_RUNS = 20
+CALIBRATION_MIN = 3
+CALIBRATION_MIN_S = 60.0
+CALIBRATION_RANGE = (0.2, 5.0)
+
+
+def time_calibration(db, queue: str, kinds=("dft.qe",)) -> Optional[dict]:
+    """{"factor", "runs", "queue"} for the Check's time on ``queue`` (QE_QUEUE / QE_SMALL_QUEUE), or None with fewer
+    than CALIBRATION_MIN runs to go by."""
+    import statistics
+    from ..models import Job
+    rows = (db.query(Job.params, Job.queue, Job.started_at, Job.finished_at)
+            .filter(Job.kind.in_(list(kinds)), Job.status == "succeeded", Job.started_at.isnot(None),
+                    Job.finished_at.isnot(None)).order_by(Job.finished_at.desc()).limit(10 * CALIBRATION_RUNS).all())
+    ratios = []
+    for params, job_queue, started, finished in rows:
+        te = (params or {}).get("time_estimate") if isinstance(params, dict) else None
+        if not isinstance(te, dict) or not isinstance(te.get("seconds"), (int, float)):
+            continue
+        ran_on = job_queue if job_queue in LANES else te.get("queue")
+        if ran_on != queue or te["seconds"] < CALIBRATION_MIN_S:
+            continue
+        ratios.append((finished - started).total_seconds() / float(te["seconds"]))
+        if len(ratios) == CALIBRATION_RUNS:
+            break
+    if len(ratios) < CALIBRATION_MIN:
+        return None
+    lo, hi = CALIBRATION_RANGE
+    return {"factor": round(min(hi, max(lo, statistics.median(ratios))), 2), "runs": len(ratios), "queue": queue}
 
 
 def queue_choice_allowed(user, limits: dict) -> bool:
@@ -922,9 +964,17 @@ def qe_lane(recipe: dict, lib, limits: dict, *, scf_reuse: bool = False, evidenc
     work = est.get("work") or 0
     if scf_reuse:
         work -= (est.get("work_scf") or 0) + (est.get("work_relax") or 0)
+    try:                                               # the pw.x / ph.x steps the run has (their k-point pools)
+        norm = Q.normalize(recipe)[0]
+    except Exception:  # noqa: BLE001
+        norm = {}
+    steps = ({"bands"} | ({"scf"} if not scf_reuse else set()) | ({"relax"} if norm.get("relax") else set())
+             | ({"dos"} if norm.get("dos") else set())
+             | ({"phonons"} if (norm.get("phonons") or {}).get("method", "dfpt") == "dfpt" and norm.get("phonons")
+                else set()))
 
     def on(n: int, queue: str) -> dict:
-        base = Q.rough_seconds({"work": work}, n) if work > 0 else None
+        base = Q.rough_seconds({"work": work, "projwfc_seconds": est.get("projwfc_seconds")}, n) if work > 0 else None
         plan = phonon_plan(recipe, lib, limits, nprocs=n, evidence=evidence)
         parts = per_part = None
         if plan is not None and plan.get("method") == "finite_displacement" and plan["parts"]:
@@ -946,8 +996,13 @@ def qe_lane(recipe: dict, lib, limits: dict, *, scf_reuse: bool = False, evidenc
                 cap = _memory_mb(s.qe_small_memory if queue == QE_SMALL_QUEUE else s.qe_memory)
                 plan["memory_cap_mb"] = cap
                 plan["memory_setting"] = "QE_SMALL_MEMORY" if queue == QE_SMALL_QUEUE else "QE_MEMORY"
+        cap = _memory_mb(s.qe_small_memory if queue == QE_SMALL_QUEUE else s.qe_memory)
+        pools = {st: k for st, k in Q.step_pools(est, n, cap).items() if k > 1 and st in steps} if est else {}
+        if plan and plan.get("method") == "finite_displacement" and (plan.get("pools") or 1) > 1:
+            pools["supercells"] = plan["pools"]          # the displaced supercells' pw.x (supercell_pools)
         return {"queue": queue, "label": LANES[queue], "nprocs": n, "seconds": round(total, 1) if total else None,
-                "longest_job_s": max(per_part) if per_part else total, "parts": parts, "phonons": plan}
+                "longest_job_s": max(per_part) if per_part else total, "parts": parts, "phonons": plan,
+                "pools": pools}
 
     if queue == QE_QUEUE or (queue == QE_SMALL_QUEUE and s.qe_small_minutes <= 0):
         return on(qe_processes(s)[0], QE_QUEUE)

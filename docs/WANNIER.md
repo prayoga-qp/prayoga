@@ -146,7 +146,8 @@ python -m prayoga_wannier report run1
 
 `server/prayoga_server/products/wannier.py` (jobs, limits) and `api/wannier.py` (routes). Wannier projects have the
 product `wannier`. The first three jobs run on the Quantum ESPRESSO worker (queue `qe`, whose image has
-`pw2wannier90.x` and `wannier90.x`), one Wannier job per user at a time (`wannier.max_active`). `GET /api/wannier`
+`pw2wannier90.x` and `wannier90.x`; a short route-A run goes to `qe-small` by the DFT page's Automatic rule, or the
+queue chosen: `wannier_lane` / `route_wannier`, QE_SERVER.md), one Wannier job per user at a time (`wannier.max_active`). `GET /api/wannier`
 reports Wannier90 as available whenever a QE worker is deployed (`PRAYOGA_QE_AVAILABLE`): the API's own image has no
 QE, and the QE worker's image ships `wannier90.x` (checked when it is built); only with `PRAYOGA_QE_BIN_DIR` (one
 process for everything) is the file itself looked for. (Before 11 Oct the API looked on its own PATH, so the docker

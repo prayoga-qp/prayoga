@@ -579,9 +579,15 @@ export function formatBytes(n: number): string {
   return `${(n / 1024 ** 3).toFixed(2)} GB`;
 }
 
+/** The server stores every time in UTC; some answers send it without a zone ("2027-01-02T05:29:00"), which the browser
+ *  would read as local time - the Wannier page showed one moment as 10:59 pm and 05:29 pm. Such a time is read as UTC. */
+export function parseServerTime(iso: string): Date {
+  return new Date(/T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(iso) ? `${iso}Z` : iso);
+}
+
 export function formatDate(iso: string | null | undefined, withTime = false): string {
   if (!iso) return "-";
-  const d = new Date(iso);
+  const d = parseServerTime(iso);
   return withTime
     ? d.toLocaleString(undefined, { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" })
     : d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });

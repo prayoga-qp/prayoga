@@ -162,8 +162,17 @@ def _load_recipe(params: dict) -> dict:
 
 def prepare_qe(db, user, project, params: dict) -> dict:
     """A recipe that starts from a DFT run (params dft_run, or source.dft_run): the run's recipe and files, looked up
-    here (the user's own run) - whatever the request said about them is replaced."""
+    here (the user's own run) - whatever the request said about them is replaced. A queue chosen (Main / Small, as
+    the DFT page's): only for who may choose (dft.queue_choice)."""
+    from . import dft as KQ
     params = {k: v for k, v in params.items() if not k.startswith("_")}
+    if params.get("queue") == "auto":
+        params.pop("queue")
+    if params.get("queue") is not None:
+        from ..entitlements import LimitError, user_limits
+        if not KQ.queue_choice_allowed(user, user_limits(user)):
+            raise LimitError("Choosing the queue is not included in your plan (or not offered on this server): "
+                             "leave Queue on Automatic.", "dft.queue_choice", False, True)
     if params.get("dft_run") and isinstance(params.get("recipe"), dict) and not params["recipe"].get("source"):
         params["recipe"] = dict(params["recipe"], source={"dft_run": params["dft_run"]})
     try:
@@ -215,7 +224,7 @@ def check_qe(params: dict, limits: dict) -> dict:
     require(limits, "dft.qe_run")
     if not isinstance(params, dict):
         raise ValueError("params must be an object")
-    unknown = set(params) - {"recipe", "dft_run", "template", "_dft"}
+    unknown = set(params) - {"recipe", "dft_run", "template", "_dft", "queue", "time_estimate"}
     if unknown:
         raise ValueError(f"unknown field(s): {', '.join(sorted(unknown))}")
     rec = _load_recipe(params)
@@ -234,7 +243,112 @@ def check_qe(params: dict, limits: dict) -> dict:
     if params.get("_dft"):
         out["_dft"] = params["_dft"]
         out["dft_run"] = params["_dft"]["job_id"]
+    forced = KQ.chosen_queue(params)
+    lane = wannier_lane(rec, qrec, KQ.get_library(), from_run=_density_kept(params), queue=forced)
+    if lane.get("refused"):
+        raise ValueError(lane["refused"][0].upper() + lane["refused"][1:])
+    if forced:
+        out["queue"] = params["queue"]
+    if lane.get("seconds"):                            # the time it is queued with (the Check's calibration)
+        out["time_estimate"] = {"seconds": lane["seconds"], "queue": lane["queue"], "nprocs": lane["nprocs"]}
     return out
+
+
+# == where a route-A run goes (1.0.1): the DFT page's queues and their Automatic rule ==============================
+P2W_FACTOR = 0.5            # pw2wannier90.x against the nscf (rough: overlaps and projections of the same states)
+W90_SECONDS = 30.0          # wannier90.x itself (the disentanglement and localisation of a route-A run: seconds)
+
+
+def wannier_lane(rec: dict, qrec: dict, lib, *, from_run: bool, queue: Optional[str] = None) -> dict:
+    """Where a route-A run goes and what it gets, as the DFT module's qe_lane for a QE run: {"queue", "label",
+    "nprocs", "seconds" (rough, the whole run), "steps" {dft (none when it starts from a kept DFT run), nscf,
+    pw2wannier90, wannier90}, "pools" (the nscf's k-point pools), "memory_mb" (the nscf's)}. The nscf runs on the full
+    mesh with num_bands + exclude_bands bands: prayoga_dft.qe.nscf_work. Automatic: the small queue when the run fits
+    QE_SMALL_MINUTES on its processes and its memory QE_SMALL_MEMORY (margin 1.2), else the main one. ``queue``: a
+    queue the user chose; the small one with "refused" (the reason) when the memory is over QE_SMALL_MEMORY."""
+    import copy
+    import math
+    import prayoga_dft.qe as Q
+    from prayoga_wannier.runner import qe_structure, resolve_num_wann
+    from . import dft as KQ
+    from ..config import get_settings, qe_processes
+    s = get_settings()
+    W = _engine()
+    norm, _ = W.normalize(rec)
+    try:
+        nw = resolve_num_wann(norm, qe_structure(qrec)["species"])
+    except Exception:  # noqa: BLE001  (the checks report it)
+        nw = None
+    nb = ((norm.get("num_bands") or nw or 0) + len(norm.get("exclude_bands") or [])) or None
+    mesh = [int(x) for x in norm.get("mesh") or []]
+    nk = math.prod(mesh) if mesh else None
+    try:
+        est = Q.estimate_size(qrec, lib)
+    except Exception:  # noqa: BLE001
+        est = {}
+    est_nscf = {}
+    if nk and nb:                                      # the nscf's own size: its mesh and bands
+        qn = copy.deepcopy(qrec)
+        qn.setdefault("scf", {})
+        qn["scf"]["kmesh"], qn["scf"]["nbnd"] = mesh, nb
+        try:
+            est_nscf = Q.estimate_size(qn, lib)
+        except Exception:  # noqa: BLE001
+            est_nscf = {}
+
+    def on(n: int, q: str) -> dict:
+        w = Q.nscf_work(est, nk, nb) if nk and nb else None
+        nscf = Q.rough_seconds({"work": w}, n) if w else None
+        steps = {"dft": None if from_run else Q.rough_seconds(est, n), "nscf": nscf,
+                 "pw2wannier90": P2W_FACTOR * nscf if nscf else None, "wannier90": W90_SECONDS}
+        cap = KQ._memory_mb(s.qe_small_memory if q == KQ.QE_SMALL_QUEUE else s.qe_memory)
+        pools = Q.kpoint_pools(nk, n, est_nscf or None, cap)
+        need = Q.memory_with_pools(est_nscf, n, pools) if est_nscf else None
+        return {"queue": q, "label": KQ.LANES[q], "nprocs": n,
+                "seconds": round(sum(v for v in steps.values() if v), 1) if nscf else None,
+                "steps": {k: round(v, 1) for k, v in steps.items() if v}, "pools": pools,
+                "memory_mb": need["total_mb"] if need else None}
+
+    main_n = qe_processes(s)[0]
+    if queue == KQ.QE_QUEUE or s.qe_small_minutes <= 0:
+        return on(main_n, KQ.QE_QUEUE)
+    small = on(max(1, int(s.qe_small_nprocs)), KQ.QE_SMALL_QUEUE)
+    cap = KQ._memory_mb(s.qe_small_memory)
+    over = bool(cap and small["memory_mb"] and small["memory_mb"] * 1.2 > cap)
+    if queue == KQ.QE_SMALL_QUEUE:
+        if over:
+            small["refused"] = (f"the small queue cannot take this run: its nscf needs about "
+                                f"{small['memory_mb'] / 1024:.1f} GB (with a margin of 1.2), more than the small "
+                                f"queue's {cap / 1024:.1f} GB (QE_SMALL_MEMORY). Choose Main or Automatic.")
+        return small
+    if small["seconds"] and small["seconds"] <= 60 * s.qe_small_minutes and not over:
+        return small
+    return on(main_n, KQ.QE_QUEUE)
+
+
+def _density_kept(params: dict) -> bool:
+    """The run starts from a DFT run's kept density (no DFT part to run)."""
+    d = params.get("_dft") or {}
+    return bool((d.get("files") or {}).get("qe_density.zip"))
+
+
+def route_wannier(params: dict) -> Optional[str]:
+    """"qe-small" for a route-A run the small worker takes (the queue chosen, else wannier_lane's Automatic rule),
+    else None (the main QE worker)."""
+    from . import dft as KQ
+    from ..config import get_settings
+    if get_settings().qe_small_minutes <= 0:
+        return None
+    chosen = KQ.QUEUE_CHOICES.get(params.get("queue"))
+    if chosen:
+        return KQ.QE_SMALL_QUEUE if chosen == KQ.QE_SMALL_QUEUE else None
+    try:
+        rec = _load_recipe(params)
+        lane = wannier_lane(rec, params.get("qe_recipe") or _qe_recipe_of(rec, params), KQ.get_library(),
+                            from_run=_density_kept(params))
+    except Exception:  # noqa: BLE001  (no estimate: the main worker)
+        return None
+    return KQ.QE_SMALL_QUEUE if lane["queue"] == KQ.QE_SMALL_QUEUE else None
 
 
 def admit(db, user, limits: dict) -> None:
@@ -917,7 +1031,7 @@ def _register_figure_maker():
 
 _register_figure_maker()
 register_job(JobKind("wannier.qe", "wannier", "Wannier90 from DFT (route A)", check_qe, run_qe, needs_project=True,
-                     queue=QE_QUEUE, admit=admit, prepare=prepare_qe))
+                     queue=QE_QUEUE, admit=admit, prepare=prepare_qe, route=route_wannier))
 register_job(JobKind("wannier.w90", "wannier", "Wannier90 on your files (route B)", check_files, run_files,
                      needs_project=True, queue=QE_QUEUE, admit=admit_files, prepare=prepare_files))
 register_job(JobKind("wannier.restart", "wannier", "Wannier90: more iterations (restart)", check_restart, run_restart,

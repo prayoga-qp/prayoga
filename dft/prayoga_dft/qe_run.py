@@ -772,7 +772,7 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
                limits: Optional[dict] = None, env: Optional[dict] = None, poll_s: float = 0.5,
                stop_grace_s: float = 30.0, crash_grace_s: float = 15.0, stall_s: float = 1200.0,
                memory_limit_mb: Optional[float] = None, memory_guard: bool = True,
-               memory_limit_name: str = "QE_MEMORY", pools: int = 1) -> RunResult:
+               memory_limit_name: str = "QE_MEMORY", pools="auto") -> RunResult:
     """Check the recipe, write the inputs into `workdir` and run the three steps. Raises prayoga_dft.qe.RecipeError
     (the recipe has errors), Cancelled, or QERunError (a step failed or the time ran out).
 
@@ -803,7 +803,9 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
     memory_limit_mb  the memory the run may use (default: this container's cgroup limit, if any)
     memory_limit_name  the setting that sets that limit, for the guard's message (QE_MEMORY; the small QE worker's
               QE_SMALL_MEMORY)
-    pools     pw.x's k-point pools (-nk; with MPI only): a displaced supercell's SCF (qe_phonopy.supercell_pools)
+    pools     k-point pools (-nk; with MPI only): "auto" (default) - each pw.x / ph.x step by its own k-points within
+              the memory limit (prayoga_dft.qe.step_pools); {step: n}; or one number for every pw.x step (a displaced
+              supercell's SCF: qe_phonopy.supercell_pools). The choice is in summary["pools"]
     memory_guard  stop a pw.x step right after its start-up when its own memory estimate plus a small per-process
               allowance (GUARD_OVERHEAD_MB) is more than the limit or than the memory available when it started -
               it would be killed later anyway - and warn when the estimate with the measured per-process overhead
@@ -966,6 +968,15 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
             run_env.setdefault(k, v)
     summary = {"steps": {}, "nprocs": nprocs, "launcher": launch, "warnings": [], "recipe": norm["name"]}
     mem_limit = memory_limit_mb if memory_limit_mb is not None else container_memory_limit_mb()
+    if isinstance(pools, str):                             # "auto": each step by its own k-points
+        step_pools = Q.step_pools(est, nprocs, mem_limit) if launch else {}
+    elif isinstance(pools, Mapping):
+        step_pools = {k: int(v) for k, v in pools.items()}
+    else:
+        step_pools = {st: int(pools) for st in ("relax", "scf", "bands", "dos")} if int(pools or 1) > 1 else {}
+    summary["pools"] = {st: n for st, n in step_pools.items() if n > 1 and st in {x[0] for x in steps}}
+    if summary["pools"]:
+        log("[pools] k-point pools (-nk): " + ", ".join(f"{st} {n}" for st, n in summary["pools"].items()))
     machine = machine_memory()                             # MemAvailable, the cgroup's limit and use: logged, and the
     summary["memory_machine"] = machine                    # guard's budget with pw.x's own figure
     guard_on = memory_guard and os.environ.get("PRAYOGA_QE_MEMORY_GUARD", "1").strip().lower() not in ("0", "off",
@@ -1066,8 +1077,8 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
     for step, prog, inp, outname in steps:
         out_path = os.path.join(workdir, outname)
         err_path = out_path + ".err"
-        cmd = launch + progs[prog] + (["-nk", str(int(pools))] if prog == "pw.x" and launch and pools > 1 else []) \
-            + ["-in", inp]
+        nk = step_pools.get(step, 1) if prog in ("pw.x", "ph.x") and launch else 1
+        cmd = launch + progs[prog] + (["-nk", str(nk)] if nk > 1 else []) + ["-in", inp]
         # projwfc.x runs serially unless asked otherwise: it is quick, and its parallel reading is fussy
         if step in ("projwfc", "dos_projwfc", "moments", "potential", "spin", "q2r", "matdyn", "matdyn_dos") \
                 and launcher is None:
@@ -1156,8 +1167,8 @@ def run_recipe(recipe, workdir: str, library, *, nprocs: int = 1, launcher: Opti
         if step == "scf" and ladder:
             accepted = _ladder_decision(workdir, prefix, out_path, text, rc, stop_reason, ladder, conv["scf"], summary,
                                         log, lambda o, e, c: run_once("scf", "pw.x", c, o, e),
-                                        launch + progs["pw.x"] + (["-nk", str(int(pools))] if launch and pools > 1
-                                                                  else []))
+                                        launch + progs["pw.x"] + (["-nk", str(step_pools["scf"])]
+                                                                  if launch and step_pools.get("scf", 1) > 1 else []))
             if accepted:
                 rc = 0
                 text = _read(out_path)

@@ -68,7 +68,9 @@ bands along the path.
 may go to a second, smaller worker), then shows each step's progress. **Queue** (1.0.1, where the server has a small
 worker and your plan allows it, `dft.queue_choice`): Automatic (the default: the small queue for a short run), Main or
 Small, with each queue's running and waiting jobs next to it. Small is refused when the run needs more memory than the
-small queue has, and says so. The run card says which queue the run used and whether you chose it. The results:
+small queue has, and says so. The run card says which queue the run used and whether you chose it. The Check's
+line gives the run time, "calibrated on N runs here" once this server has finished a few of its own runs on that
+queue, and the k-point pools of each step (pw.x `-nk`: k-points shared out among the processes). The results:
 
 | Tab | Shows |
 | --- | --- |

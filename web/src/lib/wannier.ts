@@ -4,7 +4,7 @@
 // suggestion, the projection choices, the calls to /api/wannier and the figures (band plot with the windows, model
 // against DFT, decay of the hoppings). Server: products/wannier.py, api/wannier.py; engine: docs/WANNIER.md.
 import { get, patch, post, type Job, type Project } from "./api";
-import type { QeIssue } from "./qe";
+import type { QeIssue, QeStatus, QueueChoice, TimeCalibration } from "./qe";
 
 export type WannierSource = "dft" | "files" | "model";
 export type WSpin = "none" | "collinear" | "spinor";
@@ -39,6 +39,7 @@ export interface WannierMemory {
   job?: string;                        // the run shown
   from_example?: { id: string; try: string; title: string; about: string };   // a "try this" of an illustrative project
   teach?: boolean;                     // the teaching notes are shown
+  queue?: QueueChoice;                 // route A: the Run step's Queue (1.0.1; only for who may choose)
   // route A: the recipe text the user edited (or uploaded) on the Run step - what is checked and submitted while the
   // steps still match `from` (the steps' recipe when it was edited, stableKey); a change in the steps rebuilds the text
   edited?: { text: string; recipe: Record<string, unknown>; from: string; notes?: string[] } | null;
@@ -223,12 +224,17 @@ export interface WannierStatus {
   limits: Record<string, { value: number | boolean | null; label: string; unit: string }>;
   density_retention_days: number | null; budget: { hours: number; used: number; left: number };
   queue: { running: number; queued: number }; my_jobs: { id: string; kind: string; status: string; position: number | null }[];
+  queues?: QeStatus["queues"]; queue_choice?: boolean;   // the Run step's Queue (1.0.1), as the DFT page's
 }
 export interface WannierCheck {
   yaml?: string;                       // the recipe checked, as YAML (the Run step's text)
   issues: QeIssue[]; ok: boolean; num_wann: number | null; num_bands: number | null; kpoints: number | null;
   efermi_eV: number | null; dft_run: string | null; win: string | null;
+  lane?: WannierLane | null;           // route A (1.0.1): the queue, the rough time per step, the nscf's pools
 }
+export interface WannierLane { queue: string; label: string; nprocs: number; seconds: number | null; chosen?: boolean;
+  steps?: Record<string, number>; pools?: number; memory_mb?: number | null;
+  calibration?: TimeCalibration; seconds_model?: number | null }
 export interface WannierWindows {
   dft_run: string; efermi_eV: number | null; windows: Windows | null; message?: string;
   x: number[] | null; ticks: number[] | null; tick_labels: string[] | null;
@@ -288,8 +294,8 @@ export interface WannierBands {
 }
 
 export const wannierStatus = () => get<WannierStatus>("/wannier");
-export const wannierCheck = (recipe: Record<string, unknown>, projectId?: string) =>
-  post<WannierCheck>("/wannier/check", { recipe, project_id: projectId });
+export const wannierCheck = (recipe: Record<string, unknown>, projectId?: string, queue?: QueueChoice) =>
+  post<WannierCheck>("/wannier/check", { recipe, project_id: projectId, ...(queue && queue !== "auto" ? { queue } : {}) });
 export const wannierParse = (text: string, dftRun?: string, fmt?: "yaml" | "json") =>
   post<{ recipe: Record<string, unknown>; yaml: string; notes: string[] }>("/wannier/parse", { text, fmt: fmt ?? null, dft_run: dftRun ?? null });
 export const wannierWindows = (dftRun: string, projections: Record<string, string[]>, projectId?: string) =>
@@ -326,7 +332,7 @@ export function runParams(m: WannierMemory): { kind: string; params: Record<stri
     if (m.efermi != null) p.efermi = m.efermi;
     return { kind: "wannier.model", params: p };
   }
-  return { kind: "wannier.qe", params: { recipe: routeARecipe(m) } };
+  return { kind: "wannier.qe", params: { recipe: routeARecipe(m), ...(m.queue && m.queue !== "auto" ? { queue: m.queue } : {}) } };
 }
 
 /** What still stops route B or C. */

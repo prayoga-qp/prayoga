@@ -461,8 +461,23 @@ As with every limit, an admin can raise them for single users.
    the plan's time per job). No choice changes another limit. Who may choose: the plan limit `dft.queue_choice` (on
    for Advanced) and site admins; `QE_QUEUE_CHOICE=false` switches it off for everyone, and without a small worker
    (`QE_SMALL_MINUTES=0`) there is nothing to choose. Without it the control is not shown and Automatic applies (a
-   choice sent anyway is refused). The run card says the queue used and whether it was chosen. Size it with the main worker:
+   choice sent anyway is refused). The run card says the queue used and whether it was chosen. The Wannier page's
+   Run step (route A) has the same Queue and Automatic rule, on the whole run: its DFT part (none when the DFT run's
+   density is kept), the nscf on the full mesh, pw2wannier90.x (about half the nscf) and wannier90.x; the Check lists
+   the time of each. Phonons by finite displacements take the DFT page's Queue with every part on the lane of the
+   first. Size it with the main worker:
    `QE_CPUS` + `QE_SMALL_NPROCS` + the other workers' cores within the machine.
+   **k-point pools (1.0.1):** pw.x and ph.x run with `-nk` pools when that helps: for each step (relax / SCF /
+   phonons on the irreducible k-points, bands on the path, the DOS nscf, the Wannier nscf on its full mesh) the
+   largest divisor of the process count that is at most the step's k-points and keeps the memory estimate (with the
+   margin of 1.2) within the worker's cap. A small cell with many k-points on 4 processes then shares out k-points
+   instead of splitting a small FFT four ways. projwfc.x has none (it runs on one process). The Check gives the pools
+   per step next to the queue; the job's log has a `[pools]` line. The recipe-level `pools=` of
+   `prayoga_dft.qe_run.run_recipe` (default "auto") takes an int or a mapping per step to set them by hand.
+   **Time calibration (1.0.1):** each QE and route-A Wannier run records the rough time it was queued with; the
+   Check scales its time by the median of actual / estimated over the last 20 runs of that kind on the same queue
+   (from 3 runs of a minute or more, within 0.2-5 x) and says "calibrated on N runs here". The rough time
+   includes projwfc.x (about 2 s plus 1.1e-7 s per band x k-point x plane wave; measured with QE 7.5).
    `QE_MEMORY` caps the QE worker: a run that needs more is stopped instead of using up the machine (see "Memory"
    below). **`WORKER_MEMORY` is the other worker's** (Properties, SKFitter, WannierBerri): it does not change what a
    QE run may use. On Docker Desktop (WSL) keep `QE_MEMORY` a few GB below the VM's memory (`.wslconfig` `memory=`):

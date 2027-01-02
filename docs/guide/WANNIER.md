@@ -33,7 +33,11 @@ it opens with its DFT run and its Wannier run finished.
    the checks say when a window holds too few or too many bands at some k. Graphene's π bands cross the σ bands, so
    no window holds them alone: outer **−25 … 15 eV**, frozen **E_F ± 2.5 eV** (only the two π bands there).
 5. **Run** - the summary, all checks, **the recipe that runs** (as text: edit it, or download it), the `.win` that
-   will run, the QE hours and the queue. While Wannier90 runs, the spread is shown as it falls.
+   will run, the QE hours and the queue. **Where it runs** (1.0.1, route A): the queue, the processes and the rough
+   time of each step (the DFT part when its density is no longer kept, the nscf, pw2wannier90.x, wannier90.x), the
+   nscf's k-point pools, and "calibrated on N runs here" once the server has finished a few. **Queue**: Automatic,
+   Main or Small, as on the DFT page (where the server has a small worker and your plan allows it). While Wannier90
+   runs, the spread is shown as it falls.
 6. **Results** - see below.
 
 A **Wannier recipe** box above the steps opens a recipe file (`prayoga-wannier-recipe`) and fills the steps from it;

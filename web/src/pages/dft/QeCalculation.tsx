@@ -18,7 +18,9 @@ import { download, post, type Job, type ProjectDetail } from "../../lib/api";
 import { MakeFigures } from "../../components/RunCard";
 import { qeRuns, cutoffsFor, fmtEstimate, fmtPhononPlan, notesBySection, roughFromSeconds, getIn, groupIssues, pathLabels, pathPoints, qeCheck, qeImport, qeParse, qePseudos, qeTemplate,
   recipeProtocol, relaxModeOf, roughTime, fromRunParams, withRelax, type ScfMode, setIn, setPseudo, withDos, withSpinTexture, SPIN_TEXTURE_SPINS, SMEARINGS, speciesRows, SPIN_MODES, uniqueElements, useQeStatus, type DftMemory, type PseudoOption,
-  type PhononPart, type QeIssue, type QeCheck, type QeSummary, type ScfLadder, type Recipe, type QeStatus, type QueueChoice, fmtQueueLoad } from "../../lib/qe";
+  type PhononPart, type QeIssue, type QeCheck, type QeSummary, type ScfLadder, type Recipe, type QueueChoice, fmtPools, fmtCalibration } from "../../lib/qe";
+import { QueuePicker } from "../../components/QueuePicker";
+export { QueuePicker };
 
 import { HubbardPanel, MagnetismPanel, PathEditor } from "./PhysicsTools";
 import { ScfPanel } from "./ScfTools";
@@ -455,22 +457,6 @@ function IssueList({ issues, color }: { issues: QeIssue[]; color: string }) {
 }
 
 /** The server's checks, the recipe as YAML (editable), and the three inputs. */
-/** The Run section's Queue (1.0.1): Automatic / Main / Small, with each queue's load. Shown only when the user may
- * choose (status.queue_choice); Small is refused by the Check when the run needs more memory than it has. */
-export function QueuePicker({ value, onChange, loads }: { value: QueueChoice; onChange: (v: QueueChoice) => void;
-  loads?: QeStatus["queues"] }) {
-  return (
-    <Group gap="sm" align="center" data-testid="qe-queue-choice">
-      <Text size="sm">Queue</Text>
-      <SegmentedControl size="xs" value={value} onChange={(v) => onChange(v as QueueChoice)} aria-label="Queue" data={[
-        { value: "auto", label: "Automatic" }, { value: "main", label: "Main" },
-        ...(loads?.small !== null ? [{ value: "small", label: "Small" }] : [])]} />
-      {loads && <Text size="xs" c="dimmed" data-testid="qe-queue-loads">Main: {fmtQueueLoad(loads.main)}
-        {loads.small ? ` · Small: ${fmtQueueLoad(loads.small)}` : ""}</Text>}
-    </Group>
-  );
-}
-
 function CheckTabs({ recipe, check, nprocs, onYaml, projectId, scfFrom, pending }: {
   recipe: Recipe; check: UseQueryResult<QeCheck>; nprocs: number; onYaml: (r: Recipe) => void; projectId?: string; scfFrom?: ScfMode | null;
   /** The recipe changed and the Check has not run on it yet (the debounce). */
@@ -536,7 +522,7 @@ function CheckTabs({ recipe, check, nprocs, onYaml, projectId, scfFrom, pending 
             <Text size="xs" data-testid="qe-size">Size: {fmtEstimate(c.estimate)}
               {c.phonons ? `; phonons: ${fmtPhononPlan(c.phonons)}` : ""}
               {c.lane ? ` · ${c.lane.label}${c.lane.chosen ? " (chosen)" : ""}, ${c.lane.nprocs} process${c.lane.nprocs > 1 ? "es" : ""}${c.lane.seconds != null
-                ? ` · run time ${roughFromSeconds(c.lane.seconds)}${(c.lane.parts ?? 1) > 1 ? ` in all (${c.lane.parts} jobs)` : ""}` : ""}`
+                ? ` · run time ${roughFromSeconds(c.lane.seconds)}${fmtCalibration(c.lane.calibration)}${(c.lane.parts ?? 1) > 1 ? ` in all (${c.lane.parts} jobs)` : ""}` : ""}${fmtPools(c.lane.pools)}`
                 : time ? ` · run time ${time} on ${nprocs} process${nprocs > 1 ? "es" : ""}` : ""}.
               {" "}The Slater-Koster fit gets {c.expected_outputs?.join(", ")}.</Text>
           )}

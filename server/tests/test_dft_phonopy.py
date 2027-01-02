@@ -168,3 +168,31 @@ def test_a_hubbard_supercell_over_natx_is_refused(qe, client, advanced, env):  #
     msg = next(i for i in c["issues"] if i["code"] == "phonons.natx")["message"]
     assert not c["ok"] and "18 atoms with a HUBBARD card" in msg and "compiled for at most 10" in msg
     assert "the largest that fits: 2 x 2 x 1" in msg and "8 atoms" in msg, msg
+
+
+def test_the_queue_of_a_run_by_displacements(qe, client, advanced, admin, monkeypatch):  # noqa: F811
+    """The Run section's Queue (1.0.1) for phonons by finite displacements: Automatic takes a short one to the small
+    queue (every part within QE_SMALL_MINUTES), Main / Small when chosen; the Check says where, with the supercells'
+    pools when there are any (each pool keeps POOL_MIN_PROCS processes: none on 4)."""
+    from prayoga_server import config
+    from prayoga_server.api import jobs as jobs_api
+    jobs_api.set_dispatcher(lambda job: None)
+    uid = client.get("/api/me", headers=advanced).json()["id"]
+    client.patch(f"/api/admin/users/{uid}", headers=admin, json={"set_overrides": {
+        "dft.max_active": 9, "platform.max_concurrent_jobs": 9}})
+    for k, v in {"PRAYOGA_QE_SMALL_MINUTES": "600", "PRAYOGA_QE_SMALL_NPROCS": "4"}.items():
+        monkeypatch.setenv(k, v)
+    config.get_settings.cache_clear()
+    pid = project(client, advanced)
+    rec = recipe(client, advanced)
+    c = client.post("/api/dft/check", headers=advanced, json={"recipe": rec}).json()
+    assert c["ok"], [i for i in c["issues"] if i["level"] == "error"]
+    assert c["lane"]["queue"] == "qe-small" and c["lane"]["chosen"] is False
+    assert "supercells" not in c["lane"]["pools"]                          # 4 processes: one pool
+    auto = submit(client, advanced, pid, {"recipe": rec, "seed": "auto"})
+    assert auto.status_code == 201 and auto.json()["queue"] == "qe-small", auto.text
+    main = submit(client, advanced, pid, {"recipe": rec, "seed": "main", "queue": "main"})
+    assert main.status_code == 201 and main.json()["queue"] == "qe", main.text
+    c = client.post("/api/dft/check", headers=advanced, json={"recipe": rec, "queue": "main"}).json()
+    assert c["lane"]["queue"] == "qe" and c["lane"]["chosen"] is True
+    assert c["phonons"]["method"] == "finite_displacement"

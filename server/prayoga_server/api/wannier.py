@@ -79,6 +79,8 @@ def status(user: User = Depends(current_user), db: Session = Depends(get_db)):
         "queue": KQ.queue_status(db),
         "my_jobs": [{"id": j.id, "kind": j.kind, "status": j.status, "position": KQ.queue_position(db, j),
                      "project_id": j.project_id} for j in mine],
+        "queues": KQ.queue_loads(db),                      # the Run step's Queue (as the DFT page's)
+        "queue_choice": KQ.queue_choice_allowed(user, limits),
     }
 
 
@@ -154,6 +156,7 @@ class CheckIn(BaseModel):
     recipe: Dict[str, Any]
     dft_run: Optional[str] = None
     project_id: Optional[str] = None
+    queue: Optional[str] = None                 # the Run step's Queue: auto | main | small
 
 
 @router.post("/check")
@@ -211,6 +214,25 @@ def check(body: CheckIn, user: User = Depends(current_user), db: Session = Depen
            "num_wann": None, "num_bands": None, "kpoints": int(np.prod(norm["mesh"])) if norm.get("mesh") else None,
            "efermi_eV": efermi if job_id else None, "dft_run": job_id, "win": None,
            "yaml": W.dump_recipe(body.recipe)}
+    if qrec is not None and out["ok"]:                     # where it runs and how long: the queue, the steps
+        from ..products import dft as KQ
+        forced = None
+        if body.queue not in (None, "auto"):
+            if body.queue not in KQ.QUEUE_CHOICES:
+                raise HTTPException(422, f"queue: one of {', '.join(KQ.QUEUE_CHOICES)}")
+            if KQ.queue_choice_allowed(user, limits):
+                forced = KQ.QUEUE_CHOICES[body.queue]
+        lane = KW.wannier_lane(rec, qrec, KQ.get_library(), from_run=bool(job_id), queue=forced)
+        out["lane"] = {k: lane.get(k) for k in ("queue", "label", "nprocs", "seconds", "steps", "pools", "memory_mb")}
+        out["lane"]["chosen"] = forced is not None
+        cal = KQ.time_calibration(db, lane["queue"], kinds=("wannier.qe",))
+        if cal and lane.get("seconds"):
+            out["lane"].update(calibration=cal, seconds_model=lane["seconds"],
+                               seconds=round(lane["seconds"] * cal["factor"], 1))
+        if lane.get("refused"):
+            out["issues"].append({"level": "error", "code": "queue.small_memory", "where": "queue",
+                                  "message": lane["refused"]})
+            out["ok"] = False
     if st is not None:
         nw = resolve_num_wann(norm, st["species"])
         out["num_wann"] = nw

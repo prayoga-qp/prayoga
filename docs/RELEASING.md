@@ -139,9 +139,11 @@ repository root.
    only; parse5's two as on 23 Dec: 2 high left, tests only (`npm audit --omit=dev`: 0).
 2. `python tools/release/version.py set X.Y.Z`; date the heading of `docs/RELEASE_NOTES.md` (`## vX.Y.Z (<date>)`);
    replace the public pages' placeholders and those of the install guide, docs/guide/INSTALL.md (the published
-   images and PyPI: write and check the commands); the DOI last, with `python tools/release/set_doi.py
-   10.5281/zenodo.<number>` (CITATION.cff and the about page's citation; v1.0.0: the version DOI of the Zenodo draft
-   reserved by hand) - `PRAYOGA_RELEASE=1 python -m pytest tests/test_public_pages.py`.
+   images and PyPI: write and check the commands); in CITATION.cff the software's `version: X.Y.Z` and
+   `date-released` (the papers in `preferred-citation` / `references` stay); the DOI last, with `python
+   tools/release/set_doi.py 10.5281/zenodo.<number>` (CITATION.cff and the about page's citation; the version DOI of
+   the Zenodo draft reserved by hand - from 1.0.1 a "New version" of the 1.0.0 record) -
+   `PRAYOGA_RELEASE=1 python -m pytest tests/test_public_pages.py`.
 3. A pull request with these changes; merge it to main when the tests pass (or push to main and wait for its Tests
    run: the release refuses code the Tests workflow has not passed).
 4. Tag main and push the tag: `git tag -a vX.Y.Z -m "PRAYOGA X.Y.Z" && git push origin vX.Y.Z`.

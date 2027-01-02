@@ -28,7 +28,30 @@ of Science and Technology, Government of India. It is developed at the Indian In
 ## Contributing, security and citing
 
 Contributions are welcome under a Contributor Licence Agreement: [CONTRIBUTING.md](CONTRIBUTING.md). Security problems:
-privately to support@prayoga-qp.in ([SECURITY.md](SECURITY.md)). To cite PRAYOGA: [CITATION.cff](CITATION.cff).
+privately to support@prayoga-qp.in ([SECURITY.md](SECURITY.md)).
+
+**Citing PRAYOGA.** Please cite the PRAYOGA paper and the version of the software you used (its Zenodo DOI, in
+[CITATION.cff](CITATION.cff)), and also the codes PRAYOGA runs for you (Quantum ESPRESSO, Wannier90, SKFitter, Kwant,
+WannierBerri; the web app's References page lists them):
+
+- S. Kapila and B. Muralidharan, *PRAYOGA: an open, reproducible web platform from density functional theory and
+  phonons to Berry-phase and transport properties*, [arXiv:2612.51106](https://arxiv.org/abs/2612.51106) (2026).
+- S. Kapila and B. Muralidharan, *Magnetic-order control of spin and anomalous Hall transport in the layered
+  antiferromagnet EuMn₂Bi₂*, [arXiv:2612.51151](https://arxiv.org/abs/2612.51151) (2026) - the first application of
+  PRAYOGA's Wannier and Berry-phase workflow.
+
+```bibtex
+@misc{Kapila2026PRAYOGA,
+  author        = {Kapila, Sundeep and Muralidharan, Bhaskaran},
+  title         = {{PRAYOGA}: an open, reproducible web platform from density functional theory and phonons to
+                   {Berry}-phase and transport properties},
+  year          = {2026},
+  eprint        = {2612.51106},
+  archivePrefix = {arXiv},
+  primaryClass  = {cond-mat.mtrl-sci},
+  doi           = {10.48550/arXiv.2612.51106}
+}
+```
 
 ## License
 

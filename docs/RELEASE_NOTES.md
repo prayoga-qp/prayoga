@@ -2,15 +2,42 @@
 
 ## v1.0.1 (not yet released)
 
-- **k-point pools and calibrated times (QE):** pw.x / ph.x get `-nk` pools by step (the largest divisor of the
-  processes within the step's k-points and the worker's memory), also for the Wannier nscf; the Check shows them. Each
-  QE and Wannier route-A run records its rough time, and the Check scales later estimates by this server's own runs on
-  that queue ("calibrated on N runs here"). The rough time now includes projwfc.x. See QE_SERVER.md.
-- **Wannier page: the Queue (Automatic / Main / Small)** as on the DFT page, with a real Automatic rule on the whole
-  route-A run and the time of each step (DFT, nscf, pw2wannier90.x, wannier90.x) in the Run step. Phonons by finite
-  displacements follow the DFT page's Queue.
+The first release developed in the public repository: quicker and better-placed Quantum ESPRESSO runs (k-point pools,
+a queue you can choose on the DFT and Wannier pages, times calibrated on the server's own runs), two QE recipe
+features for hard SCFs and mixed cells, a work-folder clean-up, similar answers for course staff, and a release
+workflow that survives a re-run. The papers are out: cite PRAYOGA as arXiv:2612.51106 (README, CITATION.cff).
+
+### Quantum ESPRESSO: runs and queues
+
+- **k-point pools:** pw.x / ph.x get `-nk` pools by step (the largest divisor of the processes within the step's
+  k-points and the worker's memory), also for the Wannier nscf; the Check shows them. A small cell with many k-points
+  on 4 processes now shares out k-points instead of splitting a small FFT four ways.
+- **Calibrated times:** each QE and Wannier route-A run records its rough time, and the Check scales later estimates
+  by this server's own runs on that queue ("calibrated on N runs here"). The rough time now includes projwfc.x. See
+  QE_SERVER.md.
+- **Choose the queue (DFT page):** the Run section's Queue - Automatic (as before: a short run to the small worker),
+  Main or Small - with each queue's load. Small is refused when the run's memory is over `QE_SMALL_MEMORY`, with the
+  reason. The run card says the queue and whether it was chosen. Plan limit `dft.queue_choice` (on for Advanced; site
+  admins always); `QE_QUEUE_CHOICE=false` switches it off for everyone.
+- **Wannier page: the same Queue**, with a real Automatic rule on the whole route-A run and the time of each step (DFT,
+  nscf, pw2wannier90.x, wannier90.x) in the Run step. Phonons by finite displacements follow the DFT page's Queue.
 - **Wannier page: one time zone.** Times the server sends without a zone are read as UTC (the queued time and the
   runs list showed the same moment in IST and UTC).
+
+### QE recipes
+
+- **SCF convergence ladder:** a recipe's `convergence: {max_iterations, accept: [levels], stall}` runs pw.x with
+  `scf_must_converge = .false.`, stops an SCF that has stalled on a noise floor above `conv_thr` (spin-orbit runs of
+  magnetic materials) and accepts the tightest level its tail meets; the record keeps the level and the energy's
+  spread over the tail. The web form gets an SCF tab (conv_thr, mixing, diagonalization, the ladder) with presets. A
+  run started "from this SCF" keeps that link through every edit.
+- **Starting charge per species:** with `starting_charge: auto` (the default) an SCF or relaxation that starts from
+  atomic charges sets each species' `starting_charge` from its pseudopotential's atomic density, so a cell that mixes
+  materials no longer starts several electrons off. A species' own value, or `off`, overrides; the Check names the
+  species.
+
+### Classes
+
 - **Similar answers for course staff:** on an assignment page the teacher and TAs can list pairs of students whose
   free-text answers to a question share phrases (word 3-grams after normalising Markdown / LaTeX, without numbers, the
   question's text or phrases in 70 % or more of the answers). A pair is flagged at Jaccard >= T or "of the shorter"
@@ -20,6 +47,38 @@
   `GET /assignments/{id}/similarity` and `GET /assignments/{id}/similarity.csv`; migration 0028 adds the class settings
   `similarity_threshold` and `similarity_containment`; new server setting `PRAYOGA_SIMILARITY_COMMON_SHARE` (0.7).
   See the classes guide.
+
+### Platform and release
+
+- **Work folder clean-up:** job folders left in `/data/work` by a killed worker (out of memory, the hard time limit,
+  a restart) are removed at each worker's start, every 10 minutes and nightly (younger than 10 minutes: kept). Kept
+  folders (`kept/<name>` with KEPT.json) go only when expired and unused. `WORK_MAX_GB` caps the folder: new QE jobs
+  are refused above it, administrators get a notice at 90 %. `python -m prayoga_server.workdirs --dry-run` shows what
+  would go.
+- **Live check on PostgreSQL:** the live check no longer fails its later checks after an unreadable migration version.
+- **Release workflow:** the GitHub release job checks the other jobs' results itself, so "Re-run failed jobs" no
+  longer skips it (as at 1.0.0); GHCR pushes are retried; `tools/release/github_release.py` makes the release by hand
+  if needed. prayoga-wb's PyPI page gets its project links.
+- **Citing:** README and CITATION.cff cite the PRAYOGA paper (arXiv:2612.51106) and the EuMn₂Bi₂ paper
+  (arXiv:2612.51151), besides the software's Zenodo DOI.
+
+### Changes to know about
+
+- **Starting charges are on by default.** A new SCF of a cell whose pseudopotentials' atomic densities hold fewer (or
+  more) electrons than their valence starts from different charges than in 1.0.0: the converged result is the same,
+  the first iterations are not. Set `starting_charge: off` to start as before.
+- **Pools are on by default** where a run has more than one process (MPI); set `pools` in
+  `prayoga_dft.qe_run.run_recipe` to choose them, or 1 for none.
+
+### Upgrading from v1.0.0
+
+- One database migration, 0028 (the class settings `similarity_threshold` and `similarity_containment`), run by the
+  api at its start as usual.
+- New settings, all optional: `PRAYOGA_WORK_MAX_GB` (0: no cap), `PRAYOGA_QE_QUEUE_CHOICE` (true),
+  `PRAYOGA_SIMILARITY_COMMON_SHARE` (0.7).
+- The workers' first sweep, when they start, removes the job folders in `/data/work` whose jobs are no longer queued
+  or running (leftovers of killed workers; folders under `kept/` stay until they expire). Copy out anything you want
+  from a leftover folder before upgrading.
 
 ## v1.0.0 (31 Dec 2026)
 

@@ -20,4 +20,4 @@ from .model import SKModel, MODEL_SUFFIX, model_path
 from .wannier import TBModel, from_wannier
 
 __all__ = ["SKModel", "TBModel", "from_wannier", "load_model", "MODEL_SUFFIX", "model_path"]
-__version__ = "1.0.1.dev0"
+__version__ = "1.0.1"

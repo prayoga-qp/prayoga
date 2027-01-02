@@ -14,7 +14,7 @@ and GPL-2.0-only cannot be combined here either, so it is off (decided 24 Nov 20
 (prayoga_properties/engines/wb_symmetry.py); both come back on together if WannierBerri and fortio become
 GPL-2.0-or-later.
 """
-__version__ = "1.0.1.dev0"          # released together with prayoga-core (same version)
+__version__ = "1.0.1"          # released together with prayoga-core (same version)
 PROTOCOL = 1                   # PRAYOGA refuses a driver that speaks another protocol version
 
 SYMMETRISATION = False

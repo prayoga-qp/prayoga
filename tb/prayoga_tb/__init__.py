@@ -37,4 +37,4 @@ __all__ = ["TBModel", "SKModel", "ModifiedModel", "ContinuumModel", "fit_continu
            "model_from_dict", "read_json", "apply", "sublattice_mass", "MU_B", "G_ELECTRON", "model_path",
            "MODEL_SUFFIX", "TB_FORMAT", "TB_VERSION", "SK_FORMAT", "SK_VERSION", "MODIFIED_FORMAT", "FORMATS",
            "KINDS"]
-__version__ = "1.0.1.dev0"
+__version__ = "1.0.1"

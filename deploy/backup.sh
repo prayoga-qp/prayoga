@@ -5,7 +5,11 @@
 # then (optionally) a copy off the server: S3 (aws cli) or Azure Blob (azcopy).
 #
 #   deploy/backup.sh                 # from the repository folder on the server; e.g. nightly from cron:
-#   15 2 * * *  cd /opt/prayoga && deploy/backup.sh >> /var/log/prayoga-backup.log 2>&1
+#   15 2 * * *  cd /opt/prayoga && deploy/backup.sh >> /var/backups/prayoga/backup.log 2>&1
+#
+# The log goes into BACKUP_DIR, which the cron user owns: not /var/log, where a normal user cannot create a file - the
+# shell then fails the redirection, backup.sh never starts, and cron says nothing (an edu install, Dec 2026). After
+# setting up cron, check the next morning that a new <time> folder is there.
 #
 # Settings (in deploy/.env or the environment):
 #   BACKUP_DIR        where backups are kept on the server       (default /var/backups/prayoga, or

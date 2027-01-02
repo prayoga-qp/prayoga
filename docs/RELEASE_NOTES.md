@@ -1,6 +1,6 @@
 # PRAYOGA release notes
 
-## v1.0.1 (not yet released)
+## v1.0.1 (3 Jan 2027)
 
 The first release developed in the public repository: quicker and better-placed Quantum ESPRESSO runs (k-point pools,
 a queue you can choose on the DFT and Wannier pages, times calibrated on the server's own runs), two QE recipe

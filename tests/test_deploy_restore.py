@@ -291,3 +291,15 @@ def test_compose_progress_lines_do_not_spoil_the_checks(tmp_path):
     assert "Keycloak accounts: 1\n" in r.stdout
     assert "files on the volume: 2 (in the backup: 2)\n" in r.stdout
     assert calls[-1] == "up -d"
+
+
+def test_the_backup_cron_logs_where_its_user_can_write():
+    """The cron line shown for backup.sh logs into the backup folder, not /var/log (a normal user cannot create a file
+    there: the redirection fails, backup.sh never runs, and cron says nothing - an edu install, Dec 2026)."""
+    for rel in ("deploy/backup.sh", "docs/WEB_PLATFORM.md", "docs/PILOT_GUIDE.md", "docs/PILOT_GUIDE_AZURE.md"):
+        with open(os.path.join(R, rel), encoding="utf-8") as fh:
+            text = fh.read()
+        lines = [ln for ln in text.splitlines() if "backup.sh >>" in ln]
+        assert lines, rel
+        for ln in lines:
+            assert "/var/log" not in ln and "/var/backups/prayoga/backup.log 2>&1" in ln, (rel, ln)

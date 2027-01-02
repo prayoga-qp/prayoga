@@ -213,8 +213,11 @@ limit binds, the `WORKER_MEMORY` that would be enough. A released system is kept
 (`PRAYOGA_WB_KEEP`, default 1; 0 frees it). With `WORKER_CONCURRENCY` 2 two big jobs plan against the same free memory:
 for 128-function models set `PRAYOGA_WB_MEMORY_GB` per job or use concurrency 1 (docs/PROPERTIES.md).
 
-Backups: `deploy/backup.sh` (both databases and the users' files, with checksums, optionally copied to S3 or Azure
-Blob; nightly from cron) and `deploy/restore.sh <backup folder>`.
+Backups: `deploy/backup.sh` (both databases - PRAYOGA's and Keycloak's - and the users' files, with checksums,
+optionally copied to S3 or Azure Blob) and `deploy/restore.sh <backup folder>`. Nightly from cron, with the log in the
+backup folder (the cron user owns it; not /var/log, where a normal user's redirection fails before backup.sh starts):
+`15 2 * * *  cd /opt/prayoga && deploy/backup.sh >> /var/backups/prayoga/backup.log 2>&1`. Check the next morning that
+a new folder is there.
 
 Users' files are kept on the server's disk (the `files` volume). MinIO is no longer used: its community edition was
 archived in 2026 and its images are no longer on Docker Hub. On AWS, files can live in S3 instead

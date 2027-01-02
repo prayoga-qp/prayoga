@@ -38,7 +38,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "prayoga-core"
-version = "1.0.1.dev0"
+version = "1.0.1"
 description = "PRAYOGA (Platform for Research and Academia: Yoga of Gyana and Application) computing core: Slater-Koster tight-binding fits (SKFitter), NEGF transport and materials properties"
 readme = "docs/CORE_PACKAGE.md"
 license = "AGPL-3.0-or-later"                   # prayoga_branding.LICENSE_SPDX; SKFitter (from 1.1.4) is

@@ -5,10 +5,10 @@ message: "If you use PRAYOGA, please cite the PRAYOGA paper (preferred-citation,
 title: "PRAYOGA: Platform for Research and Academia: Yoga of Gyana and Application"
 abstract: "A web platform and Python package for research and teaching in quantum materials and devices: density-functional calculations (Quantum ESPRESSO), Wannier functions, Slater-Koster tight-binding fits (SKFitter), materials properties and quantum transport (NEGF)."
 type: software
-version: 1.0.0
+version: 1.0.1
 # the v1.0.0 version DOI on Zenodo (tools/release/set_doi.py)
-doi: 10.5281/zenodo.25827351
-date-released: 2026-12-31
+doi: 10.5281/zenodo.25893310
+date-released: 2027-01-03
 license: AGPL-3.0-or-later
 repository-code: "https://github.com/prayoga-qp/prayoga"
 url: "https://prayoga-qp.in"

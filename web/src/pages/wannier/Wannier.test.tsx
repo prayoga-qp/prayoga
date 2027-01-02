@@ -118,6 +118,56 @@ describe("Wannier workspace", () => {
     expect(screen.getByTestId("run-summary")).toHaveTextContent("8 from 12 bands");
   });
 
+  it("step 5 (1.0.1): where the run goes and for how long, and the Queue for who may choose", async () => {
+    const calls: { method: string; path: string; body: any }[] = [];
+    const base = server(calls);
+    vi.stubGlobal("fetch", vi.fn(async (url: string, init?: RequestInit) => {
+      const path = url.replace(/^\/api/, "");
+      if (path === "/wannier") return new Response(JSON.stringify({ available: true, qe_available: true, route_a_allowed: true, limits: {},
+        density_retention_days: 30, budget: { hours: 20, used: 1, left: 19 }, queue: { running: 0, queued: 0 }, my_jobs: [],
+        queue_choice: true, queues: { main: { running: 1, queued: 0 }, small: { running: 0, queued: 2 } } }),
+        { status: 200, headers: { "Content-Type": "application/json" } });
+      return base(url, init);
+    }));
+    const remember = vi.fn();
+    const mem: WannierMemory = { ...defaultWannierMemory("si"), dft_run: "dj1", dft_label: "Si", projections: { Si: ["sp3"] }, num_bands: 12,
+      windows: { outer: [-15, 12], frozen: [-15, 1] }, queue: "main" };
+    const check = { issues: [], ok: true, num_wann: 8, num_bands: 12, kpoints: 64, efermi_eV: 6.2, dft_run: "dj1", win: "num_wann = 8\n",
+      lane: { queue: "qe", label: "Main queue", nprocs: 8, seconds: 240, chosen: true, pools: 4,
+        steps: { nscf: 120, pw2wannier90: 60, wannier90: 30 }, calibration: { factor: 1.6, runs: 5, queue: "qe" }, seconds_model: 150 } };
+    wrap(<RunStep project={project} mem={mem} remember={remember} check={check} checking={false} limits={{ "wannier.qe_run": true }}
+      onBack={() => undefined} onDone={() => undefined} />);
+    const lane = await screen.findByTestId("wannier-lane");
+    expect(lane).toHaveTextContent("Main queue (chosen), 8 processes");
+    expect(lane).toHaveTextContent("(calibrated on 5 runs here: ×1.6)");
+    expect(lane).toHaveTextContent("nscf: 4 k-point pools");
+    expect(lane).toHaveTextContent("pw2wannier90.x");
+    expect(await screen.findByTestId("qe-queue-loads", undefined, SLOW)).toHaveTextContent("Small: 0 running, 2 waiting");
+    await userEvent.click(screen.getByText("Small"));
+    expect(remember).toHaveBeenCalledWith({ queue: "small" });
+    await userEvent.click(await screen.findByTestId("run-wannier"));
+    await waitFor(() => expect(calls.some((c) => c.path === "/jobs" && c.method === "POST")).toBe(true));
+    expect(calls.find((c) => c.path === "/jobs")!.body.params.queue).toBe("main");
+  });
+
+  it("step 5: a queue kept from before is not sent without the choice (Automatic)", async () => {
+    const calls: { method: string; path: string; body: any }[] = [];
+    vi.stubGlobal("fetch", server(calls));
+    const mem: WannierMemory = { ...defaultWannierMemory("si"), dft_run: "dj1", dft_label: "Si", projections: { Si: ["sp3"] }, num_bands: 12,
+      windows: { outer: [-15, 12], frozen: [-15, 1] }, queue: "small" };
+    const check = { issues: [], ok: true, num_wann: 8, num_bands: 12, kpoints: 64, efermi_eV: 6.2, dft_run: "dj1", win: "" };
+    wrap(<RunStep project={project} mem={mem} remember={vi.fn()} check={check} checking={false} limits={{ "wannier.qe_run": true }}
+      onBack={() => undefined} onDone={() => undefined} />);
+    await waitFor(() => expect(calls.some((c) => c.path === "/wannier")).toBe(true));
+    await new Promise((r) => setTimeout(r, 50));
+    expect(screen.queryByTestId("qe-queue-choice")).toBeNull();
+    const run = await screen.findByTestId("run-wannier");
+    await waitFor(() => expect(run).not.toBeDisabled());
+    await userEvent.click(run);
+    await waitFor(() => expect(calls.some((c) => c.path === "/jobs" && c.method === "POST")).toBe(true));
+    expect(calls.find((c) => c.path === "/jobs")!.body.params.queue).toBeUndefined();
+  });
+
   it("step 5 shows the recipe as text; an edit is read by the server, sets the steps and is what runs", SLOW_TEST, async () => {
     const calls: { method: string; path: string; body: any }[] = [];
     vi.stubGlobal("fetch", server(calls));

@@ -2207,6 +2207,14 @@ CG_FACTOR = 3.0                     # bands.diagonalization cg against Davidson 
 TIME_BASE_S = 5.0
 TIME_PER_WORK_S = 2.7e-9            # seconds per unit of work on one process (3.74e-9 before the ORTHO term, D-1)
 TIME_PARALLEL_EXP = 0.5
+# projwfc.x (serial: the runner starts it without MPI) after the bands run and after a DOS nscf: PROJWFC_BASE_S of
+# start-up plus PROJWFC_S_PER_UNIT x k-points x bands x plane waves (x spins). Measured 2 Jan 2027, QE 7.5 on one core:
+# silicon cells of 2, 8 and 16 atoms, 41-449 path points, 8-64 bands, 749-4563 plane waves - 2.0-5.6 s, the model
+# within 0.5 s (the timer's step; 16 atoms on 121 points: 5.6 s, model 5.9 s). Small cells: the start-up; a large
+# interface cell: minutes. The bands' projwfc.x
+# start-up is already in TIME_BASE_S (the QE-5 pilot's times were whole runs); a DOS adds a second one.
+PROJWFC_BASE_S = 2.0
+PROJWFC_S_PER_UNIT = 1.1e-7
 DISK_IO_MB = 1000.0                 # SCF wavefunctions of all k-points above this: disk_io = 'medium' (kept on disk)
 
 
@@ -2382,6 +2390,68 @@ def memory_need(estimate: Mapping, nprocs: int = 1) -> Optional[dict]:
             "nprocs": n, "parts": dict(p)}
 
 
+# k-point pools (pw.x / ph.x -nk, 1.0.1): the largest divisor of the processes that is at most the step's k-points and
+# keeps the memory within the worker's limit (/ POOL_MEMORY_MARGIN). In one pool the processes share each k-point's
+# FFTs, which for a small cell is mostly communication: Si DFPT on the small worker (4 processes, one pool) spent ~80 %
+# of its time there. Each pool holds its own copy of the grids, projectors and work arrays (memory_with_pools).
+POOL_MEMORY_MARGIN = 1.2
+POOL_STEPS = {"relax": "kpoints_scf_irr", "scf": "kpoints_scf_irr", "phonons": "kpoints_scf_irr",
+              "bands": "kpoints_bands", "dos": "kpoints_dos_irr"}
+
+
+def memory_with_pools(estimate: Mapping, nprocs: int = 1, pools: int = 1) -> Optional[dict]:
+    """memory_need on ``nprocs`` processes in ``pools`` k-point pools: every array but the kept wavefunctions of all
+    k-points once per pool. {total_mb, arrays_mb, processes_mb, nprocs, pools} or None."""
+    need = memory_need(estimate, nprocs)
+    if not need:
+        return None
+    k = max(1, int(pools))
+    every_k = float(need["parts"].get("all_kpoints") or 0.0)
+    arrays = k * (need["arrays_mb"] - every_k) + every_k
+    return {"total_mb": round(arrays + need["processes_mb"], 1), "arrays_mb": round(arrays, 1),
+            "processes_mb": need["processes_mb"], "nprocs": need["nprocs"], "pools": k}
+
+
+def kpoint_pools(kpoints: Optional[int], nprocs: int, estimate: Optional[Mapping] = None,
+                 cap_mb: Optional[float] = None, min_procs: int = 1) -> int:
+    """pw.x's / ph.x's -nk for a step with ``kpoints`` k-points on ``nprocs`` processes: the largest divisor of nprocs
+    that is at most kpoints, leaves at least ``min_procs`` processes in a pool and - when the memory model and
+    ``cap_mb`` are known - keeps memory_with_pools x POOL_MEMORY_MARGIN within the cap. 1 without k-points."""
+    n = max(1, int(nprocs))
+    if not kpoints or n < 2:
+        return 1
+    best = 1
+    for d in range(2, n + 1):
+        if n % d or d > int(kpoints) or n // d < max(1, int(min_procs)):
+            continue
+        mem = memory_with_pools(estimate, n, d) if estimate and cap_mb else None
+        if mem and mem["total_mb"] * POOL_MEMORY_MARGIN > cap_mb:
+            continue
+        best = d
+    return best
+
+
+def step_pools(estimate: Mapping, nprocs: int, cap_mb: Optional[float] = None) -> dict:
+    """{step: pools} for the pw.x / ph.x steps of a run (POOL_STEPS: each by its own k-points, estimate_size's)."""
+    est = estimate or {}
+    out = {}
+    for step, key in POOL_STEPS.items():
+        nk = est.get(key) or (est.get(key.replace("_irr", "")) if key.endswith("_irr") else None)
+        out[step] = kpoint_pools(nk, nprocs, est, cap_mb)
+    return out
+
+
+def nscf_work(estimate: Mapping, kpoints: int, nbands: int, slow: float = 1.0) -> Optional[float]:
+    """The work (estimate_size's units) of a pw.x nscf on ``kpoints`` k-points with ``nbands`` bands - as a bands run
+    costs it: BANDS_FACTOR x k x nbnd x u(nbnd) (the Wannier route's nscf on its full mesh). None without the
+    estimate's band_unit."""
+    u = (estimate or {}).get("band_unit")
+    if not u or not kpoints or not nbands:
+        return None
+    per_band = u["spins"] * (u["fft"] + ORTHO_FACTOR * u["npw"] * int(nbands))
+    return float(slow * BANDS_FACTOR * int(kpoints) * int(nbands) * per_band)
+
+
 def memory_need_advice(need: Mapping) -> str:
     """What lowers the memory of a run that memory_need() finds too large."""
     p, n = need["parts"], need["nprocs"]
@@ -2404,7 +2474,8 @@ def rough_seconds(estimate: Mapping, nprocs: int = 1) -> Optional[float]:
     work = (estimate or {}).get("work")
     if not work:
         return None
-    return TIME_BASE_S + work * TIME_PER_WORK_S / max(1, int(nprocs)) ** TIME_PARALLEL_EXP
+    return (TIME_BASE_S + work * TIME_PER_WORK_S / max(1, int(nprocs)) ** TIME_PARALLEL_EXP
+            + float((estimate or {}).get("projwfc_seconds") or 0.0))
 
 
 def estimate_size(recipe, pseudos=None) -> dict:
@@ -2463,6 +2534,7 @@ def estimate_size(recipe, pseudos=None) -> dict:
 
         def per_band(nbands):
             return spins * spinor * (fft + ORTHO_FACTOR * npw * nbands)
+        out["band_unit"] = {"fft": fft, "npw": float(npw), "spins": spins * spinor}    # nscf_work's pieces
         k_dos = (out["kpoints_dos_irr"] or out["kpoints_dos"]) if out["kpoints_dos"] else 0
         nbs_ = nbs or nb
         out["work_scf"] = float(SCF_ITERATIONS * k_scf * nbs_ * per_band(nbs_))
@@ -2479,6 +2551,9 @@ def estimate_size(recipe, pseudos=None) -> dict:
             out["work_relax"] = float(RELAX_SCF_ITERATIONS * steps * k_scf * nbs_ * per_band(nbs_))
             out["work"] += out["work_relax"]
         out["serial_seconds"] = round(out["work"] * TIME_PER_WORK_S, 1)
+        # projwfc.x: after the bands run, and after the DOS nscf when the recipe has one (serial: not / nprocs)
+        units = spins * spinor * npw * nb * ((out["kpoints_bands"] or 0) + k_dos)
+        out["projwfc_seconds"] = round(PROJWFC_BASE_S * (1 if k_dos else 0) + PROJWFC_S_PER_UNIT * units, 1)
     return out
 
 

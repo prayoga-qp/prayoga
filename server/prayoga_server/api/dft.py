@@ -153,9 +153,17 @@ def check(body: RecipeIn, user: User = Depends(current_user), db: Session = Depe
         if KQ.queue_choice_allowed(user, limits):
             forced = KQ.QUEUE_CHOICES[body.queue]
     lane = KQ.qe_lane(recipe, lib, limits, evidence=ev, queue=forced) if valid else None   # the worker, the time
+    factor = 1.0
     if lane is not None:
-        out["lane"] = {k: lane[k] for k in ("queue", "label", "nprocs", "seconds", "parts")}
+        out["lane"] = {k: lane[k] for k in ("queue", "label", "nprocs", "seconds", "parts", "pools")}
         out["lane"]["chosen"] = forced is not None
+        cal = KQ.time_calibration(db, lane["queue"])       # this server's own runs on that queue
+        if cal:
+            factor = cal["factor"]
+            out["lane"]["calibration"] = cal
+            out["lane"]["seconds_model"] = lane["seconds"]
+            if lane["seconds"]:
+                out["lane"]["seconds"] = round(lane["seconds"] * factor, 1)
         if lane.get("refused"):
             issues.append(Q.Issue("error", "queue.small_memory", "queue", lane["refused"]))
             out["issues"].append(issues[-1].to_dict())
@@ -181,7 +189,8 @@ def check(body: RecipeIn, user: User = Depends(current_user), db: Session = Depe
     if ok:
         out["estimate"] = Q.estimate_size(recipe, lib)
         out["issues"] += [i.to_dict() for i in _resource_warnings(db, user, limits, out["estimate"],
-                                                                   nprocs=lane["nprocs"] if lane else None)]
+                                                                   nprocs=lane["nprocs"] if lane else None,
+                                                                   factor=factor)]
         out["expected_outputs"] = list(Q.expected_outputs(recipe))
         out["inputs"] = Q.render_inputs(recipe, prefix="prayoga", outdir="./qe_scratch", pseudo_dir="./qe_pseudo",
                                         pseudos=lib)
@@ -201,14 +210,16 @@ def _hours(seconds: float) -> str:
     return f"{seconds / 60:.0f} min" if seconds < 5400 else f"{seconds / 3600:.1f} h"
 
 
-def _resource_warnings(db: Session, user: User, limits: dict, est: dict, nprocs: Optional[int] = None) -> list:
+def _resource_warnings(db: Session, user: User, limits: dict, est: dict, nprocs: Optional[int] = None,
+                       factor: float = 1.0) -> list:
     """Warnings when the estimate of a run is near the plan's job time limit, the hours left this month, or the QE
-    worker's memory (all rough: the estimate is within about a factor 1.5)."""
+    worker's memory (all rough: the estimate is within about a factor 1.5; ``factor``: the queue's calibration)."""
     import prayoga_dft.qe as Q
     s = get_settings()
     out = []
     nprocs = nprocs or CFG.qe_processes(s)[0]              # the lane's (qe_lane), else the main worker's
     secs = Q.rough_seconds(est or {}, nprocs)
+    secs = secs * factor if secs else secs
     limit = float(limits.get("platform.job_time_limit_s") or 0)
     advice = "a coarser k-mesh (protocol Fast or a larger k-spacing), lower cutoffs, fewer points on the band path"
     if secs and limit and secs > 0.8 * limit:

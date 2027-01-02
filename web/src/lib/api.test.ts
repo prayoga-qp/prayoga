@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // Copyright (C) 2026 Indian Institute of Technology Bombay
-import { ApiError, formatBytes, formatLimit, parseSSE, type LimitSpec } from "./api";
+import { ApiError, formatBytes, formatDate, formatLimit, parseServerTime, parseSSE, type LimitSpec } from "./api";
 import { splitIssuer } from "./auth";
 
 const spec = (over: Partial<LimitSpec>): LimitSpec => ({
@@ -58,5 +58,14 @@ describe("splitIssuer", () => {
   it("finds the Keycloak base URL and realm", () => {
     expect(splitIssuer("https://prayoga.example.org/auth/realms/prayoga")).toEqual({ url: "https://prayoga.example.org/auth", realm: "prayoga" });
     expect(() => splitIssuer("https://example.org/")).toThrow();
+  });
+});
+
+describe("times from the server (1.0.1: the Wannier page's two time zones)", () => {
+  it("reads a time without a zone as UTC, like one with Z", () => {
+    expect(parseServerTime("2027-01-02T05:29:00").getTime()).toBe(Date.UTC(2027, 0, 2, 5, 29, 0));
+    expect(parseServerTime("2027-01-02T05:29:00.123456").getTime()).toBe(parseServerTime("2027-01-02T05:29:00.123456Z").getTime());
+    expect(parseServerTime("2027-01-02T05:29:00+05:30").getTime()).toBe(Date.UTC(2027, 0, 1, 23, 59, 0));
+    expect(formatDate("2027-01-02T05:29:00", true)).toBe(formatDate("2027-01-02T05:29:00Z", true));
   });
 });

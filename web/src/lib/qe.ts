@@ -99,7 +99,23 @@ export interface QeCheck {
   scf_from?: { ok: boolean; job_id: string; mode: ScfMode; message?: string } | null;
 }
 
-export interface QeLane { queue: string; label: string; nprocs: number; seconds: number | null; parts: number | null; chosen?: boolean }
+export interface QeLane { queue: string; label: string; nprocs: number; seconds: number | null; parts: number | null; chosen?: boolean;
+  /** pw.x / ph.x k-point pools (-nk) per step, only those over 1 (1.0.1) */
+  pools?: Record<string, number>;
+  /** the time scaled by this server's own finished runs on the queue (1.0.1): seconds is the calibrated time */
+  calibration?: TimeCalibration; seconds_model?: number | null }
+export interface TimeCalibration { factor: number; runs: number; queue: string }
+
+/** " · k-point pools: scf 4, bands 2" (empty when none) */
+export function fmtPools(pools?: Record<string, number> | null): string {
+  const e = Object.entries(pools ?? {}).filter(([, k]) => k > 1);
+  return e.length ? ` · k-point pools: ${e.map(([st, k]) => `${st} ${k}`).join(", ")}` : "";
+}
+
+/** " (calibrated on 12 runs here: ×1.4)" (empty without a calibration) */
+export function fmtCalibration(c?: TimeCalibration | null): string {
+  return c ? ` (calibrated on ${c.runs} run${c.runs > 1 ? "s" : ""} here: ×${c.factor.toFixed(c.factor < 1 ? 2 : 1)})` : "";
+}
 
 /** POST /dft/check "phonons": q-points after symmetry, perturbations, ph.x's rough seconds on the worker's processes,
  * the parts of whole q-points [[first, last], ...] (null: one q-point does not fit in a job). */

@@ -11,7 +11,8 @@ import { CancelButton, JobProgress, JobStatusBadge, useKindLabel } from "../../c
 import { formatDate, get, type Job, type Limits, type ProjectDetail } from "../../lib/api";
 import { Plot } from "../../components/Plot";
 import { useLiveJob } from "../../lib/hooks";
-import { fmtHours } from "../../lib/qe";
+import { fmtCalibration, fmtHours, roughFromSeconds } from "../../lib/qe";
+import { QueuePicker } from "../../components/QueuePicker";
 import { convergenceFigure, filesProblems, liveSpreadPoint, recipeProblems, runParams, submitWannier, wannierStatus, type WannierCheck, type WannierMemory,
   type WannierRunItem, importedLabel } from "../../lib/wannier";
 import { Issues } from "./RecipeSteps";
@@ -31,7 +32,11 @@ export function RunStep({ project, mem, remember, check, checking, limits, onBac
   const blocked = problems.length > 0 || (routeA && (!check || !check.ok || textBlocked));
   const runNote = roleNote(useProjectAccess(), "run");     // a viewer: off, with the reason
   const run = useMutation({
-    mutationFn: () => { const { kind, params } = runParams(mem); return submitWannier(project.id, kind, params); },
+    mutationFn: () => {
+      const { kind, params } = runParams(mem);
+      if (!status.data?.queue_choice) delete params.queue;            // a choice kept from before: Automatic now
+      return submitWannier(project.id, kind, params);
+    },
     onSuccess: (j) => {
       remember({ job: j.id });
       qc.invalidateQueries({ queryKey: ["project", project.id] });
@@ -67,9 +72,12 @@ export function RunStep({ project, mem, remember, check, checking, limits, onBac
             )}
             {routeA && st && <Table.Tr><Table.Td>Quantum ESPRESSO hours this month</Table.Td>
               <Table.Td>{fmtHours(st.budget.used)} of {fmtHours(st.budget.hours)} used · queue: {st.queue.running} running, {st.queue.queued} waiting</Table.Td></Table.Tr>}
+            {routeA && check?.lane && <Table.Tr><Table.Td>Where it runs</Table.Td>
+              <Table.Td data-testid="wannier-lane">{fmtWannierLane(check.lane)}</Table.Td></Table.Tr>}
           </Table.Tbody>
         </Table>
       </Card>
+      {routeA && st?.queue_choice && <QueuePicker value={mem.queue ?? "auto"} onChange={(v) => remember({ queue: v })} loads={st.queues} />}
       {problems.length > 0 && <Alert color="gray" p="xs"><Text size="xs">{problems.join(" ")}</Text></Alert>}
       {routeA && <Group gap="xs">{checking && <Loader size="xs" />}{check?.ok && <Badge color="green" variant="light">checked</Badge>}</Group>}
       {routeA && <Issues issues={check?.issues} />}
@@ -181,4 +189,14 @@ export function Postw90Options({ mem, remember, spinor }: { mem: WannierMemory; 
         are for WannierBerri's Ryoo spin current.</Text>}
     </Card>
   );
+}
+
+const STEP_NAMES: Record<string, string> = { dft: "DFT", nscf: "nscf", pw2wannier90: "pw2wannier90.x", wannier90: "wannier90.x" };
+
+/** "Small queue (automatic), 4 processes · run time about 3 minutes (DFT 1 min, nscf 1 min, ...) · nscf: 2 k-point pools" */
+export function fmtWannierLane(l: NonNullable<WannierCheck["lane"]>): string {
+  const steps = Object.entries(l.steps ?? {}).map(([k, v]) => `${STEP_NAMES[k] ?? k} ${roughFromSeconds(v)}`).join(", ");
+  return `${l.label}${l.chosen ? " (chosen)" : " (automatic)"}, ${l.nprocs} process${l.nprocs > 1 ? "es" : ""}`
+    + (l.seconds != null ? ` · run time ${roughFromSeconds(l.seconds)}${fmtCalibration(l.calibration)}${steps ? ` (${steps})` : ""}` : "")
+    + ((l.pools ?? 1) > 1 ? ` · nscf: ${l.pools} k-point pools` : "");
 }

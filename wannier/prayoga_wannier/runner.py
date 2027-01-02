@@ -256,15 +256,37 @@ class _NscfWatch:
         return f, msg.replace("bands:", f"{STEP_NAMES['nscf']}:", 1)
 
 
-def _run_nscf(R, dft_dir) -> list:
+def nscf_pools(qrec, mesh, nbnd: int, nprocs: int, library=None) -> int:
+    """pw.x's k-point pools (-nk, 1.0.1) for the nscf on the full mesh: prayoga_dft.qe.kpoint_pools with the nscf's own
+    size (the mesh's points, nbnd bands) within this container's memory limit; 1 when not known."""
+    import copy
+    import math
+    import prayoga_dft.qe as Q
+    import prayoga_dft.qe_run as QR
+    if nprocs < 2 or qrec is None:
+        return 1
+    qn = copy.deepcopy(qrec)
+    qn.setdefault("scf", {})
+    qn["scf"]["kmesh"], qn["scf"]["nbnd"] = [int(x) for x in mesh], int(nbnd)
+    try:
+        est = Q.estimate_size(qn, library)
+    except Exception:  # noqa: BLE001  (no estimate: the k-points alone)
+        est = None
+    return Q.kpoint_pools(math.prod(int(x) for x in mesh), nprocs, est, QR.container_memory_limit_mb())
+
+
+def _run_nscf(R, dft_dir, pools: int = 1) -> list:
     """The nscf, with its k-point progress. When the Davidson diagonalisation fails ("too many bands are not
     converged", common with many empty bands on a mesh without symmetry), it runs once more with diagonalization =
     'cg', as the DFT module does for its band step; returns the notes for the run's warnings."""
     import prayoga_dft.qe_run as QR
     out = os.path.join(dft_dir, "wannier_nscf.out")
     inp = os.path.join(dft_dir, "wannier_nscf.in")
+    nk = ["-nk", str(int(pools))] if pools > 1 and R.launcher else []
+    if nk:
+        R.log(f"[nscf] {pools} k-point pools (pw.x -nk {pools})")
     try:
-        R.run("nscf", "pw.x", ["-in", "wannier_nscf.in"], "wannier_nscf.out", frac0=0.35, frac1=0.6,
+        R.run("nscf", "pw.x", nk + ["-in", "wannier_nscf.in"], "wannier_nscf.out", frac0=0.35, frac1=0.6,
               exit_file="pwscf.EXIT", watch=_NscfWatch(out))
         return []
     except WannierRunError as exc:
@@ -280,7 +302,7 @@ def _run_nscf(R, dft_dir) -> list:
     for p in (os.path.join(dft_dir, "CRASH"), os.path.join(dft_dir, "pwscf.EXIT")):
         if os.path.exists(p):
             os.remove(p)
-    R.run("nscf", "pw.x", ["-in", "wannier_nscf.in"], "wannier_nscf.out", frac0=0.35, frac1=0.6,
+    R.run("nscf", "pw.x", nk + ["-in", "wannier_nscf.in"], "wannier_nscf.out", frac0=0.35, frac1=0.6,
           exit_file="pwscf.EXIT", watch=_NscfWatch(out))
     return [note]
 
@@ -485,7 +507,7 @@ def run(recipe, workdir: str, *, library=None, qe_recipe=None, nprocs: int = 1, 
     with open(os.path.join(dft_dir, "wannier_nscf.in"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(QI.nscf_input(scf_in, norm["mesh"], nbnd))
     R.workdir = dft_dir
-    run_notes = _run_nscf(R, dft_dir)
+    run_notes = _run_nscf(R, dft_dir, nscf_pools(qrec, norm["mesh"], nbnd, nprocs, library))
     qset = QI.scf_settings(scf_in)
     pd = (norm["windows"] or {}).get("projectability") if nb > nw else None
     if pd:                                                 # the projectability of every state on the mesh

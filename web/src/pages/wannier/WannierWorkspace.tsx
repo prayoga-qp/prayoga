@@ -50,7 +50,8 @@ export function WannierWorkspace({ project }: { project: ProjectDetail }) {
   // the recipe's check (route A), as the steps (or the recipe text edited on the Run step) change it
   const recipe = mem.source === "dft" && mem.dft_run ? routeARecipe(mem) : null;
   const [debounced] = useDebouncedValue(recipe ? JSON.stringify(recipe) : "", 400);
-  const check = useQuery({ queryKey: ["wannier-check", debounced], queryFn: () => wannierCheck(JSON.parse(debounced), project.id),
+  const check = useQuery({ queryKey: ["wannier-check", debounced, mem.queue ?? "auto"],
+    queryFn: () => wannierCheck(JSON.parse(debounced), project.id, mem.queue),
     enabled: !!debounced, placeholderData: (p) => p });
   const dft = useDftRun(mem.source === "dft" ? mem.dft_run : undefined);
 
